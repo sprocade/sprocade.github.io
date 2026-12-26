@@ -490,7 +490,8 @@ ${c ? `平台只收作者本人的遊戲。如果你能修改這款遊戲的檔�
   "acct": "y=遊戲程式已支援從網址 #player- 讀取平台暱稱、空字串=不支援或不確定",
   "shots": ["5 到 8 張真實遊戲畫面的公開圖片網址，https 開頭，第一張當入口圖。遊戲放在 claude.ai 就填 []"],
   "shotpage": "只有遊戲放在 claude.ai 才用：放截圖的 Claude 公開頁面網址，沒有就空字串",
-  "video": "宣傳影片網址，沒有就空字串。最簡單是把 mp4 放在遊戲網站的 sprocade/video.mp4，填那個網址；遊戲放在 claude.ai 就先留空；已經有 YouTube、Vimeo 或 Bilibili 影片也可以"
+  "video": "宣傳影片網址，沒有就空字串。最簡單是把 mp4 放在遊戲網站的 sprocade/video.mp4，填那個網址；遊戲放在 claude.ai 就先留空；已經有 YouTube、Vimeo 或 Bilibili 影片也可以",
+  "contact": "審核結果要通知我的地方，例如 Threads 帳號或 Email，只給站長看、不會公開。遊戲頁上有我公開的帳號就填，沒有就空字串，不用為了這題問我"
 }
 ${LINK('同意並上架《遊戲名稱》', c)}
    再一句：點下去就表示我同意入口公約。${c ? `

@@ -9,6 +9,7 @@
 ## 遊戲
 - [召喚峽谷](https://sprocade.github.io/g/summongorge/): 帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。
 - [週末市集](https://sprocade.github.io/g/weekendmarket/): 走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。
+- [民國亂世](https://sprocade.github.io/g/minguo/): 民國軍閥混戰的 3D 開放世界：從一匹馬、一把大刀開始，招兵買馬、攻城掠地。
 - [The Lost Storm](https://sprocade.github.io/g/loststorm/): 四個章節的黑暗奇幻動作 RPG，一打開就能砍。
 - [Server Survival](https://sprocade.github.io/g/serversurvival/): 你是雲端架構師，在 DDoS 攻擊中守住整套系統。
 - [Cayley](https://sprocade.github.io/g/cayley/): 真實地形、即時天氣的瀏覽器飛行模擬。
