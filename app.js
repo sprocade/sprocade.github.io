@@ -451,7 +451,7 @@ ${SENDURL}
 5. 最後回覆只要這些，不要多寫：
    先列出遊戲名稱、一句話介紹和網址，讓我看一眼對不對。
    一個可以點的連結，文字是「${t}」。
-   一句話：點一下就送出，看到「已記錄」就完成。要改內容，先跟你說，不要點。`;
+   一句話：點一下就送出，看到「已記錄」就完成，審核約 1 到 2 小時。要改內容，先跟你說，不要點。`;
 function access() {
   $('gdet').hidden = $('modes').hidden = $('adbox').hidden = !canWrite; document.querySelector('#v-dev .dev aside h2').hidden = $('mine').hidden = !canWrite;
   $('prompt').textContent = PROMPT();
@@ -527,7 +527,7 @@ ${JSON.stringify(now, null, 2)}
 ${t}
 ${devc ? '' : `   做連結前，再問我管理碼（上架時拿到的，格式像 ABCD-EFGH）。我忘記了就填「忘記」，並提醒我：站長會用其他方式確認我是作者。
 `}${LINK(`送出《${g.title}》的修改`, c).replace(/ 和 "verify":""/, '').replace('（照抄）', devc ? '（照抄）' : '（換成我給你的管理碼）')}
-${isArt(g.url) ? SHARE + '\n' : ''}   再一句：站長確認後就會換成新內容，這段期間舊的照常顯示。
+${isArt(g.url) ? SHARE + '\n' : ''}   再一句：站長確認後就會換成新內容，約 1 到 2 小時，這段期間舊的照常顯示。
 回覆連結前，先用「原本／改成」列出有改的欄位給我看。我點連結之前，不要說已經送出。`; };
 const isArt = u => { try { const x = new URL(u); return /(^|\.)claude\.(ai|site)$/.test(x.hostname) && /artifact/.test(x.pathname) || /(^|\.)claude\.site$/.test(x.hostname); } catch { return false; } };
 const tip = u => `上架前，請用無痕視窗打開<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">你的連結</a>，確認別人也打得開。${isArt(u) ? '<strong>這是 Claude 的 artifact，預設只有你自己看得到。請先在那一頁按「分享」，開放給所有人。</strong>' : ''}`;
@@ -710,7 +710,7 @@ function drawSubs() {
   $('sent').hidden = !devc; if (!devc) return; $('d-c').textContent = devc.c; $('d-v').textContent = devc.v;
  
 }
-$('tkc').oninput = () => tkLink(find(cur)); $('tkgo').onclick = e => sendHere(e, $('tkm'), '已送出下架申請。站長核對後會移除這一頁，截圖也會刪除。');
+$('tkc').oninput = () => tkLink(find(cur)); $('tkgo').onclick = e => sendHere(e, $('tkm'), '已送出下架申請。站長約 1 到 2 小時內核對，之後會移除這一頁，截圖也會刪除。');
 let shotFor = '';
 $('ms').onchange = async e => {
   const f = e.target.files[0], g = own(shotFor), s = m => $('mmsg2').textContent = m; if (!f || !g) return;
