@@ -479,13 +479,13 @@ ${c ? `平台只收作者本人的遊戲。如果你能修改這款遊戲的檔�
   "pay": "n=完全免費、p=免費但有付費內容、y=需要付費、空字串=不確定",
   "acct": "y=遊戲程式已支援從網址 #player- 讀取平台暱稱、空字串=不支援或不確定",
   "shots": ["5 到 8 張真實遊戲畫面的公開圖片網址，https 開頭，第一張當入口圖"],
-  "video": "宣傳影片網址，YouTube、Vimeo、Bilibili 或 mp4，玩家會直接在遊戲頁觀看，沒有就空字串"
+  "video": "宣傳影片網址，沒有就空字串。最簡單是把 mp4 放在遊戲網站的 sprocade/video.mp4，填那個網址；已經有 YouTube、Vimeo 或 Bilibili 影片也可以"
 }
 ${LINK('同意並上架《遊戲名稱》', c)}
    再一句：點下去就表示我同意入口公約。${c ? `
    再一句：管理碼 ${c.c} 請自己存好，不要公開，之後更新或下架會用到。
    再一句：證明你是作者：把驗證碼 ${c.v} 放到遊戲頁上，說明文字或原始碼都可以。站長看到才會公開，公開後可以拿掉。
-   最後問一句：要不要我順便做一支 15 到 30 秒的宣傳影片？（我說要，再做；只能用真實的遊戲畫面。）` : ''}
+   最後問一句：要不要我順便做一支 15 到 30 秒的宣傳影片？（我說要，再做；只能用真實的遊戲畫面。做好存成遊戲網站裡的 sprocade/video.mp4，不用上傳 YouTube，再給我一個新的投稿連結。）` : ''}
    只有遊戲網址是 claude.ai 的 artifact 時：你能查到它已經公開，就不用提；還沒公開或查不到，才加一句：「別人要能玩，請到遊戲頁按 Share，選 Anyone with the link，只要做一次。」
 截圖不到 5 張，不要產生連結，先告訴我還缺幾張。我點連結之前，不要說已經送出。連結真的做不出來時，才把 JSON 放進程式碼區塊給我，請我貼到這份表單的「上架資料」：${FORM.split('?')[0]}
 
@@ -565,7 +565,7 @@ const ACT = {
     mineLocal = x.me; local.set('me', x.me); lib = { fav: { ...x.lib.fav }, last: { ...x.lib.last, ...lib.last } }; devc = x.dev; if (devc) local.set('dev', devc); if (x.u) await loadLib(); local.set('lib', lib); fillMe(); draw(); $('lmsg').textContent = ''; $('mmsg').textContent = `歡迎回來，${me().n}。`;
   },
   acdel: async v => { const x = accts[+v]; if (!x || !await ask(`要從這台裝置刪除「${x.me.n}」嗎？沒有存帳號碼的話就找不回來了。`)) return; accts.splice(+v, 1); local.set('accts', accts); draw(); $('lmsg').textContent = '已刪除。'; },
-  vask: () => { $('vq').hidden = false; $('vurl').href = formFor('申請：宣傳影片', '管理碼：' + devCode().c, '遊戲網址：', '影片網址：'); $('vcp').textContent = '複製影片指令給我的 AI'; $('vq').scrollIntoView({ block: 'center' }); },
+  vask: () => { $('vq').hidden = false; $('vcp').textContent = '複製影片指令給我的 AI'; $('vq').scrollIntoView({ block: 'center' }); },
   vcopy: async (v, b) => { try { await navigator.clipboard.writeText(VPROMPT()); b.textContent = '已複製，去貼給你的 AI'; } catch { $('prompt').textContent = VPROMPT(); $('pbox').open = true; $('pbox').scrollIntoView(); } },
   vno: () => { $('vq').hidden = true; },
   snip: async (v, b) => { try { await navigator.clipboard.writeText('請幫我的網頁遊戲加上這段功能：玩家從遊戲平台進來時，自動使用平台帶來的暱稱，不用再輸入一次。\n\n' + SNIP); b.textContent = '已複製，貼給你的 AI'; } catch { b.textContent = '請手動選取複製'; } },
@@ -672,7 +672,7 @@ const vidSrc = v => {
   m = s.find(x => /^BV[A-Za-z0-9]{10}$/.test(x)) || u.searchParams.get('bvid'); return /^BV[A-Za-z0-9]{10}$/.test(m || '') ? { f: `https://player.bilibili.com/player.html?bvid=${m}&autoplay=1&danmaku=0` } : null;
 };
 const vidHere = v => { const s = vidSrc(v); return s && (STATIC || s.v && !/^https/.test(s.v)) ? s : null; }; // Claude 頁面不能載入外站影片，改成開新分頁
-const VPROMPT = () => `請幫我的網頁遊戲做一支宣傳短片。
+const VPROMPT = () => `請幫我的網頁遊戲做一支簡單的宣傳短片，重點是玩起來的樣子。
 
 遊戲網址：（先問我）
 
@@ -682,13 +682,19 @@ const VPROMPT = () => `請幫我的網頁遊戲做一支宣傳短片。
 - 只用真實的遊戲畫面，不要用 AI 生成假的遊戲內容，也不要出現遊戲裡沒有的功能。
 - 關掉聲音也看得懂：用大字幕，每句 12 個字以內，總共不超過 5 句。
 - 結尾 3 秒放遊戲名稱和「打開瀏覽器就能玩」。
-- 音樂和素材要有授權，不要用別人的歌、角色或影片。
+- 不用配樂，也不用旁白。素材只用這款遊戲自己的畫面，不要用別人的角色或影片。
 
 請這樣進行：
 1. 打開遊戲看過，找出 3 到 4 個最吸引人的瞬間，先寫一份分鏡，每個鏡頭寫明秒數、畫面和字幕。
 2. 你能錄影或剪輯，就直接做成影片檔給我。還缺畫面，就告訴我該錄哪幾段、各錄幾秒。
 3. 你不能做影片，就把分鏡、字幕檔和錄影步驟給我，寫到我照著做就能完成。
-4. 最後教我把影片上傳到 YouTube，設成「公開」或「不公開」，再把影片網址填到投稿表單。`;
+4. 影片做好後，存成遊戲網站裡的 sprocade/video.mp4（H.264 編碼、20 MB 以內），重新發布，確認網址打得開。不用上傳 YouTube，也不用另外註冊帳號。你不能改遊戲網站時，才問我有沒有現成的影片網址（YouTube、Vimeo、Bilibili 或 mp4 都可以）。
+5. 把下面四行做 URL 編碼，接在這個網址後面，給我一個可以點的連結，文字是「送出宣傳影片」。我自己點，你不要打開它：
+${SENDURL}
+申請：宣傳影片
+管理碼：${devCode().c}
+遊戲網址：（填我的遊戲網址）
+影片網址：（填影片網址）`;
 function drawSubs() {
   $('sent').hidden = !devc; if (!devc) return; $('d-c').textContent = devc.c; $('d-v').textContent = devc.v;
  
