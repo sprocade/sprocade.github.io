@@ -73,7 +73,8 @@ function coverSrc(g) {
   }
   return covers[k] || '';
 }
-const pic = (g, cls = '') => { const src = coverSrc(g); return `<span class="noimg${cls}" data-n="${esc(g.gid)}"${src ? ' hidden' : ''}><b>${esc(g.title)}</b><i>目前沒有公開畫面</i></span><img class="cv" loading="lazy" width="1280" height="800" data-c="${esc(g.gid)}" ${src ? `src="${esc(src)}"` : 'hidden'} alt="${esc(g.title)} 的${g.credit?.startsWith('示意圖') ? '示意圖' : '遊戲畫面'}">`; };
+const ill = g => !!g.credit?.startsWith('示意圖');
+const pic = (g, cls = '') => { const src = coverSrc(g); return `<span class="noimg${cls}" data-n="${esc(g.gid)}"${src ? ' hidden' : ''}><b>${esc(g.title)}</b><i>目前沒有公開畫面</i></span><img class="cv" loading="lazy" width="1280" height="800" data-c="${esc(g.gid)}" ${src ? `src="${esc(src)}"` : 'hidden'} alt="${esc(g.title)} 的${ill(g) ? '示意圖' : '遊戲畫面'}">${ill(g) ? '<span class="ilb" aria-hidden="true">示意圖</span>' : ''}`; };
 const img = g => `<span class="fr k3"><span class="f3">${pic(g)}</span></span>`;
 
 // ---- 畫面
@@ -89,7 +90,8 @@ function drawMenu() {
   const q = $('q').value.trim().toLowerCase(), s = $('sort').value, L0 = all(), rk = RANK[s], browsing = !q && !rk && cat === 'all' && !only.phone && !only.multi && !only.long && !only.nolog;
   const L = L0.filter(g => (cat === 'all' || g.cat === cat) && (!sub || g.sub === sub) && (!only.phone || g.phone === 'y') && (!only.multi || g.multi) && (!only.nolog || g.login === 'n') && (!only.long || g.size === 'l') && (!q || (g.title + g.studio + g.tag + CATS[g.cat][0] + (CATS[g.cat][1][g.sub] || '')).toLowerCase().includes(q)));
   const real = g => g.shots || g.cv ? 1 : 0;
-  L.sort((a, b) => (s === 'new' ? real(b) - real(a) : 0) || (rk ? rk[2](b.gid) - rk[2](a.gid) || real(b) - real(a) : s === 'good' ? rating(b.gid).avg - rating(a.gid).avg || rating(b.gid).n - rating(a.gid).n : 0) || b.at - a.at);
+  const rank = g => real(g) + (real(g) && !(ill(g) && !ADDED[g.gid.slice(5)]) ? 1 : 0); // 真實截圖與新投稿排在示意圖前面
+  L.sort((a, b) => (s === 'new' ? rank(b) - rank(a) : 0) || (rk ? rk[2](b.gid) - rk[2](a.gid) || real(b) - real(a) : s === 'good' ? rating(b.gid).avg - rating(a.gid).avg || rating(b.gid).n - rating(a.gid).n : 0) || b.at - a.at);
   drawBoard();
   $('subs').innerHTML = cat === 'all' ? '' : [['', '全部'], ...Object.entries(CATS[cat][1])].map(([k, n]) => `<button class="flat" data-act="sub" data-v="${k}" aria-pressed="${k === sub}">${n}<small>${L0.filter(g => g.cat === cat && (!k || g.sub === k)).length}</small></button>`).join('');
   $('chips').innerHTML = [['nolog', '免註冊'], ['phone', '手機可玩'], ['multi', '多人'], ['long', '長篇']].map(([k, v]) => `<button data-act="only" data-v="${k}" aria-pressed="${!!only[k]}">${v}</button>`).join('') + (browsing ? '' : '<button class="txt" data-act="clear">清除條件</button>');

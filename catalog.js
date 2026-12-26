@@ -1,4 +1,4 @@
-// Sprocade：分類與入口。遊戲畫面只放授權允許使用的真實截圖；其他遊戲等開發者同意後才顯示畫面。
+// Sprocade：分類與入口。遊戲畫面只放授權允許使用的真實截圖；其他遊戲用 Sprocade 自己畫的主題示意圖，並標明「示意圖」。
 const CATS = {
   rpg: ['RPG', { arpg: '動作 RPG', mmo: '多人線上 RPG', turn: '回合制 RPG', crawl: '地城冒險', text: '劇情文字' }],
   card: ['卡牌', { deck: '牌組構築', duel: '卡牌對戰', auto: '自走棋', solo: '接龍與單人牌' }],
@@ -32,7 +32,6 @@ const SHOTS = {
   headless: [5, '作者提供'],
   darkloot: [5, '作者提供'],
   starcore: [5, '作者提供'],
-  onestrokecat: [1, '示意圖由 Sprocade 繪製，不是實際遊戲畫面'],
   fogharbor: [5, '作者提供的角色與場景圖，不是實際遊玩畫面'],
   loststorm: [3, 'The Lost Storm 專案官方截圖，MIT 授權'],
   openfront: [2, 'OpenFront 官方截圖，CC BY-SA 4.0，經裁切'],
@@ -43,6 +42,8 @@ const SHOTS = {
   survev: [1, 'survev.io 遊戲畫面，GPL 授權專案'],
   lichess: [1, 'Lichess 棋盤畫面，AGPL 授權專案，經裁切'],
 };
+// 只有示意圖的遊戲：拿到作者提供或授權允許的截圖後，從這裡移除並加到 SHOTS
+for (const k of 'onestrokecat taipeirush capybara tinyskies haldane4 nullrange fullsend greattaxi vibesail krunker venge warbrokers narrowone polytrack smashkarts generals travian tetrio geoguessr showdown flyff hordes steinworld vampire celeste dcss backpackhero dieinthedungeon slaytheweb dominion superautopets bloxd townscaper basketballgm fallenlondon adarkroom'.split(' ')) SHOTS[k] = [1, '示意圖由 Sprocade 繪製，不是實際遊戲畫面'];
 // 註冊與費用 [註冊 y/n, 費用 n=免費 p=免費含付費內容 y=付費]；不確定就留空，不標示
 const FACT = { onestrokecat: 'n,p', summongorge: 'n,n', weekendmarket: 'n,n', minguo: 'n,n', xiuxian: 'y,n', taiwan368: 'y,n', fogharbor: 'n,n', pokevault: 'n,n', goddess: 'n,n', mahjongarcana: 'n,n', honghuang: 'n,n', headless: 'n,p', darkloot: 'n,p', starcore: 'n,n', taipeirush: 'n,n', capybara: 'n,n', tinyskies: 'n,n', haldane4: 'n,n', nullrange: 'n,n', fullsend: ',n', greattaxi: 'n,n', vibesail: ',n', loststorm: 'n,p', steinworld: 'y,', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', venge: ',p', openfront: ',p', freeciv: ',n', travian: 'y,p', lichess: 'n,n', geoguessr: 'y,p', showdown: ',n', flyff: 'y,p', vampire: 'n,n', celeste: 'n,n', dcss: ',n', backpackhero: 'n,n', dieinthedungeon: 'n,n', slaytheweb: ',n', dominion: ',p', superautopets: ',p', bloxd: ',p', townscaper: 'n,n', basketballgm: 'n,n', fallenlondon: 'y,p', adarkroom: ',n' };
 // 宣傳影片網址（YouTube、Vimeo、Bilibili），格式：代號: 'https://…'

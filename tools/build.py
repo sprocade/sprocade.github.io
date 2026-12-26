@@ -36,7 +36,7 @@ en=dict(zh,home='All games',up='Submit a game',enter='Play now',about='About thi
  author='Author',type='Genre',len='Pace',login='Sign-up',pay='Price',ppl='Players',dev='Devices',site='Website',
  size={'m':'Quick matches','l':'Long play'},lg={'y':'Required','n':'Not needed'},py={'n':'Free','p':'Free, with paid items','y':'Paid'},mp=['Single-player','Multiplayer'],ph={'y':'Desktop and mobile','n':'Desktop only','':'Desktop (mobile unconfirmed)'},
  chip={'nolog':'No sign-up','free':'Free','paid':'Free + paid items','phone':'Mobile'},lang='Language',
- ht='Sprocade | Free browser games and AI-made games, no download',hd='Discover free browser games and games made with AI. No download: see real screenshots, check prices and sign-up needs, then play on the developer\'s own site.',lead='See the game first, then play it on the developer\'s own site. Nothing to download.',new='New this week',mk='Made a game with AI?',mkb='Listing is free and you keep all rights. The submission page is in Chinese, but you can copy the prompt to any AI assistant and it will guide you in your language.',n='{n} games')
+ ht='Sprocade | Free browser games and AI-made games, no download',hd='Discover free browser games and games made with AI. No download: preview each game, check prices and sign-up needs, then play on the developer\'s own site.',lead='See the game first, then play it on the developer\'s own site. Nothing to download.',new='New this week',mk='Made a game with AI?',mkb='Listing is free and you keep all rights. The submission page is in Chinese, but you can copy the prompt to any AI assistant and it will guide you in your language.',n='{n} games')
 ja=dict(zh,home='すべてのゲーム',up='ゲームを投稿',enter='プレイする',about='ゲーム紹介',facts='ゲーム情報',more='こちらもおすすめ',
  title='{t}｜無料の{c}ブラウザゲーム、ダウンロード不要 - Sprocade',desc='{t}：{g}ダウンロード不要、ブラウザですぐ遊べます。',alt='{t} のゲーム画面',shot='{t} スクリーンショット {n}',nth='画像 {n}',view='ゲーム画面',vid='紹介動画',watch='▶ 動画を見る',
  credit='ゲーム画面：{x}。',disc='Sprocadeはリンクの紹介のみを行い、ゲームは提供・保管していません。権利および関連する法的責任は制作者本人が負います。権利者はいつでもリンクの削除を依頼できます。',
@@ -44,7 +44,7 @@ ja=dict(zh,home='すべてのゲーム',up='ゲームを投稿',enter='プレイ
  author='作者',type='ジャンル',len='プレイ感',login='登録',pay='料金',ppl='人数',dev='対応端末',site='サイト',
  size={'m':'短時間で遊べる','l':'じっくり長く'},lg={'y':'必要','n':'不要'},py={'n':'無料','p':'無料（有料項目あり）','y':'有料'},mp=['一人用','マルチプレイ対応'],ph={'y':'PC・スマホ','n':'PCのみ','':'PC（スマホ未確認）'},
  chip={'nolog':'登録不要','free':'無料','paid':'無料＋有料項目','phone':'スマホ対応'},lang='言語',
- ht='Sprocade｜無料ブラウザゲームとAI製ゲーム、ダウンロード不要',hd='無料のブラウザゲームとAIで作られたゲームを紹介。ダウンロード不要。実際の画面、料金、登録の有無を確認してから、開発者のサイトで遊べます。',lead='まずゲーム画面をチェック。気に入ったら開発者のサイトで遊べます。ダウンロード不要。',new='今週の新着',mk='AIでゲームを作りましたか？',mkb='掲載は無料、権利はすべて作者のものです。投稿ページは中国語ですが、指示文をAIに貼り付ければ日本語で案内してくれます。',n='{n}本')
+ ht='Sprocade｜無料ブラウザゲームとAI製ゲーム、ダウンロード不要',hd='無料のブラウザゲームとAIで作られたゲームを紹介。ダウンロード不要。画面イメージ、料金、登録の有無を確認してから、開発者のサイトで遊べます。',lead='まずゲーム画面をチェック。気に入ったら開発者のサイトで遊べます。ダウンロード不要。',new='今週の新着',mk='AIでゲームを作りましたか？',mkb='掲載は無料、権利はすべて作者のものです。投稿ページは中国語ですが、指示文をAIに貼り付ければ日本語で案内してくれます。',n='{n}本')
 ko=dict(zh,home='모든 게임',up='게임 등록',enter='플레이하기',about='게임 소개',facts='게임 정보',more='이런 게임은 어때요',
  title='{t} | 무료 {c} 웹게임, 다운로드 없이 플레이 - Sprocade',desc='{t}: {g} 다운로드 없이 브라우저에서 바로 플레이하세요.',alt='{t} 게임 화면',shot='{t} 스크린샷 {n}',nth='화면 {n}',view='게임 화면',vid='홍보 영상',watch='▶ 영상 보기',
  credit='게임 화면: {x}.',disc='Sprocade는 링크만 소개하며 게임을 호스팅하지 않습니다. 권리와 관련 법적 책임은 제작자 본인에게 있습니다. 권리자는 언제든 링크 삭제를 요청할 수 있습니다.',
@@ -52,7 +52,7 @@ ko=dict(zh,home='모든 게임',up='게임 등록',enter='플레이하기',about
  author='제작자',type='장르',len='플레이 방식',login='가입',pay='요금',ppl='인원',dev='기기',site='사이트',
  size={'m':'짧은 판','l':'오래 즐기기'},lg={'y':'필요','n':'불필요'},py={'n':'무료','p':'무료(유료 항목 있음)','y':'유료'},mp=['1인용','멀티플레이 가능'],ph={'y':'PC와 휴대폰','n':'PC 전용','':'PC(휴대폰 미확인)'},
  chip={'nolog':'가입 불필요','free':'무료','paid':'무료+유료 항목','phone':'휴대폰 가능'},lang='언어',
- ht='Sprocade | 무료 웹게임과 AI로 만든 게임, 다운로드 없음',hd='무료 웹게임과 AI로 만든 게임을 모았습니다. 다운로드 없이 실제 화면, 요금, 가입 여부를 확인하고 개발자 사이트에서 플레이하세요.',lead='게임 화면을 먼저 보고 개발자 사이트에서 플레이하세요. 다운로드가 필요 없습니다.',new='이번 주 신작',mk='AI로 게임을 만들었나요?',mkb='등록은 무료이고 권리는 모두 제작자에게 있습니다. 등록 페이지는 중국어지만 안내문을 AI에 붙여 넣으면 한국어로 도와줍니다.',n='{n}개')
+ ht='Sprocade | 무료 웹게임과 AI로 만든 게임, 다운로드 없음',hd='무료 웹게임과 AI로 만든 게임을 모았습니다. 다운로드 없이 화면 미리보기, 요금, 가입 여부를 확인하고 개발자 사이트에서 플레이하세요.',lead='게임 화면을 먼저 보고 개발자 사이트에서 플레이하세요. 다운로드가 필요 없습니다.',new='이번 주 신작',mk='AI로 게임을 만들었나요?',mkb='등록은 무료이고 권리는 모두 제작자에게 있습니다. 등록 페이지는 중국어지만 안내문을 AI에 붙여 넣으면 한국어로 도와줍니다.',n='{n}개')
 def conv(o): return cc(o) if isinstance(o,str) else {k:conv(v) for k,v in o.items()} if isinstance(o,dict) else [conv(v) for v in o]
 zh.update(hd='Sprocade 是免費的 AI 遊戲平台與網頁遊戲入口：打開瀏覽器就能玩，不用下載。',lead='先看遊戲畫面，再前往開發者的網站玩，不用下載。',new='本週新上架',mk='用 AI 做了遊戲嗎？',mkb='上架免費，權利都屬於你。複製一段話給你的 AI，就能完成投稿。',n='{n} 款')
 UI={'zh-Hant':zh,'en':en,'ja':ja,'ko':ko,'zh-Hans':conv(zh)}
