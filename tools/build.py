@@ -56,6 +56,22 @@ ko=dict(zh,home='모든 게임',up='게임 등록',enter='플레이하기',about
 def conv(o): return cc(o) if isinstance(o,str) else {k:conv(v) for k,v in o.items()} if isinstance(o,dict) else [conv(v) for v in o]
 zh.update(hd='Sprocade 是免費的 AI 遊戲平台與網頁遊戲入口：打開瀏覽器就能玩，不用下載。',lead='先看遊戲畫面，再前往開發者的網站玩，不用下載。',new='本週新上架',mk='用 AI 做了遊戲嗎？',mkb='上架免費，權利都屬於你。複製一段話給你的 AI，就能完成投稿。',n='{n} 款')
 UI={'zh-Hant':zh,'en':en,'ja':ja,'ko':ko,'zh-Hans':conv(zh)}
+# 「AI 遊戲」主題頁：開發者投稿的作品，加上公開介紹為 AI 製作的作品
+AI_NEW='mahjongarcana honghuang headless darkloot starcore goddess pokevault taiwan368 fogharbor xiuxian minguo weekendmarket summongorge'.split()
+AI_JAM='taipeirush capybara tinyskies haldane4 nullrange fullsend greattaxi vibesail'.split()
+AI={'zh-Hant':dict(nav='AI 遊戲',t='AI 遊戲推薦：{n} 款免費網頁遊戲，打開就能玩 - Sprocade',h='AI 遊戲：{n} 款打開就能玩',d='AI 遊戲平台 Sprocade 整理 {n} 款 AI 時代的網頁遊戲：免下載，並標明要不要註冊、有沒有收費。開發者可以免費上架。',
+ i='這裡收的是個人開發者投稿的作品，以及 Vibe Jam 等 AI 遊戲比賽的作品。每款都標明要不要註冊、有沒有付費項目。各作者使用 AI 的程度不同，平台沒有逐款查證。',a='開發者投稿',b='AI 遊戲比賽與國際作品',q='常見問題',
+ f=[('有哪些免費的 AI 遊戲？','這一頁的遊戲都能免費開始玩。想挑策略類，可以試《女神不能倒》或《洪荒志：三皇五帝》；想輕鬆一點，可以試開飛機的 Tiny Skies。標示「免費＋付費項目」的遊戲，裡面有付費內容。'),('AI 遊戲平台是什麼？','常見有兩種。一種是「製作平台」，輸入文字就幫你生成遊戲；另一種是「展示平台」，讓做好的遊戲被玩家找到。Sprocade 是展示平台：不幫你生成遊戲，但免費幫你上架。'),('可以用 AI 製作網頁遊戲嗎？','可以。把想法告訴 Claude、ChatGPT、Gemini 這類 AI，它可以寫出能在瀏覽器執行的遊戲。先從一個小玩法開始，能玩了再慢慢加內容。'),('AI 做的遊戲要放在哪裡給人玩？','先讓遊戲有公開網址，例如 GitHub Pages 或 Claude 的分享頁，再到 Sprocade 免費上架。'),('玩這些遊戲要下載或註冊嗎？','都不用下載，打開瀏覽器就能玩。多數不用註冊，需要註冊的會在遊戲頁標明。')]),
+'en':dict(nav='AI games',t='{n} Free AI Games to Play in Your Browser - Sprocade',h='AI games: {n} to play in your browser',d='{n} free browser games from the AI era: indie submissions and AI game jam entries, with clear notes on sign-up and paid items. No download.',
+ i='Games submitted by independent developers, plus entries from AI game contests such as Vibe Jam. Each page says whether you need an account or whether it has paid items. Authors use AI to different degrees, and we have not verified each one.',a='Submitted by developers',b='AI game jams and international picks',q='Questions',
+ f=[('Are there free AI games?','Every game on this page is free to start. For strategy, try Don\'t Let the Goddess Fall; to relax, fly around a small planet in Tiny Skies. Games marked "Free + paid items" contain paid content.'),('What is an AI game platform?','There are two common kinds. Creation platforms generate a game from text. Showcase platforms help players find finished games. Sprocade is a showcase: it does not generate games, but it lists yours for free.'),('Can I make a browser game with AI?','Yes. Describe your idea to an assistant such as Claude, ChatGPT or Gemini and it can write a game that runs in a browser. Start with one small mechanic and build from there.'),('Where can I publish a game made with AI?','Give it a public address first, for example on GitHub Pages or a Claude share page, then list it on Sprocade for free.'),('Do I need to download or sign up?','No downloads. Most games need no account, and the ones that do say so on their page.')]),
+'ja':dict(nav='AIゲーム',t='AIゲーム{n}選：無料、ブラウザですぐ遊べる - Sprocade',h='AIゲーム：ブラウザで遊べる{n}本',d='個人開発者の投稿作とAIゲームジャム作品など、無料で始められるブラウザゲーム{n}本。登録や有料項目の有無を掲載。ダウンロード不要。',
+ i='個人開発者の投稿作と、Vibe JamなどAIゲーム大会の作品を集めました。各ページで登録の要否、有料項目の有無を確認できます。AIの使い方は作者により異なり、一本ずつの検証はしていません。',a='開発者の投稿作',b='AIゲーム大会と海外作品',q='よくある質問',
+ f=[('無料のAIゲームはありますか？','このページのゲームはすべて無料で始められます。戦略なら『女神を倒させるな』、のんびりなら『Tiny Skies』がおすすめ。「無料＋有料項目」の表示があるゲームには有料コンテンツがあります。'),('AIゲームプラットフォームとは？','文章からゲームを生成する「制作型」と、完成したゲームを紹介する「掲載型」があります。Sprocadeは掲載型で、生成はしませんが無料で掲載できます。'),('AIでブラウザゲームを作れますか？','はい。Claude、ChatGPT、GeminiなどのAIにアイデアを伝えると、ブラウザで動くゲームを書いてくれます。小さな遊びから始めて少しずつ増やすのがコツです。'),('AIで作ったゲームはどこで公開できますか？','GitHub PagesやClaudeの共有ページなどで公開URLを用意し、Sprocadeに無料で掲載してください。'),('ダウンロードや登録は必要ですか？','ダウンロードは不要です。多くは登録も不要で、必要な場合はゲームページに記載しています。')]),
+'ko':dict(nav='AI 게임',t='무료 AI 게임 {n}선: 브라우저에서 바로 플레이 - Sprocade',h='AI 게임: 브라우저에서 즐기는 {n}개',d='개인 개발자의 등록작과 AI 게임잼 작품 등 무료로 시작하는 웹게임 {n}개. 가입, 유료 항목 여부를 표시합니다. 다운로드 없음.',
+ i='개인 개발자가 등록한 게임과 Vibe Jam 같은 AI 게임 대회의 작품을 모았습니다. 게임마다 가입 여부, 유료 항목 여부를 확인할 수 있습니다. AI를 쓴 정도는 제작자마다 다르며 하나씩 검증하지는 않았습니다.',a='개발자 등록작',b='AI 게임 대회와 해외 작품',q='자주 묻는 질문',
+ f=[('무료 AI 게임이 있나요?','이 페이지의 게임은 모두 무료로 시작할 수 있습니다. 전략은 여신을 지켜라, 편안한 게임은 Tiny Skies를 추천합니다. "무료+유료 항목" 표시가 있는 게임에는 유료 콘텐츠가 있습니다.'),('AI 게임 플랫폼이란 무엇인가요?','글로 게임을 만들어 주는 제작형과, 완성된 게임을 소개하는 전시형이 있습니다. Sprocade는 전시형으로, 게임을 만들어 주지는 않지만 무료로 등록해 드립니다.'),('AI로 웹게임을 만들 수 있나요?','네. Claude, ChatGPT, Gemini 같은 AI에 아이디어를 말하면 브라우저에서 돌아가는 게임을 만들어 줍니다. 작은 놀이 하나부터 시작해 조금씩 늘려 보세요.'),('AI로 만든 게임은 어디에 공개하나요?','GitHub Pages나 Claude 공유 페이지로 공개 주소를 만든 뒤 Sprocade에 무료로 등록하세요.'),('다운로드나 가입이 필요한가요?','다운로드는 필요 없습니다. 대부분 가입도 필요 없으며, 필요한 게임은 게임 페이지에 표시합니다.')])}
+SHARE={'zh-Hant':('分享給朋友','已複製連結'),'en':('Share','Link copied'),'ja':('共有する','リンクをコピーしました'),'ko':('공유하기','링크를 복사했습니다'),'zh-Hans':('分享给朋友','已复制链接')}
 # 分類翻譯：大類與細項（順序同 catalog.js 的代號）
 CT={'en':dict(rpg='RPG',card='card',box='sandbox',fps='shooter',act='action',rts='strategy',sim='simulation',race='racing',sport='sports',mind='puzzle and board',adv='adventure',horror='horror',music='music',party='party'),
 'ja':dict(rpg='RPG',card='カード',box='サンドボックス',fps='シューティング',act='アクション',rts='ストラテジー',sim='シミュレーション',race='レース',sport='スポーツ',mind='パズル・ボード',adv='アドベンチャー',horror='ホラー',music='音楽',party='パーティー'),
@@ -72,6 +88,7 @@ def credit(c,l):
     lic=(re.search(r'(CC BY-SA 4\.0|AGPL|GPL|MIT)',c) or [''])[0]
     return [f'official project images, {lic} license',f'プロジェクト公式画像、{lic}ライセンス',f'프로젝트 공식 이미지, {lic} 라이선스'][i]+(['; cropped','、トリミング済み',', 일부 잘라냄'][i] if '裁切' in c else '')
 AU={'OpenFront 團隊':'OpenFront Team','Freeciv 開源社群':'Freeciv community','非營利組織 Lichess':'Lichess (non-profit)','Smogon 社群':'Smogon community','Maddy Thorson、Noel Berry':'Maddy Thorson, Noel Berry','DCSS 開發團隊':'DCSS team','Alarts 等人':'Alarts and others'}
+AI['zh-Hans']=conv(AI['zh-Hant'])
 TR={}
 for l in('en','ja','ko'):
     TR[l]={}
@@ -109,7 +126,7 @@ def head(l,p,title,desc,img,root,ld):
 <script type="application/ld+json">{J(ld)}</script></head><body>
 '''
 def top(l,root,home,p): 
-    u=UI[l]; return f'<header><div class="w"><a class="b" href="{home}">{LOGO}Sprocade</a><a href="{home}">{u["home"]}</a><a href="{root}#dev">{u["up"]}</a></div></header>\n<div class="w">{pick(l,root,p)}</div>\n'
+    u=UI[l]; return f'<header><div class="w"><a class="b" href="{home}">{LOGO}Sprocade</a><a href="{home}">{u["home"]}</a><a href="{home}ai-games/">{AI[l]["nav"]}</a><a href="{root}#dev">{u["up"]}</a></div></header>\n<div class="w">{pick(l,root,p)}</div>\n'
 def vid(v):
     if not v: return ''
     q=urlparse(v)
@@ -127,7 +144,7 @@ def page(g,l):
     if n: ld['image']=img
     if au: ld['author']={'@type':'Organization','name':au}
     h=head(l,p,u['title'].format(t=t,c=cat(g['cat'],l)),u['desc'].format(t=t,g=tag),img,root,ld)+top(l,root,home,p)
-    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><a class="go" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a>'
+    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><a class="go" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a><button class="share" data-ok="{SHARE[l][1]}">{SHARE[l][0]}</button>'
     v=vid(g['video']);th=n>1 or v
     if n:
         b=(f'<button class="vt" {v}><img src="{S(1)}" alt="" width="1280" height="800"><span>{u["watch"]}</span></button>' if v else '')+''.join(f'<button data-i="{S(i)}" aria-label="{u["nth"].format(n=i)}"><img src="{S(i)}" alt="{e(u["shot"].format(t=t,n=i))}" width="1280" height="800" loading="lazy"></button>' for i in range(1,n+1))
@@ -141,12 +158,13 @@ def page(g,l):
     h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+'</main>\n'
     h+=f'<footer><div class="w s">{u["foot"]} <a href="{k}">{u["edit"]}</a>{u["sep"]}<a href="{k}">{u["rep"]}</a></div></footer>'
     if n and th: h+="<script>document.querySelector('.th').onclick=function(e){var b=e.target.closest('button'),s=document.getElementById('st'),d,x;if(!b)return;d=b.dataset;if(d.i){x=new Image(1280,800);x.src=d.i;x.alt='"+u['view']+"'}else if(d.f){x=document.createElement('iframe');x.src=d.f;x.title='"+u['vid']+"';x.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}else{x=document.createElement('video');x.src=d.v;x.controls=x.autoplay=x.playsInline=true}s.replaceChildren(x)}</script>"
+    h+="<script>document.querySelector('.share').onclick=async function(){var b=this,u=document.querySelector('link[rel=canonical]').href,t=document.querySelector('h1').textContent;try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);b.textContent=b.dataset.ok}}catch(e){if(e.name!=='AbortError')prompt('',u)}}</script>"
     wr(d+p+'index.html',h+'</body></html>\n')
 def chips(g,l):
     c=UI[l]['chip'];return ''.join(f'<i>{x}</i>' for x in [g['login']=='n' and c['nolog'],g['pay']=='n' and c['free'],g['pay']=='p' and c['paid'],g['phone']=='y' and c['phone']] if x)
-def cardh(g,l,big):
-    t,tag,_,_=loc(g,l);im=f'<img src="../shots/{g["id"]}-1.webp" alt="" width="1280" height="800" loading="lazy">' if big and g.get('shots') else ''
-    return f'<li><a href="g/{g["id"]}/">{im}{e(t)}</a><span>{e(tag)}</span><div class="ch">{chips(g,l)}</div></li>'
+def cardh(g,l,big,up='../',gp=''):
+    t,tag,_,_=loc(g,l);im=f'<img src="{up}shots/{g["id"]}-1.webp" alt="" width="1280" height="800" loading="lazy">' if big and g.get('shots') else ''
+    return f'<li><a href="{gp}g/{g["id"]}/">{im}{e(t)}</a><span>{e(tag)}</span><div class="ch">{chips(g,l)}</div></li>'
 ADDED=re.findall(r'(\w+): \'',re.search(r'const ADDED = \{(.*?)\}',rd('catalog.js'))[1])
 def homep(l,d):
     u=UI[l];by={g['id']:g for g in G}
@@ -158,7 +176,16 @@ def homep(l,d):
         if X: h+=f'<h2>{e(cap(cat(k,l)))} <small>{u["n"].format(n=len(X))}</small></h2><ul>'+''.join(cardh(g,l,0) for g in X)+'</ul>\n'
     h+=f'<h2>{u["mk"]}</h2><p>{u["mkb"]}</p><a class="go" href="../#dev">{u["up"]}</a></main>\n<footer><div class="w s">{u["disc"]} {u["foot"]}</div></footer></body></html>\n'
     wr(d+'index.html',h)
+def aipage(l,d):
+    a=AI[l];by={g['id']:g for g in G};A=[by[x] for x in AI_NEW if x in by];J2=[by[x] for x in AI_JAM if x in by];n=len(A)+len(J2);root='../' if not d else '../../';p='ai-games/'
+    ld=[{'@context':'https://schema.org','@type':'FAQPage','inLanguage':l,'mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':t}} for q,t in a['f']]},
+        {'@context':'https://schema.org','@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':loc(g,l)[0],'url':f"{B}{d}g/{g['id']}/"} for i,g in enumerate(A+J2,1)]}]
+    h=head(l,p,a['t'].format(n=n),a['d'].format(n=n),B+'og.png',root,ld)+top(l,root,'../',p)
+    h+=f'<main class="w"><div class="t n"><div><h1>{a["h"].format(n=n)}</h1><p class="d">{a["i"]}</p></div></div>\n<h2>{a["a"]}</h2><ul class="cards">'+''.join(cardh(g,l,1,root,'../') for g in A)+f'</ul>\n<h2>{a["b"]}</h2><ul>'+''.join(cardh(g,l,0,root,'../') for g in J2)+f'</ul>\n<h2>{a["q"]}</h2>'+''.join(f'<h3>{e(q)}</h3><p class="d">{e(t)}</p>' for q,t in a['f'])
+    u=UI[l];h+=f'<h2>{u["mk"]}</h2><p>{u["mkb"]}</p><a class="go" href="{root}#dev">{u["up"]}</a></main>\n<footer><div class="w s">{u["disc"]} {u["foot"]}</div></footer></body></html>\n'
+    wr(d+p+'index.html',h)
 for l,d,_ in LANGS:
+    aipage(l,d)
     for r in (d+'g',):
         if d and os.path.isdir(r): shutil.rmtree(r)
     for g in G: page(g,l)
@@ -178,11 +205,13 @@ wr('index.html',s)
 old=dict(re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>',rd('sitemap.xml')));import datetime
 today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
 x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-for p in ['']+[f'g/{g["id"]}/' for g in G]:
+for p in ['','ai-games/']+[f'g/{g["id"]}/' for g in G]:
     a=''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{B}{d}{p}"/>' for l,d,_ in LANGS)
     for l,d,_ in LANGS: x+=f'<url><loc>{B}{d}{p}</loc><lastmod>{old.get(B+d+p,today)}</lastmod>{a}</url>\n'
 x+=f'<url><loc>{B}upload/</loc><lastmod>{old.get(B+"upload/",today)}</lastmod></url>\n</urlset>\n'
 wr('sitemap.xml',x)
+wr('sitemap.txt','\n'.join(re.findall(r'<loc>(.*?)</loc>',x))+'\n')
+s=rd('index.html');i=s.index('<div class="ab">')+len('<div class="ab">');s=re.sub(r'<!--ai-->.*?<!--/ai-->','',s,flags=re.S);wr('index.html',s[:i]+'<!--ai--><p style="margin:0 0 10px"><a href="ai-games/" style="color:var(--cy)">AI 遊戲推薦：開發者投稿與 AI 遊戲比賽作品</a></p><!--/ai-->'+s[i:])
 s=rd('llms.txt');i=s.index('## 遊戲\n')
 s=re.sub(r'## 語言\n.*?\n\n','',s[:i],flags=re.S)+'## 語言\n'+'\n'.join(f'- [{n}]({B}{d})' for _,d,n in LANGS)+'\n\n## 遊戲\n'+''.join(f'- [{g["title"]}]({B}g/{g["id"]}/): {g["tag"]}\n' for g in G)
 wr('llms.txt',s)
