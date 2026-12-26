@@ -10,6 +10,14 @@
 - [召喚峽谷](https://sprocade.github.io/g/summongorge/): 帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。
 - [週末市集](https://sprocade.github.io/g/weekendmarket/): 走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。
 - [民國亂世](https://sprocade.github.io/g/minguo/): 民國軍閥混戰的 3D 開放世界：從一匹馬、一把大刀開始，招兵買馬、攻城掠地。
+- [臺北狂飆](https://sprocade.github.io/g/taipeirush/): 騎車開車逛遍西門町、臺北 101 的 3D 開放世界，台灣獨立開發。
+- [A Game About Capybaras Delivering Food](https://sprocade.github.io/g/capybara/): 水豚騎車送外賣，貨疊得越高越晃。Vibe Jam 2026 冠軍。
+- [Tiny Skies](https://sprocade.github.io/g/tinyskies/): 開著雙翼機，繞一顆小小的星球慢慢探險。
+- [HALDANE-4](https://sprocade.github.io/g/haldane4/): 南極冰層下，一艘沒有窗戶的潛艇，你只有一台終端機。
+- [Null Range](https://sprocade.github.io/g/nullrange/): 第一人稱太空戰機，和其他玩家在深空纏鬥。
+- [FULL SEND](https://sprocade.github.io/g/fullsend/): 俯視角賽車，刷圈速、比排行榜，也能開房跟朋友比。
+- [Great Taxi Assignment](https://sprocade.github.io/g/greattaxi/): 80 年代霓虹城市的計程車，時間到之前把客人送到。
+- [VibeSail](https://sprocade.github.io/g/vibesail/): 看風向、調船帆，在海上放鬆航行或參加每日賽。
 - [The Lost Storm](https://sprocade.github.io/g/loststorm/): 四個章節的黑暗奇幻動作 RPG，一打開就能砍。
 - [Server Survival](https://sprocade.github.io/g/serversurvival/): 你是雲端架構師，在 DDoS 攻擊中守住整套系統。
 - [Cayley](https://sprocade.github.io/g/cayley/): 真實地形、即時天氣的瀏覽器飛行模擬。
