@@ -636,17 +636,17 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
 $('q').oninput = drawMenu; $('sort').onchange = draw;
 document.addEventListener('click', e => { if (!$('mega').hidden && !e.target.closest('#mega,#mbtn')) mega(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mega').hidden) { mega(false); $('mbtn').focus(); } });
-// 看板自動移動：可暫停；滑鼠停留、鍵盤操作或手指滑動時會停下
+// 看板持續移動：滑鼠停留或點過都不停；手指滑動時讓開一下，按暫停或用鍵盤選取卡片時才停
 let run = false, hold = 0, pos = 0, lastT = 0;
 const board = $('board0');
 function setRun(on) { run = on; $('pause').textContent = on ? '暫停' : '播放'; $('pause').setAttribute('aria-label', on ? '暫停看板移動' : '播放看板移動'); if (on) requestAnimationFrame(t => { lastT = t; move(t); }); }
 function move(t) {
   if (!run) return; const dt = Math.min(t - lastT, 50) / 1000; lastT = t; const S = board.children, half = S.length > 1 ? S[1].offsetLeft - S[0].offsetLeft : 0;
   if (Math.abs(board.scrollLeft - pos) > 2) pos = board.scrollLeft;
-  if (half && t > hold && !board.matches(':hover,:focus-within') && board.offsetParent) { pos += 42 * dt; if (pos >= half) pos -= half; board.scrollLeft = pos; }
+  if (half && t > hold && !board.querySelector(':focus-visible') && board.offsetParent) { pos += 42 * dt; if (pos >= half) pos -= half; board.scrollLeft = pos; }
   requestAnimationFrame(move);
 }
-for (const t of ['touchstart', 'touchmove', 'wheel']) board.addEventListener(t, () => hold = performance.now() + 3500, { passive: true });
+for (const t of ['touchstart', 'touchmove', 'touchend', 'wheel']) board.addEventListener(t, () => hold = performance.now() + (t === 'touchstart' ? 1200 : 500), { passive: true });
 setRun(!matchMedia('(prefers-reduced-motion:reduce)').matches);
 $('ad-line').oninput = $('ad-g').onchange = prevAd;
 $('ad-img').onchange = async e => { const f = e.target.files[0]; adPic = ''; try { if (f) adPic = await shrink(f, 960, 480); } catch (x) { e.target.value = ''; $('admsg').textContent = why(x); } prevAd(); };
