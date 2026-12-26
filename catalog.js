@@ -17,10 +17,11 @@ const CATS = {
 };
 // 舊分類代號對照
 const OLD_CATS = { mmo: 'rpg', solo: 'act' };
-const SUB = { summongorge: 'rpg.arpg', loststorm: 'rpg.arpg', serversurvival: 'rts.td', cayley: 'sim.fly', hexgl: 'race.time', krunker: 'fps.fp', venge: 'fps.fp', warbrokers: 'fps.field', narrowone: 'fps.bow', survev: 'fps.br', polytrack: 'race.time', smashkarts: 'race.kart', openfront: 'rts.live', generals: 'rts.live', freeciv: 'rts.turn', travian: 'rts.ally', lichess: 'mind.board', tetrio: 'mind.block', geoguessr: 'mind.guess', showdown: 'rpg.turn', flyff: 'rpg.mmo', hordes: 'rpg.mmo', steinworld: 'rpg.mmo', vampire: 'act.horde', celeste: 'act.plat', dcss: 'rpg.crawl', backpackhero: 'card.deck', dieinthedungeon: 'card.deck', slaytheweb: 'card.deck', dominion: 'card.duel', superautopets: 'card.auto', bloxd: 'box.world', townscaper: 'box.build', basketballgm: 'sport.gm', fallenlondon: 'rpg.text', adarkroom: 'adv.text' };
+const SUB = { summongorge: 'rpg.arpg', weekendmarket: 'sim.biz', loststorm: 'rpg.arpg', serversurvival: 'rts.td', cayley: 'sim.fly', hexgl: 'race.time', krunker: 'fps.fp', venge: 'fps.fp', warbrokers: 'fps.field', narrowone: 'fps.bow', survev: 'fps.br', polytrack: 'race.time', smashkarts: 'race.kart', openfront: 'rts.live', generals: 'rts.live', freeciv: 'rts.turn', travian: 'rts.ally', lichess: 'mind.board', tetrio: 'mind.block', geoguessr: 'mind.guess', showdown: 'rpg.turn', flyff: 'rpg.mmo', hordes: 'rpg.mmo', steinworld: 'rpg.mmo', vampire: 'act.horde', celeste: 'act.plat', dcss: 'rpg.crawl', backpackhero: 'card.deck', dieinthedungeon: 'card.deck', slaytheweb: 'card.deck', dominion: 'card.duel', superautopets: 'card.auto', bloxd: 'box.world', townscaper: 'box.build', basketballgm: 'sport.gm', fallenlondon: 'rpg.text', adarkroom: 'adv.text' };
 // 真實遊戲截圖：[張數, 授權說明]
 const SHOTS = {
   summongorge: [5, '作者提供'],
+  weekendmarket: [8, '作者提供'],
   loststorm: [3, 'The Lost Storm 專案官方截圖，MIT 授權'],
   openfront: [2, 'OpenFront 官方截圖，CC BY-SA 4.0，經裁切'],
   freeciv: [1, 'Freeciv-web 專案截圖，AGPL 授權專案'],
@@ -31,12 +32,13 @@ const SHOTS = {
   lichess: [1, 'Lichess 棋盤畫面，AGPL 授權專案，經裁切'],
 };
 // 註冊與費用 [註冊 y/n, 費用 n=免費 p=免費含付費內容 y=付費]；不確定就留空，不標示
-const FACT = { summongorge: 'n,n', loststorm: 'n,p', steinworld: 'y,', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', venge: ',p', openfront: ',p', freeciv: ',n', travian: 'y,p', lichess: 'n,n', geoguessr: 'y,p', showdown: ',n', flyff: 'y,p', vampire: 'n,n', celeste: 'n,n', dcss: ',n', backpackhero: 'n,n', dieinthedungeon: 'n,n', slaytheweb: ',n', dominion: ',p', superautopets: ',p', bloxd: ',p', townscaper: 'n,n', basketballgm: 'n,n', fallenlondon: 'y,p', adarkroom: ',n' };
+const FACT = { summongorge: 'n,n', weekendmarket: 'n,n', loststorm: 'n,p', steinworld: 'y,', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', venge: ',p', openfront: ',p', freeciv: ',n', travian: 'y,p', lichess: 'n,n', geoguessr: 'y,p', showdown: ',n', flyff: 'y,p', vampire: 'n,n', celeste: 'n,n', dcss: ',n', backpackhero: 'n,n', dieinthedungeon: 'n,n', slaytheweb: ',n', dominion: ',p', superautopets: ',p', bloxd: ',p', townscaper: 'n,n', basketballgm: 'n,n', fallenlondon: 'y,p', adarkroom: ',n' };
 // 宣傳影片網址（YouTube、Vimeo、Bilibili），格式：代號: 'https://…'
 const VIDEO = {};
 const LINKS = [
   // gid, 名稱, 作者, 類型, 篇幅(m/l), 手機(y/n/空), 多人, 網址, 一句話, 介紹
   ['summongorge', '召喚峽谷', '', 'rpg', 'l', 'y', 0, 'https://summon-gorge.github.io/', '帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。', '2D 橫向捲軸即時動作 RPG。從劍士、弓箭手、盜賊、法師選一個職業，帶著會進化的屬性靈魂打怪、練等、轉職、挑戰巨大王，還有衝裝、寵物和兩百多件時裝。適合長期養成。\n\n電腦用鍵盤，手機有觸控按鈕。\n\n目前封測為單人遊玩，隊友由電腦操作；正式公測將開放多人連線。\n\n不用註冊，封測期間完全免費，每個角色送 10,000 點，儲值還沒開放。進度存在你自己的瀏覽器裡，換裝置不會同步。'],
+  ['weekendmarket', '週末市集', '', 'sim', '', 'y', 0, 'https://claude.ai/artifact/4Mmh6NA3Lrvy1g8GbUnUod', '走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。', '第一人稱 3D 逛街遊戲。先換造型，再逛生活小街、二手市集、百貨商城、3C 專賣街和服裝大道，走進店裡看商品，體驗購物籃、下單和退貨。\n\n也能上傳照片開一間自己的店。外部玩家開的店只存在自己的瀏覽器。\n\n電腦用 WASD 走路、Shift 跑步、拖曳畫面轉頭，手機用搖桿。沒有關卡，可以自由逛。\n\n目前是測試版，付款不會扣錢，免費玩，不用另外註冊遊戲帳號。'],
   ['loststorm', 'The Lost Storm', 'Margin Systems', 'mmo', 'l', 'y', 1, 'https://theloststorm.com/play/', '四個章節的黑暗奇幻動作 RPG，一打開就能砍。', '等角視角的 3D 動作角色扮演。從刀刃、弩、法杖或重武器中選一條路，在龐大的技能樹裡組出自己的流派，一路打穿四個章節；官方版可以邀最多三位朋友連線合作。電腦和觸控裝置都能玩，不用註冊。目前是公開測試版。'],
   ['serversurvival', 'Server Survival', 'Kostyantyn Pshenychnyy', 'rts', 'm', 'n', 0, 'https://pshenok.github.io/server-survival/', '你是雲端架構師，在 DDoS 攻擊中守住整套系統。', '用防火牆、快取、資料庫和運算節點搭出一座機房，擋住越來越兇的流量與攻擊，同時顧好預算和信譽。有生存模式、25 關戰役和自由沙盒。'],
   ['cayley', 'Cayley', 'Lionel Mora', 'race', 'l', 'n', 0, 'https://lauramionel.github.io/cayley-flight-simulator', '真實地形、即時天氣的瀏覽器飛行模擬。', '九架飛機各自依照公開的幾何與性能資料建模，飛在真實地形與即時天氣之上。座艙儀表可以操作，鍵盤就能飛，也支援搖桿。偏硬派，適合想認真學飛的玩家。'],
@@ -73,4 +75,4 @@ const LINKS = [
   ['fallenlondon', 'Fallen London', 'Failbetter Games', 'rpg', 'l', 'y', 0, 'https://www.fallenlondon.com/', '倫敦被蝙蝠偷走了，你在地底展開新的人生。', '以文字為主的開放世界 RPG，背景是沉入地底的維多利亞時代倫敦。每天有固定的行動次數，用選擇累積能力、解開故事。全英文，文字量很大。\n\n免費遊玩，部分故事需要付費。'],
   ['adarkroom', 'A Dark Room', 'Doublespeak Games', 'adv', 'm', '', 0, 'https://adarkroom.doublespeakgames.com/', '從點燃一堆火開始，慢慢發現外面的世界。', '極簡的文字冒險。一開始只有一間冷冰冰的房間和一個按鈕，接著會長出村莊、探索與戰鬥。最好什麼都別查，直接開始。免費且開源，有繁體中文。'],
 ].map((a, i) => ({ gid: 'link-' + a[0], title: a[1], studio: a[2], cat: (SUB[a[0]] || a[3]).split('.')[0], sub: (SUB[a[0]] || '').split('.')[1] || '', login: (FACT[a[0]] || ',').split(',')[0], pay: (FACT[a[0]] || ',').split(',')[1], video: VIDEO[a[0]] || '', size: a[4], phone: a[5], multi: !!a[6], url: a[7], tag: a[8], desc: a[9], ctrl: '', rank: 'none', at: -i, ver: 1, pick: true, ...(SHOTS[a[0]] ? { shots: Array.from({ length: SHOTS[a[0]][0] }, (_, k) => `shots/${a[0]}-${k + 1}.webp`), credit: SHOTS[a[0]][1] } : {}) }));
-const FOCUS = ['link-summongorge', 'link-loststorm', 'link-openfront', 'link-cayley', 'link-serversurvival', 'link-freeciv'];
+const FOCUS = ['link-summongorge', 'link-weekendmarket', 'link-loststorm', 'link-openfront', 'link-cayley', 'link-serversurvival', 'link-freeciv'];
