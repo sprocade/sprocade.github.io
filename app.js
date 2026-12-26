@@ -110,7 +110,13 @@ function tile({ g, ad }) {
   const own = ad?.cv, o = own ? { uid: ad.uid, gid: 'ad', cp: 'ad-' + ad.cv, ch: ad.ch, cv: ad.cv, dc: 'ad-' + ad.uid, title: g.title } : g, src = coverSrc(o);
   return `<a class="k3" href="#game-${esc(g.gid)}"><span class="f3"><img data-c="${esc(o.dc || o.gid)}" ${src ? `src="${esc(src)}"` : 'hidden'} alt=""><span class="cap"><span class="lab">${ad ? '廣告' : '平台推薦'}</span><strong>${esc(g.title)}</strong><span>${esc(ad?.line || g.tag)}</span><small>${esc(g.studio)}</small></span></span></a>`;
 }
+function drawNew() {
+  const day = d => Math.floor((Date.now() + 288e5) / 864e5) - Date.parse(d) / 864e5;
+  const L = Object.entries(ADDED).map(([k, d]) => ({ g: find('link-' + k), n: day(d) })).filter(x => x.g && x.n >= 0 && x.n < 7).sort((a, b) => a.n - b.n).slice(0, 4);
+  $('nw').hidden = !L.length; $('nwg').innerHTML = L.map(x => card(x.g, 0, x.n ? `${x.n} 天前上架` : '今天上架')).join('');
+}
 function drawBoard() {
+  drawNew();
   const g0 = find(FOCUS[0]), ld = `<span class="f3"><img src="${coverSrc(g0)}" alt="${esc(g0.title)} 的遊戲畫面"><span class="cap"><span class="lab">主打遊戲</span><strong>${esc(g0.title)}</strong><span>${esc(g0.tag)}</span><span class="ch">${chips(g0)}</span></span></span>`; if ($('lead').dataset.g !== g0.gid) { $('lead').dataset.g = g0.gid; $('lead').href = '#game-' + g0.gid; $('lead').innerHTML = ld; }
   let A = ads.map(ad => ({ ad, g: adGame(ad) })).filter(x => x.g).sort((a, b) => b.ad.at - a.ad.at); const k = Math.floor(seat * A.length); A = [...A.slice(k), ...A.slice(0, k)];
   const L = [...A, ...FOCUS.slice(1).map(id => ({ g: find(id) })).filter(x => x.g).slice(0, Math.max(0, 5 - A.length))].map(tile);

@@ -37,6 +37,8 @@ const SHOTS = {
 const FACT = { summongorge: 'n,n', weekendmarket: 'n,n', minguo: 'n,n', xiuxian: 'y,n', mangarumble: 'n,n', taipeirush: 'n,n', capybara: 'n,n', tinyskies: 'n,n', haldane4: 'n,n', nullrange: 'n,n', fullsend: ',n', greattaxi: 'n,n', vibesail: ',n', loststorm: 'n,p', steinworld: 'y,', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', venge: ',p', openfront: ',p', freeciv: ',n', travian: 'y,p', lichess: 'n,n', geoguessr: 'y,p', showdown: ',n', flyff: 'y,p', vampire: 'n,n', celeste: 'n,n', dcss: ',n', backpackhero: 'n,n', dieinthedungeon: 'n,n', slaytheweb: ',n', dominion: ',p', superautopets: ',p', bloxd: ',p', townscaper: 'n,n', basketballgm: 'n,n', fallenlondon: 'y,p', adarkroom: ',n' };
 // 宣傳影片網址（YouTube、Vimeo、Bilibili），格式：代號: 'https://…'
 const VIDEO = {};
+// 上架日期（台灣時間），越新排越前；7 天內會出現在首頁「本週新上架」
+const ADDED = { xiuxian: '2026-12-26', minguo: '2026-12-26', weekendmarket: '2026-12-26', mangarumble: '2026-12-26' };
 const LINKS = [
   // gid, 名稱, 作者, 類型, 篇幅(m/l), 手機(y/n/空), 多人, 網址, 一句話, 介紹
   ['summongorge', '召喚峽谷', '', 'rpg', 'l', 'y', 0, 'https://summon-gorge.github.io/', '帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。', '2D 橫向捲軸即時動作 RPG。從劍士、弓箭手、盜賊、法師選一個職業，帶著會進化的屬性靈魂打怪、練等、轉職、挑戰巨大王，還有衝裝、寵物和兩百多件時裝。適合長期養成。\n\n電腦用鍵盤，手機有觸控按鈕。\n\n目前封測為單人遊玩，隊友由電腦操作；正式公測將開放多人連線。\n\n不用註冊，封測期間完全免費，每個角色送 10,000 點，儲值還沒開放。進度存在你自己的瀏覽器裡，換裝置不會同步。'],

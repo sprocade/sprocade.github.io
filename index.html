@@ -70,6 +70,7 @@ section.p{padding-block:clamp(38px,5vw,66px)}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.noimg{padding:10px 12px}.noimg b{font-size:18px}.noimg i{font-size:13px;line-height:1.35}.k3{--rx:4deg;--ry:-6deg}.k3::before{transform:translate3d(5px,6px,-10px)}.grid .card h3{font-size:16px}.grid .card p{display:none}.grid .meta{font-size:13px}}
 </style>
 <section class="p bd" aria-label="遊戲看板"><div class="w gh"><h2>遊戲看板</h2><button class="txt" id="pause" data-act="pause">暫停</button><a class="txt adl" href="#dev" data-act="adslot">刊登我的遊戲</a></div><div id="board0"></div></section>
+<section class="p w" id="nw" style="padding-top:0" hidden><div class="gh"><h2>本週新上架</h2><a class="txt adl" href="#dev">上傳我的遊戲</a></div><div class="grid" id="nwg"></div></section>
 <section class="p w" id="all" style="padding-top:0"><div class="gh" id="list"><h2 id="gt"></h2><span class="soft" id="gn"></span></div><p class="soft" id="rkn" role="status"></p><div id="subs"></div><div class="tools"><input id="q" type="search" placeholder="搜尋遊戲或作者" aria-label="搜尋遊戲或作者"><select id="sort" aria-label="排序"><option value="new">最新</option><option value="hot">熱門</option><option value="played">最多人玩</option><option value="good">評分最高</option></select></div>
 <div class="chips" id="chips"></div><p class="soft" id="note" role="status"></p><div class="grid" id="grid"></div><div id="more" hidden><h2 id="mt">更多遊戲</h2><p class="soft">這些遊戲還沒有公開畫面，可以先看介紹再前往。</p><ul id="mlist"></ul></div></section>
 <div id="shelves"></div>
@@ -145,6 +146,6 @@ dialog{border:1px solid var(--mg);padding:26px;background:var(--panel);color:var
 </style>
 <div id="play" role="dialog" aria-label="遊玩" hidden><header><button data-act="exit">離開</button><b id="pt"></b><span id="ps"></span><button data-act="again">重新開始</button><button data-act="full" id="fs">全螢幕</button></header><div id="stage"></div><div id="errs" hidden></div></div>
 <dialog id="ask"><p id="askt"></p><div class="row"><button id="askn">取消</button><button class="pri" id="asky">確定</button></div></dialog>
-<script src="catalog.js?v=e11177f7"></script><script src="app.js?v=5c153bce"></script><script src="fx.js?v=a8b558bb"></script>
+<script src="catalog.js?v=cc0c3770"></script><script src="app.js?v=ac362a89"></script><script src="fx.js?v=a8b558bb"></script>
 
 </body></html>
