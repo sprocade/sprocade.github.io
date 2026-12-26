@@ -463,6 +463,7 @@ const PROMPT = c => `你是我的遊戲上架代理人。請幫我準備好全�
 2. 確認它符合收錄標準：任何人打開網址就能玩，不是私人連結、短網址或只能下載的檔案；內容足以玩半小時以上；網址是 https 開頭。禁止色情內容，也不收詐騙、惡意程式和違法內容，其他類型都可以。明顯不符合才停下來告訴我原因。
 ${c ? `平台只收作者本人的遊戲。如果你能修改這款遊戲的檔案，請直接在首頁的 head 加上 <meta name="sprocade-verify" content="${c.v}">，並提醒我重新發布；如果我明顯不是作者，就停下來告訴我不能投稿。
 ` : ''}   準備 5 張以上的遊戲截圖，這是必要的。由你實際打開遊戲截取，每張內容不同：標題畫面、實際遊玩、戰鬥或主要玩法、介面或角色、後期或特色內容。橫式 1280×800 左右，JPG，每張 500 KB 以內，只能用真實畫面，不要用 AI 生成的圖，也不要拍到個人資料。你能修改遊戲檔案，就存成遊戲網站裡的 sprocade/1.jpg 到 sprocade/5.jpg 並重新發布，確認每個網址都打得開。你不能截圖或上傳時，才請我提供缺的張數。
+   遊戲放在 claude.ai 時，圖片不會有單獨的網址，不要因此停下來：把截圖放進一個新的 Claude 頁面（artifact），shots 填空陣列，shotpage 填那個頁面的網址，並請我把那個頁面和遊戲都按 Share，選 Anyone with the link。做不出截圖頁就把 shotpage 留空，遊戲有公開就能投稿，站長會自己從遊戲裡截圖。
 3. 產生「上架碼」，格式是下面這個 JSON，全部用繁體中文填寫，不要改欄位名稱：
 {
   "title": "遊戲名稱，40 字以內",
@@ -478,8 +479,9 @@ ${c ? `平台只收作者本人的遊戲。如果你能修改這款遊戲的檔�
   "login": "y=需要註冊才能玩、n=不用註冊、空字串=不確定",
   "pay": "n=完全免費、p=免費但有付費內容、y=需要付費、空字串=不確定",
   "acct": "y=遊戲程式已支援從網址 #player- 讀取平台暱稱、空字串=不支援或不確定",
-  "shots": ["5 到 8 張真實遊戲畫面的公開圖片網址，https 開頭，第一張當入口圖"],
-  "video": "宣傳影片網址，沒有就空字串。最簡單是把 mp4 放在遊戲網站的 sprocade/video.mp4，填那個網址；已經有 YouTube、Vimeo 或 Bilibili 影片也可以"
+  "shots": ["5 到 8 張真實遊戲畫面的公開圖片網址，https 開頭，第一張當入口圖。遊戲放在 claude.ai 就填 []"],
+  "shotpage": "只有遊戲放在 claude.ai 才用：放截圖的 Claude 公開頁面網址，沒有就空字串",
+  "video": "宣傳影片網址，沒有就空字串。最簡單是把 mp4 放在遊戲網站的 sprocade/video.mp4，填那個網址；遊戲放在 claude.ai 就先留空；已經有 YouTube、Vimeo 或 Bilibili 影片也可以"
 }
 ${LINK('同意並上架《遊戲名稱》', c)}
    再一句：點下去就表示我同意入口公約。${c ? `
@@ -487,7 +489,7 @@ ${LINK('同意並上架《遊戲名稱》', c)}
    再一句：證明你是作者：把驗證碼 ${c.v} 放到遊戲頁上，說明文字或原始碼都可以。站長看到才會公開，公開後可以拿掉。
    最後問一句：要不要我順便做一支 15 到 30 秒的宣傳影片？（我說要，再做；只能用真實的遊戲畫面。做好存成遊戲網站裡的 sprocade/video.mp4，不用上傳 YouTube，再給我一個新的投稿連結。）` : ''}
    只有遊戲網址是 claude.ai 的 artifact 時：你能查到它已經公開，就不用提；還沒公開或查不到，才加一句：「別人要能玩，請到遊戲頁按 Share，選 Anyone with the link，只要做一次。」
-截圖不到 5 張，不要產生連結，先告訴我還缺幾張。我點連結之前，不要說已經送出。連結真的做不出來時，才把 JSON 放進程式碼區塊給我，請我貼到這份表單的「上架資料」：${FORM.split('?')[0]}
+遊戲不在 claude.ai、截圖又不到 5 張時，不要產生連結，先告訴我還缺幾張；遊戲在 claude.ai 就照樣產生連結。我點連結之前，不要說已經送出。連結真的做不出來時，才把 JSON 放進程式碼區塊給我，請我貼到這份表單的「上架資料」：${FORM.split('?')[0]}
 
 入口公約：平台只放連結和介紹，不複製、改作或搬走遊戲；我是作者或已取得授權；平台可以在遊戲頁展示我提供的遊戲截圖和宣傳影片；我隨時可以要求下架。`;
 const asCode = g => ({ id: g.gid, title: g.title, studio: g.studio, url: g.url, tag: g.tag, desc: g.desc, cat: g.cat, sub: g.sub, size: g.size, phone: g.phone, multi: g.multi ? 'y' : '', login: g.login, pay: g.pay, acct: g.acct, video: g.video, note: '' });
@@ -512,7 +514,7 @@ const EDIT = g => { const f = PROMPT(), t = f.slice(f.indexOf('{\n  "title"'), f
 1. 只問我一題：「你想改什麼？」我可以說得很隨便，例如「介紹寫短一點」「加上新角色」「換截圖」。我說「你幫我改」，就打開遊戲連結看現在的版本，自己把介紹改得更清楚、更吸引人。只能寫遊戲裡真的有的內容，不要編造。
 2. 根據下面的現有資料改好需要改的欄位，沒提到的照抄。url 不能改。在 note 用一句話寫這次改了什麼。
 ${JSON.stringify(now, null, 2)}
-3. 各欄位的填法如下。畫面有變才重新截圖，附 5 張以上；沒變就不要放 shots。
+3. 各欄位的填法如下。畫面有變才重新截圖，附 5 張以上（遊戲放在 claude.ai 就改填 shotpage）；沒變就不要放 shots。
 ${t}
 ${devc ? '' : `   做連結前，再問我管理碼（上架時拿到的，格式像 ABCD-EFGH）。我忘記了就填「忘記」，並提醒我：站長會用其他方式確認我是作者。
 `}${LINK(`送出《${g.title}》的修改`, c).replace(/ 和 "verify":""/, '').replace('（照抄）', devc ? '（照抄）' : '（換成我給你的管理碼）')}
@@ -532,12 +534,12 @@ function readCode() {
   if (S('desc').length < 40) bad.push('詳細介紹不到 40 字（desc）'); if (S('desc').length > 2000) bad.push('詳細介紹超過 2000 字');
   if (!url) bad.push('網址必須是 https 開頭（url）'); if (!Object.hasOwn(CATS, S('cat'))) bad.push(`類型要填 ${Object.keys(CATS).join('、')} 其中一個（cat）`); else if (S('sub') && !Object.hasOwn(CATS[S('cat')][1], S('sub'))) bad.push(`${CATS[S('cat')][0]}的細項要填 ${Object.keys(CATS[S('cat')][1]).join('、')} 其中一個，或留空（sub）`); if (!Object.hasOwn(SIZES, S('size'))) bad.push('篇幅要填 m 或 l（size）');
   if (url && [...all(), ...raw].some(g => g.gid !== upd?.gid && eq(g))) bad.push('這個連結已經收錄了');
-  const pics = [...new Set((Array.isArray(j.shots) ? j.shots : []).filter(x => typeof x === 'string').map(x => goodURL(x.trim())).filter(Boolean))].slice(0, 8); if (pics.length < 5 && (!upd || j.shots?.length)) bad.push(`遊戲截圖至少要 5 張不同的 https 網址，現在有 ${pics.length} 張（shots）`);
+  const pics = [...new Set((Array.isArray(j.shots) ? j.shots : []).filter(x => typeof x === 'string').map(x => goodURL(x.trim())).filter(Boolean))].slice(0, 8); const page = isArt(S('shotpage')) ? goodURL(S('shotpage')) : ''; if (pics.length < 5 && !isArt(url) && (!upd || j.shots?.length)) bad.push(`遊戲截圖至少要 5 張不同的 https 網址，現在有 ${pics.length} 張（shots）`);
   if (bad.length) return out('需要修正：' + bad.join('；') + '。把這段話貼回給你的 AI，它就會改好。');
   code = { title: S('title'), studio: S('studio'), tag: S('tag'), desc: S('desc'), url, cat: S('cat'), sub: S('sub'), size: S('size'), phone: ['y', 'n'].includes(S('phone')) ? S('phone') : '', multi: S('multi') === 'y' || j.multi === true ? 'y' : '', login: ['y', 'n'].includes(S('login')) ? S('login') : '', pay: ['n', 'p', 'y'].includes(S('pay')) ? S('pay') : '', acct: S('acct') === 'y' ? 'y' : '', video: vidURL(S('video')) };
   code.note = upd ? S('note') : ''; const vf = /^sprocade-[A-Z2-9]{8}$/.test(S('verify')) ? S('verify') : ''; $('vfy').textContent = owner && !upd ? vf ? `公開前先確認：遊戲頁或原始碼上找得到驗證碼 ${vf}。` : '這份資料沒有驗證碼，請先確認對方是作者。' : '';
   out(upd ? `檢查通過，這會更新你原本的「${upd.title}」。畫面沒變就不用換截圖。` : '檢查通過。附上遊戲截圖、同意入口公約後就能送出審核。'); $('shotnote').textContent = upd ? '（沒變可以不換）' : ''; $('usecode').textContent = upd ? '送出更新' : '送出審核'; $('c-tip').innerHTML = tip(code.url); const g = { ...code, gid: 'preview', multi: code.multi === 'y' };
-  $('codepre').innerHTML = `<div><h3>${esc(g.title)}</h3><p>${esc(g.tag)}</p></div><div><p class="soft">${esc(g.studio)}，${CATS[g.cat][0]}${g.sub ? `（${CATS[g.cat][1][g.sub]}）` : ''}，${esc(new URL(g.url).hostname)}</p><p class="pre">${esc(g.desc)}</p>${pics.length ? `<p>遊戲截圖：${pics.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">第 ${i + 1} 張</a>`).join('、')}</p>` : ''}${code.video ? `<p><a href="${esc(code.video)}" target="_blank" rel="noopener noreferrer">看宣傳影片</a></p>` : ''}</div>`; $('codeok').hidden = false; $('codeok').scrollIntoView({ block: 'nearest' });
+  $('codepre').innerHTML = `<div><h3>${esc(g.title)}</h3><p>${esc(g.tag)}</p></div><div><p class="soft">${esc(g.studio)}，${CATS[g.cat][0]}${g.sub ? `（${CATS[g.cat][1][g.sub]}）` : ''}，${esc(new URL(g.url).hostname)}</p><p class="pre">${esc(g.desc)}</p>${pics.length ? `<p>遊戲截圖：${pics.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">第 ${i + 1} 張</a>`).join('、')}</p>` : ''}${page ? `<p><a href="${esc(page)}" target="_blank" rel="noopener noreferrer">看截圖頁面</a></p>` : isArt(url) && !pics.length ? '<p class="flag">沒有附截圖，公開前請從遊戲裡截 5 張。</p>' : ''}${code.video ? `<p><a href="${esc(code.video)}" target="_blank" rel="noopener noreferrer">看宣傳影片</a></p>` : ''}</div>`; $('codeok').hidden = false; $('codeok').scrollIntoView({ block: 'nearest' });
 }
 
 async function rv(f) { const s = m => { const e = $('rvmsg'); if (e) e.textContent = m; }; s('處理中…'); try { const m = await f(); draw(); s(m); } catch (e) { s(why(e)); } }
