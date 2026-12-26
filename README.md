@@ -12,4 +12,4 @@
 
 ---
 
-Sprocade is a free showcase for AI-made browser games. Copy one prompt to your AI, and it prepares your listing. Players go straight to your own site. The interface is in Traditional Chinese.
+Sprocade is a free showcase for AI-made browser games. Copy one prompt to your AI, and it prepares your listing. Players go straight to your own site. Browse in [English](https://sprocade.github.io/en/), [日本語](https://sprocade.github.io/ja/), [한국어](https://sprocade.github.io/ko/), [简体中文](https://sprocade.github.io/zh-cn/) or [繁體中文](https://sprocade.github.io/). The submission page is in Traditional Chinese.
