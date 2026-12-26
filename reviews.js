@@ -20,8 +20,8 @@
   let texts; const load = () => texts ||= fetch(new URL('reviews.json', SELF), { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 
   function mount(host) {
-    const id = host.dataset.rv; if (host.dataset.on === id) return; host.dataset.on = id; host.replaceChildren(); if (!/^[a-z0-9]{2,40}$/.test(id)) return;
-    host.classList.add('rvw'); const on = () => host.dataset.on === id;
+    const id = host.dataset.rv; if (host.dataset.rvid === id) return; host.dataset.rvid = id; host.replaceChildren(); if (!/^[a-z0-9]{2,40}$/.test(id)) return;
+    host.classList.add('rvw'); const on = () => host.dataset.rvid === id;
     const av = el('p', 'rv-av'), pk = el('div', 'rv-pk'), hint = el('p', 'rv-so', u.ask), form = el('form'), tx = el('textarea'), nm = el('input'), sd = el('button', 'rv-sd', u.send), ms = el('p', 'rv-ms'), ol = el('ol');
     hint.style.margin = '6px 0 0'; pk.setAttribute('role', 'group'); pk.setAttribute('aria-label', u.ask); ms.setAttribute('role', 'status');
     tx.maxLength = 300; tx.placeholder = u.txt; tx.setAttribute('aria-label', u.txt); nm.maxLength = 16; nm.placeholder = u.name; nm.setAttribute('aria-label', u.name); nm.autocomplete = 'off';
