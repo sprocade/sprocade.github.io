@@ -1,5 +1,15 @@
-# Sprocade
+# Sprocade：AI 遊戲平台
 
-AI 遊戲平台與網頁遊戲入口：https://sprocade.github.io/
+用 AI 做了網頁遊戲，卻沒人玩？放上 Sprocade，讓它不被遺忘。
 
-只提供連結和介紹，不代管任何遊戲。
+**https://sprocade.github.io/**
+
+- **玩家**：打開瀏覽器就能玩，不用下載。先看真實畫面，再前往開發者的網站。
+- **開發者**：複製一段話給你的 AI，它會準備好上架資料，你點一下就送出。免費，審核約 1 到 2 小時。
+- **只做入口**：不複製、不改作，也不代管任何遊戲。創意和程式都屬於作者，隨時可以更改或下架。
+
+[我要上傳遊戲](https://sprocade.github.io/#dev)
+
+---
+
+Sprocade is a free showcase for AI-made browser games. Copy one prompt to your AI, and it prepares your listing. Players go straight to your own site. The interface is in Traditional Chinese.
