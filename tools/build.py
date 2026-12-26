@@ -57,7 +57,7 @@ def conv(o): return cc(o) if isinstance(o,str) else {k:conv(v) for k,v in o.item
 zh.update(hd='Sprocade 是免費的 AI 遊戲平台與網頁遊戲入口：打開瀏覽器就能玩，不用下載。',lead='先看遊戲畫面，再前往開發者的網站玩，不用下載。',new='本週新上架',mk='用 AI 做了遊戲嗎？',mkb='上架免費，權利都屬於你。複製一段話給你的 AI，就能完成投稿。',n='{n} 款')
 UI={'zh-Hant':zh,'en':en,'ja':ja,'ko':ko,'zh-Hans':conv(zh)}
 # 「AI 遊戲」主題頁：開發者投稿的作品，加上公開介紹為 AI 製作的作品
-AI_NEW='mahjongarcana honghuang headless darkloot starcore goddess pokevault taiwan368 fogharbor xiuxian minguo weekendmarket summongorge'.split()
+AI_NEW='onestrokecat mahjongarcana honghuang headless darkloot starcore goddess pokevault taiwan368 fogharbor xiuxian minguo weekendmarket summongorge'.split()
 AI_JAM='taipeirush capybara tinyskies haldane4 nullrange fullsend greattaxi vibesail'.split()
 AI={'zh-Hant':dict(nav='AI 遊戲',t='AI 遊戲推薦：{n} 款免費網頁遊戲，打開就能玩 - Sprocade',h='AI 遊戲：{n} 款打開就能玩',d='AI 遊戲平台 Sprocade 整理 {n} 款 AI 時代的網頁遊戲：免下載，並標明要不要註冊、有沒有收費。開發者可以免費上架。',
  i='這裡收的是個人開發者投稿的作品，以及 Vibe Jam 等 AI 遊戲比賽的作品。每款都標明要不要註冊、有沒有付費項目。各作者使用 AI 的程度不同，平台沒有逐款查證。',a='開發者投稿',b='AI 遊戲比賽與國際作品',q='常見問題',
@@ -76,10 +76,11 @@ SHARE={'zh-Hant':('分享給朋友','已複製連結'),'en':('Share','Link copie
 CT={'en':dict(rpg='RPG',card='card',box='sandbox',fps='shooter',act='action',rts='strategy',sim='simulation',race='racing',sport='sports',mind='puzzle and board',adv='adventure',horror='horror',music='music',party='party'),
 'ja':dict(rpg='RPG',card='カード',box='サンドボックス',fps='シューティング',act='アクション',rts='ストラテジー',sim='シミュレーション',race='レース',sport='スポーツ',mind='パズル・ボード',adv='アドベンチャー',horror='ホラー',music='音楽',party='パーティー'),
 'ko':dict(rpg='RPG',card='카드',box='샌드박스',fps='슈팅',act='액션',rts='전략',sim='시뮬레이션',race='레이싱',sport='스포츠',mind='퍼즐·보드',adv='어드벤처',horror='공포',music='음악',party='파티')}
-ST={'en':{'rpg.arpg':'action RPG','rpg.mmo':'MMORPG','rpg.turn':'turn-based RPG','rpg.crawl':'dungeon crawler','rpg.text':'text RPG','card.deck':'deckbuilder','card.duel':'card battles','card.auto':'auto-battler','box.build':'building','box.surv':'survival crafting','box.world':'multiplayer world','box.toy':'toy','fps.fp':'first-person','fps.br':'battle royale','fps.field':'large battlefield','fps.bow':'bows and special weapons','act.plat':'platformer','act.horde':'horde survival','act.fight':'fighting','act.stealth':'stealth','rts.live':'real-time','rts.turn':'turn-based','rts.td':'tower defense','rts.ally':'alliance war','sim.biz':'business','sim.city':'city building','sim.fly':'flight','sim.idle':'idle','race.time':'time trial','race.kart':'kart','race.drive':'driving','sport.gm':'team manager','sport.ball':'ball games','sport.solo':'solo sports','mind.board':'board games','mind.block':'blocks','mind.guess':'deduction and geography','mind.puzzle':'puzzle','adv.text':'text adventure','horror.mind':'psychological horror'},
-'ja':{'rpg.arpg':'アクションRPG','rpg.mmo':'MMORPG','rpg.turn':'ターン制RPG','rpg.crawl':'ダンジョン探索','rpg.text':'テキストRPG','card.deck':'デッキ構築','card.duel':'カード対戦','card.auto':'オートバトラー','box.build':'自由建築','box.world':'マルチ世界','fps.fp':'一人称視点','fps.br':'バトルロイヤル','fps.field':'大型戦場','fps.bow':'弓・特殊武器','act.plat':'プラットフォーマー','act.horde':'大群サバイバル','rts.live':'リアルタイム','rts.turn':'ターン制','rts.td':'タワーディフェンス','rts.ally':'同盟戦','sim.biz':'経営','sim.fly':'フライト','sim.idle':'放置育成','race.time':'タイムアタック','race.kart':'カート','race.drive':'ドライブ','sport.gm':'チーム経営','sport.solo':'個人競技','mind.board':'ボードゲーム','mind.block':'ブロック','mind.guess':'推理・地理','adv.text':'テキストアドベンチャー','horror.mind':'心理ホラー'},
-'ko':{'rpg.arpg':'액션 RPG','rpg.mmo':'MMORPG','rpg.turn':'턴제 RPG','rpg.crawl':'던전 탐험','rpg.text':'텍스트 RPG','card.deck':'덱 빌딩','card.duel':'카드 대전','card.auto':'오토배틀러','box.build':'자유 건설','box.world':'멀티 세계','fps.fp':'1인칭','fps.br':'배틀로얄','fps.field':'대형 전장','fps.bow':'활·특수 무기','act.plat':'플랫포머','act.horde':'대규모 생존','rts.live':'실시간','rts.turn':'턴제','rts.td':'타워 디펜스','rts.ally':'동맹 전쟁','sim.biz':'경영','sim.fly':'비행','sim.idle':'방치 육성','race.time':'타임 어택','race.kart':'카트','race.drive':'운전','sport.gm':'팀 경영','sport.solo':'개인 종목','mind.board':'보드게임','mind.block':'블록','mind.guess':'추리·지리','adv.text':'텍스트 어드벤처','horror.mind':'심리 공포'}}
-CR={'作者提供':('provided by the author','作者提供','제작자 제공'),'遊戲標題畫面':('title screen','タイトル画面','타이틀 화면'),'作者提供的角色與場景圖，不是實際遊玩畫面':('character and scene art from the author, not actual gameplay','作者提供のキャラクター・背景画で、実際のプレイ画面ではありません','제작자가 제공한 캐릭터·배경 그림이며 실제 플레이 화면이 아닙니다')}
+ST={'en':{'mind.puzzle':'puzzle','rpg.arpg':'action RPG','rpg.mmo':'MMORPG','rpg.turn':'turn-based RPG','rpg.crawl':'dungeon crawler','rpg.text':'text RPG','card.deck':'deckbuilder','card.duel':'card battles','card.auto':'auto-battler','box.build':'building','box.surv':'survival crafting','box.world':'multiplayer world','box.toy':'toy','fps.fp':'first-person','fps.br':'battle royale','fps.field':'large battlefield','fps.bow':'bows and special weapons','act.plat':'platformer','act.horde':'horde survival','act.fight':'fighting','act.stealth':'stealth','rts.live':'real-time','rts.turn':'turn-based','rts.td':'tower defense','rts.ally':'alliance war','sim.biz':'business','sim.city':'city building','sim.fly':'flight','sim.idle':'idle','race.time':'time trial','race.kart':'kart','race.drive':'driving','sport.gm':'team manager','sport.ball':'ball games','sport.solo':'solo sports','mind.board':'board games','mind.block':'blocks','mind.guess':'deduction and geography','mind.puzzle':'puzzle','adv.text':'text adventure','horror.mind':'psychological horror'},
+'ja':{'mind.puzzle':'パズル','rpg.arpg':'アクションRPG','rpg.mmo':'MMORPG','rpg.turn':'ターン制RPG','rpg.crawl':'ダンジョン探索','rpg.text':'テキストRPG','card.deck':'デッキ構築','card.duel':'カード対戦','card.auto':'オートバトラー','box.build':'自由建築','box.world':'マルチ世界','fps.fp':'一人称視点','fps.br':'バトルロイヤル','fps.field':'大型戦場','fps.bow':'弓・特殊武器','act.plat':'プラットフォーマー','act.horde':'大群サバイバル','rts.live':'リアルタイム','rts.turn':'ターン制','rts.td':'タワーディフェンス','rts.ally':'同盟戦','sim.biz':'経営','sim.fly':'フライト','sim.idle':'放置育成','race.time':'タイムアタック','race.kart':'カート','race.drive':'ドライブ','sport.gm':'チーム経営','sport.solo':'個人競技','mind.board':'ボードゲーム','mind.block':'ブロック','mind.guess':'推理・地理','adv.text':'テキストアドベンチャー','horror.mind':'心理ホラー'},
+'ko':{'mind.puzzle':'퍼즐','rpg.arpg':'액션 RPG','rpg.mmo':'MMORPG','rpg.turn':'턴제 RPG','rpg.crawl':'던전 탐험','rpg.text':'텍스트 RPG','card.deck':'덱 빌딩','card.duel':'카드 대전','card.auto':'오토배틀러','box.build':'자유 건설','box.world':'멀티 세계','fps.fp':'1인칭','fps.br':'배틀로얄','fps.field':'대형 전장','fps.bow':'활·특수 무기','act.plat':'플랫포머','act.horde':'대규모 생존','rts.live':'실시간','rts.turn':'턴제','rts.td':'타워 디펜스','rts.ally':'동맹 전쟁','sim.biz':'경영','sim.fly':'비행','sim.idle':'방치 육성','race.time':'타임 어택','race.kart':'카트','race.drive':'운전','sport.gm':'팀 경영','sport.solo':'개인 종목','mind.board':'보드게임','mind.block':'블록','mind.guess':'추리·지리','adv.text':'텍스트 어드벤처','horror.mind':'심리 공포'}}
+CR={'示意圖由 Sprocade 繪製，不是實際遊戲畫面':('Illustration by Sprocade, not actual gameplay','Sprocadeが描いたイメージ図で、実際のゲーム画面ではありません','Sprocade가 그린 이미지이며 실제 게임 화면이 아닙니다'),'作者提供':('provided by the author','作者提供','제작자 제공'),'遊戲標題畫面':('title screen','タイトル画面','타이틀 화면'),'作者提供的角色與場景圖，不是實際遊玩畫面':('character and scene art from the author, not actual gameplay','作者提供のキャラクター・背景画で、実際のプレイ画面ではありません','제작자가 제공한 캐릭터·배경 그림이며 실제 플레이 화면이 아닙니다')}
+ILL={'zh-Hant':'{t} 示意圖','en':'{t} illustration','ja':'{t} のイメージ図','ko':'{t} 이미지','zh-Hans':'{t} 示意图'}
 def credit(c,l):
     if l=='zh-Hant': return c
     if l=='zh-Hans': return cc(c)
@@ -96,7 +97,7 @@ for l in('en','ja','ko'):
         k,t,g,d=r.split('|');TR[l][k]=(t,g,d.replace('\\n','\n'))
 def loc(g,l):
     if l=='zh-Hant': return g['title'],g['tag'],g['desc'],g['studio']
-    if l=='zh-Hans': return cc(g['title']),cc(g['tag']),cc(g['desc']),cc(g['studio'])
+    if l=='zh-Hans': return cc(g['title']),cc(g['tag']),cc(g['desc']),cc(g['studio']).replace('𬭎','鋐')
     t=TR[l].get(g['id'])
     if not t: print('缺翻譯',l,g['id']);return g['title'],g['tag'],g['desc'],g['studio']
     return t[0] or g['title'],t[1],t[2],AU.get(g['studio'],g['studio'])
@@ -138,7 +139,7 @@ def vid(v):
 def related(g): return [x for x in G if x['cat']==g['cat'] and x is not g][:6]
 def page(g,l):
     u=UI[l];d=dict((a,b) for a,b,_ in LANGS)[l];p=f'g/{g["id"]}/';root='../../' if not d else '../../../';home='../../'
-    t,tag,desc,au=loc(g,l);n=len(g.get('shots',[]));S=lambda i:f'{root}shots/{g["id"]}-{i}.webp'
+    t,tag,desc,au=loc(g,l);n=len(g.get('shots',[]));ill=g.get('credit','').startswith('示意圖');S=lambda i:f'{root}shots/{g["id"]}-{i}.webp'
     img=f'{B}shots/{g["id"]}-1.jpg' if n else B+'og.png'
     ld={'@context':'https://schema.org','@type':'VideoGame','name':t,'url':g['url'],'description':tag,'genre':cap(cat(g['cat'],l)),'gamePlatform':'Web browser','applicationCategory':'Game'}
     if n: ld['image']=img
@@ -148,13 +149,13 @@ def page(g,l):
     v=vid(g['video']);th=n>1 or v
     if n:
         b=(f'<button class="vt" {v}><img src="{S(1)}" alt="" width="1280" height="800"><span>{u["watch"]}</span></button>' if v else '')+''.join(f'<button data-i="{S(i)}" aria-label="{u["nth"].format(n=i)}"><img src="{S(i)}" alt="{e(u["shot"].format(t=t,n=i))}" width="1280" height="800" loading="lazy"></button>' for i in range(1,n+1))
-        m=f'<div class="t"><div><div class="st" id="st"><img src="{S(1)}" width="1280" height="800" alt="{e(u["alt"].format(t=t))}"></div>'+(f'<div class="th">{b}</div>' if th else '')+f'</div><div>{go}</div></div>'
+        m=f'<div class="t"><div><div class="st" id="st"><img src="{S(1)}" width="1280" height="800" alt="{e((ILL[l] if ill else u["alt"]).format(t=t))}"></div>'+(f'<div class="th">{b}</div>' if th else '')+f'</div><div>{go}</div></div>'
     else: m=f'<div class="t n"><div>{go}</div></div>'
     s=sub(g,l)
     F=[(u['author'],au),(u['type'],cap(cat(g['cat'],l))+(u['comma']+s if s else '')),(u['len'],u['size'].get(g['size'])),(u['login'],u['lg'].get(g['login'])),(u['pay'],u['py'].get(g['pay'])),(u['ppl'],u['mp'][1 if g['multi'] else 0]),(u['dev'],u['ph'].get(g['phone'],u['ph'][''])),(u['site'],urlparse(g['url']).hostname)]
     R=''.join(f'<li><a href="../{x["id"]}/">{e(loc(x,l)[0])}</a><span>{e(loc(x,l)[1])}</span></li>' for x in related(g))
     k=f'{root}#game-link-{g["id"]}'
-    h+=f'<main class="w">{m}\n<h2>{u["about"]}</h2><p class="d">{e(desc)}</p>'+(f'<p class="s">{e(u["credit"].format(x=credit(g["credit"],l)))}</p>' if n else '')
+    h+=f'<main class="w">{m}\n<h2>{u["about"]}</h2><p class="d">{e(desc)}</p>'+(f'<p class="s">{e((u["credit"].replace(u["credit"].split("{x}")[0],"") if ill else u["credit"]).format(x=credit(g["credit"],l)))}</p>' if n else '')
     h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+'</main>\n'
     h+=f'<footer><div class="w s">{u["foot"]} <a href="{k}">{u["edit"]}</a>{u["sep"]}<a href="{k}">{u["rep"]}</a></div></footer>'
     if n and th: h+="<script>document.querySelector('.th').onclick=function(e){var b=e.target.closest('button'),s=document.getElementById('st'),d,x;if(!b)return;d=b.dataset;if(d.i){x=new Image(1280,800);x.src=d.i;x.alt='"+u['view']+"'}else if(d.f){x=document.createElement('iframe');x.src=d.f;x.title='"+u['vid']+"';x.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}else{x=document.createElement('video');x.src=d.v;x.controls=x.autoplay=x.playsInline=true}s.replaceChildren(x)}</script>"

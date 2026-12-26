@@ -73,6 +73,11 @@ https://sprocade.github.io/en/g/starcore/
 https://sprocade.github.io/ja/g/starcore/
 https://sprocade.github.io/ko/g/starcore/
 https://sprocade.github.io/zh-cn/g/starcore/
+https://sprocade.github.io/g/onestrokecat/
+https://sprocade.github.io/en/g/onestrokecat/
+https://sprocade.github.io/ja/g/onestrokecat/
+https://sprocade.github.io/ko/g/onestrokecat/
+https://sprocade.github.io/zh-cn/g/onestrokecat/
 https://sprocade.github.io/g/taipeirush/
 https://sprocade.github.io/en/g/taipeirush/
 https://sprocade.github.io/ja/g/taipeirush/

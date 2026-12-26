@@ -27,6 +27,7 @@
 - [無頭勇者尋頭記](https://sprocade.github.io/g/headless/): 離線掛機的尋頭冒險，精靈露露陪無頭勇者闖四個難度、200 章，找回自己的頭。
 - [暗黑打寶爽](https://sprocade.github.io/g/darkloot/): 虛擬搖桿即時地城打寶，一路刷裝備挑戰第 100 層的暗黑君王。
 - [機械人大戰：星核戰線](https://sprocade.github.io/g/starcore/): 50 話的回合制機甲戰棋，八位駕駛員迎戰緋紅魔神軍團。
+- [曼赤肯的一筆畫大冒險](https://sprocade.github.io/g/onestrokecat/): 灰藍短腿貓一筆畫走遍 300 關，還有每日挑戰和排行榜。
 - [臺北狂飆](https://sprocade.github.io/g/taipeirush/): 騎車開車逛遍西門町、臺北 101 的 3D 開放世界，台灣獨立開發。
 - [A Game About Capybaras Delivering Food](https://sprocade.github.io/g/capybara/): 水豚騎車送外賣，貨疊得越高越晃。Vibe Jam 2026 冠軍。
 - [Tiny Skies](https://sprocade.github.io/g/tinyskies/): 開著雙翼機，繞一顆小小的星球慢慢探險。
