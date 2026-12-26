@@ -21,6 +21,7 @@ const SUB = { waterballoon: 'party.room', pigletpop: 'mind.puzzle', onestrokecat
 const SHOTS = {
   waterballoon: [5, '作者提供'],
   pigletpop: [5, '作者提供'],
+  onestrokecat: [5, '作者提供'],
   summongorge: [5, '作者提供'],
   weekendmarket: [8, '作者提供'],
   minguo: [6, '作者提供'],
@@ -43,7 +44,7 @@ const SHOTS = {
   survev: [1, 'survev.io 遊戲畫面，GPL 授權專案'],
   lichess: [1, 'Lichess 棋盤畫面，AGPL 授權專案，經裁切'] };
 // 只有示意圖的遊戲：拿到作者提供或授權允許的截圖後，從這裡移除並加到 SHOTS
-for (const k of 'onestrokecat'.split(' ')) SHOTS[k] = [1, '示意圖由 Sprocade 繪製，不是實際遊戲畫面'];
+for (const k of ''.split(' ').filter(Boolean)) SHOTS[k] = [1, '示意圖由 Sprocade 繪製，不是實際遊戲畫面'];
 // 註冊與費用 [註冊 y/n, 費用 n=免費 p=免費含付費內容 y=付費]；不確定就留空，不標示
 const FACT = { waterballoon: 'n,n', pigletpop: 'n,n', onestrokecat: 'n,p', summongorge: 'n,n', weekendmarket: 'n,n', minguo: 'n,n', xiuxian: 'y,n', taiwan368: 'y,n', fogharbor: 'n,n', pokevault: 'n,n', goddess: 'n,n', mahjongarcana: 'n,n', honghuang: 'n,n', headless: 'n,p', darkloot: 'n,p', starcore: 'n,n', loststorm: 'n,p', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', openfront: ',p', freeciv: ',n', lichess: 'n,n' };
 // 宣傳影片網址（YouTube、Vimeo、Bilibili），格式：代號: 'https://…'
