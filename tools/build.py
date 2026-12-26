@@ -123,7 +123,7 @@ def head(l,p,title,desc,img,root,ld):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sprocade"><meta property="og:locale" content="{OG[l]}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
-{FONT.replace('{f}',FF[l])}<link rel="stylesheet" href="{root}g.css?v={CSS}">
+{FONT.replace('{f}',FF[l])}<link rel="stylesheet" href="{root}g.css?v={CSS}"><script defer src="{root}plays.js?v={md("plays.js")}"></script>
 <script type="application/ld+json">{J(ld)}</script></head><body>
 '''
 def top(l,root,home,p): 
@@ -145,7 +145,7 @@ def page(g,l):
     if n: ld['image']=img
     if au: ld['author']={'@type':'Organization','name':au}
     h=head(l,p,u['title'].format(t=t,c=cat(g['cat'],l)),u['desc'].format(t=t,g=tag),img,root,ld)+top(l,root,home,p)
-    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><a class="go" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a><button class="share" data-ok="{SHARE[l][1]}">{SHARE[l][0]}</button>'
+    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><p class="pw"><b data-pl="{g["id"]}" hidden></b></p><a class="go" data-p="{g["id"]}" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a><button class="share" data-ok="{SHARE[l][1]}">{SHARE[l][0]}</button>'
     v=vid(g['video']);th=n>1 or v
     if n:
         b=(f'<button class="vt" {v}><img src="{S(1)}" alt="" width="1280" height="800"><span>{u["watch"]}</span></button>' if v else '')+''.join(f'<button data-i="{S(i)}" aria-label="{u["nth"].format(n=i)}"><img src="{S(i)}" alt="{e(u["shot"].format(t=t,n=i))}" width="1280" height="800" loading="lazy"></button>' for i in range(1,n+1))
@@ -200,7 +200,7 @@ s=re.sub(r'(<link rel="alternate" hreflang=[^>]*>)+\n','',s);s=s.replace('<link 
 s=re.sub(r'<!--lang-->.*?<!--/lang-->','',s,flags=re.S);a='<section class="hero">';assert s.count(a)==1
 bar='<!--lang--><style>.lang{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 18px;font-size:14px;padding-top:8px}.lang a,.lang span{color:var(--soft);padding:4px 0;text-decoration:none}.lang a:hover{color:#fff}.lang [aria-current]{color:#fff;font-weight:700}</style><div class="w">'+pick('zh-Hant','','')+'</div><!--/lang-->'
 s=s.replace(a,bar+a)
-for f in('catalog.js','app.js'): s=re.sub(re.escape(f)+r'\?v=\w+',f'{f}?v={md(f)}',s)
+for f in('catalog.js','app.js','plays.js'): s=re.sub(re.escape(f)+r'\?v=\w+',f'{f}?v={md(f)}',s)
 wr('index.html',s)
 # sitemap：保留原有日期
 old=dict(re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>',rd('sitemap.xml')));import datetime
