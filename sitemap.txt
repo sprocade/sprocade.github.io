@@ -78,6 +78,11 @@ https://sprocade.github.io/en/g/onestrokecat/
 https://sprocade.github.io/ja/g/onestrokecat/
 https://sprocade.github.io/ko/g/onestrokecat/
 https://sprocade.github.io/zh-cn/g/onestrokecat/
+https://sprocade.github.io/g/pigletpop/
+https://sprocade.github.io/en/g/pigletpop/
+https://sprocade.github.io/ja/g/pigletpop/
+https://sprocade.github.io/ko/g/pigletpop/
+https://sprocade.github.io/zh-cn/g/pigletpop/
 https://sprocade.github.io/g/loststorm/
 https://sprocade.github.io/en/g/loststorm/
 https://sprocade.github.io/ja/g/loststorm/
