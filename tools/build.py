@@ -13,8 +13,9 @@ def wr(f,s):
 e=lambda s:html.escape(s,quote=True).replace('&#x27;',"'")
 J=lambda o:json.dumps(o,ensure_ascii=False).replace('</','<\\/')
 md=lambda f:hashlib.md5(open(f,'rb').read()).hexdigest()[:8]
-D=json.loads(subprocess.run(['node','-e',"const s=require('fs').readFileSync('catalog.js','utf8');console.log(JSON.stringify(new Function(s+';return {CATS,LINKS}')()))"],capture_output=True,text=True,check=True).stdout)
+D=json.loads(subprocess.run(['node','-e',"const s=require('fs').readFileSync('catalog.js','utf8');console.log(JSON.stringify(new Function(s+';return {CATS,LINKS,SHOTVER}')()))"],capture_output=True,text=True,check=True).stdout)
 CATS,G=D['CATS'],D['LINKS']
+SV=lambda g:f'?v={D["SHOTVER"][g["id"]]}' if g['id'] in D['SHOTVER'] else ''
 for g in G: g['id']=g['gid'][5:]
 cc=opencc.OpenCC('tw2sp').convert
 LOGO=re.search(r'<svg.*?</svg>',rd('upload/index.html'),re.S)[0]
@@ -139,8 +140,8 @@ def vid(v):
 def related(g): return [x for x in G if x['cat']==g['cat'] and x is not g][:6]
 def page(g,l):
     u=UI[l];d=dict((a,b) for a,b,_ in LANGS)[l];p=f'g/{g["id"]}/';root='../../' if not d else '../../../';home='../../'
-    t,tag,desc,au=loc(g,l);n=len(g.get('shots',[]));ill=g.get('credit','').startswith('示意圖');S=lambda i:f'{root}shots/{g["id"]}-{i}.webp'
-    img=f'{B}shots/{g["id"]}-1.jpg' if n else B+'og.png'
+    t,tag,desc,au=loc(g,l);n=len(g.get('shots',[]));ill=g.get('credit','').startswith('示意圖');S=lambda i:f'{root}shots/{g["id"]}-{i}.webp{SV(g)}'
+    img=f'{B}shots/{g["id"]}-1.jpg{SV(g)}' if n else B+'og.png'
     ld={'@context':'https://schema.org','@type':'VideoGame','name':t,'url':g['url'],'description':tag,'genre':cap(cat(g['cat'],l)),'gamePlatform':'Web browser','applicationCategory':'Game'}
     if n: ld['image']=img
     if au: ld['author']={'@type':'Organization','name':au}
@@ -164,7 +165,7 @@ def page(g,l):
 def chips(g,l):
     c=UI[l]['chip'];return ''.join(f'<i>{x}</i>' for x in [g['login']=='n' and c['nolog'],g['pay']=='n' and c['free'],g['pay']=='p' and c['paid'],g['phone']=='y' and c['phone']] if x)
 def cardh(g,l,big,up='../',gp=''):
-    t,tag,_,_=loc(g,l);im=f'<img src="{up}shots/{g["id"]}-1.webp" alt="" width="1280" height="800" loading="lazy">' if big and g.get('shots') else ''
+    t,tag,_,_=loc(g,l);im=f'<img src="{up}shots/{g["id"]}-1.webp{SV(g)}" alt="" width="1280" height="800" loading="lazy">' if big and g.get('shots') else ''
     return f'<li><a href="{gp}g/{g["id"]}/">{im}{e(t)}</a><span>{e(tag)}</span><div class="ch">{chips(g,l)}</div></li>'
 ADDED=re.findall(r'(\w+): \'',re.search(r'const ADDED = \{(.*?)\}',rd('catalog.js'))[1])
 def homep(l,d):
