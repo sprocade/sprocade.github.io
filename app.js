@@ -73,7 +73,7 @@ function coverSrc(g) {
   }
   return covers[k] || '';
 }
-const pic = (g, cls = '') => { const src = coverSrc(g); return `<span class="noimg${cls}" data-n="${esc(g.gid)}"${src ? ' hidden' : ''}><b>${esc(g.title)}</b><i>目前沒有公開畫面</i></span><img class="cv" loading="lazy" width="1280" height="800" data-c="${esc(g.gid)}" ${src ? `src="${esc(src)}"` : 'hidden'} alt="${esc(g.title)} 的遊戲畫面">`; };
+const pic = (g, cls = '') => { const src = coverSrc(g); return `<span class="noimg${cls}" data-n="${esc(g.gid)}"${src ? ' hidden' : ''}><b>${esc(g.title)}</b><i>目前沒有公開畫面</i></span><img class="cv" loading="lazy" width="1280" height="800" data-c="${esc(g.gid)}" ${src ? `src="${esc(src)}"` : 'hidden'} alt="${esc(g.title)} 的${g.credit?.startsWith('示意圖') ? '示意圖' : '遊戲畫面'}">`; };
 const img = g => `<span class="fr k3"><span class="f3">${pic(g)}</span></span>`;
 
 // ---- 畫面
@@ -153,7 +153,7 @@ async function drawGame() {
   if ($('carry')) $('carry').onchange = e => { carry = e.target.checked; $('enter').href = playURL(g); };
   $('facts').innerHTML = [['作者', g.studio], ['類型', CATS[g.cat][0] + (g.sub ? `，${CATS[g.cat][1][g.sub]}` : '')], ['篇幅', SIZES[g.size]], ['註冊', { y: '需要註冊', n: '不用註冊' }[g.login]], ['費用', { n: '免費', p: '免費，有付費內容', y: '需要付費' }[g.pay]], ['人數', g.multi ? '可多人' : '單人'], ['裝置', g.phone === 'y' ? '電腦與手機' : g.phone === 'n' ? '需要電腦' : '電腦（手機未確認）'], ['操作', g.ctrl], ['網站', g.url && new URL(g.url).hostname], ['遊玩', p ? `${people(cur)} 人，共 ${p} 次` : '']].filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('gdesc').textContent = g.desc || g.tag;
-  $('gnotes').innerHTML = g.pick ? `<p class="soft" style="margin-top:12px">${g.credit ? `遊戲畫面：${esc(g.credit)}。` : '這款遊戲目前沒有公開畫面。'}</p>` : `<p class="soft" style="margin-top:12px">${g.url ? '' : `第 ${g.ver} 版，`}${esc(new Date(g.at).toLocaleDateString('zh-TW'))}${g.note ? `：${esc(g.note)}` : ''}</p>`;
+  $('gnotes').innerHTML = g.pick ? `<p class="soft" style="margin-top:12px">${g.credit ? `${g.credit.startsWith('示意圖') ? '' : '遊戲畫面：'}${esc(g.credit)}。` : '這款遊戲目前沒有公開畫面。'}</p>` : `<p class="soft" style="margin-top:12px">${g.url ? '' : `第 ${g.ver} 版，`}${esc(new Date(g.at).toLocaleDateString('zh-TW'))}${g.note ? `：${esc(g.note)}` : ''}</p>`;
   if (g.url) $('gnotes').innerHTML += `<p class="soft" style="margin-top:8px">本平台只分享連結，不代管遊戲。遊戲內容與版權問題由作者自行負責並承擔風險；權利人可以隨時要求移除連結。</p>`;
   const st = g.uid && !g.pick && own(g.gid) && state(own(g.gid)); $('gstate').textContent = st && st !== 'ok' ? `${STATE[st](own(g.gid))}。${pubOf(g) ? '' : '這一頁目前只有你和站長看得到。'}` : '';
   $('tk').hidden = !g.url || !!(g.uid && uid && g.uid === uid); $('tkb').hidden = true; $('tkc').value = devc?.c || ''; tkLink(g);
