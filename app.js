@@ -606,6 +606,7 @@ const ACT = {
   mode: v => { setMode(v); if (v === 'link') $('gform').scrollIntoView(); else $('aibox').scrollIntoView(); },
   delrev: async v => { if (await ask('要刪除這則評論嗎？')) put('revs/' + v, { r: { [cur]: null } }).catch(e => $('r-msg').textContent = why(e)); },
   test: () => pack ? play({ gid: 'test', title: $('f-title').value || '試玩檢查', rank: 'high' }, pack.html) : msg('請先選擇檔案。'),
+  tell: async () => { const text = '你用 AI 做的遊戲，可以免費上架到 Sprocade。複製一段話給你的 AI，它會幫你準備好，點一下就送出：', url = 'https://sprocade.github.io/upload/', m = $('tellm'); if (navigator.share) try { await navigator.share({ title: 'Sprocade', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(text + url); m.textContent = '已複製，貼給朋友就好。'; } catch { m.textContent = url; } },
   tk: () => { $('tkb').hidden = !$('tkb').hidden; $('tkm').textContent = ''; },
   edcopy: async (v, b) => { const t = EDIT(find(cur)); try { await navigator.clipboard.writeText(t); $('edt').hidden = true; $('edm').textContent = '已複製。貼給你的 AI，告訴它想改什麼，再點它給的連結就送出。'; } catch { $('edt').hidden = false; $('edt').value = t; $('edt').select(); $('edm').textContent = '請手動複製上面這段文字，貼給你的 AI。'; } },
   aiup: async (v, b) => { const g = own(v); if (!g) return; const t = UPDATE(g); try { await navigator.clipboard.writeText(t); b.textContent = '已複製，貼給你的 AI'; $('mmsg2').textContent = '貼給你的 AI，它會問你改了什麼，再給你一個連結，點一下就送出更新。'; } catch { $('prompt').textContent = t; $('pbox').open = true; $('pbox').scrollIntoView(); } },
