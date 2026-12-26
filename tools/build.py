@@ -123,7 +123,7 @@ def head(l,p,title,desc,img,root,ld):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sprocade"><meta property="og:locale" content="{OG[l]}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
-{FONT.replace('{f}',FF[l])}<link rel="stylesheet" href="{root}g.css?v={CSS}"><script defer src="{root}plays.js?v={md("plays.js")}"></script>
+{FONT.replace('{f}',FF[l])}<link rel="stylesheet" href="{root}g.css?v={CSS}"><script defer src="{root}plays.js?v={md("plays.js")}"></script>{'<script defer src="'+root+'reviews.js?v='+md("reviews.js")+'"></script>' if p.startswith('g/') else ''}
 <script type="application/ld+json">{J(ld)}</script></head><body>
 '''
 def top(l,root,home,p): 
@@ -156,7 +156,7 @@ def page(g,l):
     R=''.join(f'<li><a href="../{x["id"]}/">{e(loc(x,l)[0])}</a><span>{e(loc(x,l)[1])}</span></li>' for x in related(g))
     k=f'{root}#game-link-{g["id"]}'
     h+=f'<main class="w">{m}\n<h2>{u["about"]}</h2><p class="d">{e(desc)}</p>'+(f'<p class="s">{e((u["credit"].replace(u["credit"].split("{x}")[0],"") if ill else u["credit"]).format(x=credit(g["credit"],l)))}</p>' if n else '')
-    h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+'</main>\n'
+    h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n<section data-rv="'+g['id']+'"></section>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+'</main>\n'
     h+=f'<footer><div class="w s">{u["foot"]} <a href="{k}">{u["edit"]}</a>{u["sep"]}<a href="{k}">{u["rep"]}</a></div></footer>'
     if n and th: h+="<script>document.querySelector('.th').onclick=function(e){var b=e.target.closest('button'),s=document.getElementById('st'),d,x;if(!b)return;d=b.dataset;if(d.i){x=new Image(1280,800);x.src=d.i;x.alt='"+u['view']+"'}else if(d.f){x=document.createElement('iframe');x.src=d.f;x.title='"+u['vid']+"';x.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}else{x=document.createElement('video');x.src=d.v;x.controls=x.autoplay=x.playsInline=true}s.replaceChildren(x)}</script>"
     h+="<script>document.querySelector('.share').onclick=async function(){var b=this,u=document.querySelector('link[rel=canonical]').href,t=document.querySelector('h1').textContent;try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);b.textContent=b.dataset.ok}}catch(e){if(e.name!=='AbortError')prompt('',u)}}</script>"
@@ -200,7 +200,7 @@ s=re.sub(r'(<link rel="alternate" hreflang=[^>]*>)+\n','',s);s=s.replace('<link 
 s=re.sub(r'<!--lang-->.*?<!--/lang-->','',s,flags=re.S);a='<section class="hero">';assert s.count(a)==1
 bar='<!--lang--><style>.lang{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 18px;font-size:14px;padding-top:8px}.lang a,.lang span{color:var(--soft);padding:4px 0;text-decoration:none}.lang a:hover{color:#fff}.lang [aria-current]{color:#fff;font-weight:700}</style><div class="w">'+pick('zh-Hant','','')+'</div><!--/lang-->'
 s=s.replace(a,bar+a)
-for f in('catalog.js','app.js','plays.js'): s=re.sub(re.escape(f)+r'\?v=\w+',f'{f}?v={md(f)}',s)
+for f in('catalog.js','app.js','plays.js','reviews.js'): s=re.sub(re.escape(f)+r'\?v=\w+',f'{f}?v={md(f)}',s)
 wr('index.html',s)
 # sitemap：保留原有日期
 old=dict(re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>',rd('sitemap.xml')));import datetime
