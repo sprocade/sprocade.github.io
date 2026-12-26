@@ -36,7 +36,7 @@ const FACT = { summongorge: 'n,n', loststorm: 'n,p', steinworld: 'y,', serversur
 const VIDEO = {};
 const LINKS = [
   // gid, 名稱, 作者, 類型, 篇幅(m/l), 手機(y/n/空), 多人, 網址, 一句話, 介紹
-  ['summongorge', '召喚峽谷', '', 'rpg', 'l', 'y', 0, 'https://summon-gorge.github.io/', '帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。', '2D 橫向捲軸即時動作 RPG。從劍士、弓箭手、盜賊、法師選一個職業，帶著會進化的屬性靈魂打怪、練等、轉職、挑戰巨大王，還有衝裝、寵物和兩百多件時裝。適合長期養成。\n\n電腦用鍵盤，手機有觸控按鈕。單人遊玩，隊友由電腦操作。\n\n不用註冊，封測期間完全免費，每個角色送 10,000 點，儲值還沒開放。進度存在你自己的瀏覽器裡，換裝置不會同步。'],
+  ['summongorge', '召喚峽谷', '', 'rpg', 'l', 'y', 0, 'https://summon-gorge.github.io/', '帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。', '2D 橫向捲軸即時動作 RPG。從劍士、弓箭手、盜賊、法師選一個職業，帶著會進化的屬性靈魂打怪、練等、轉職、挑戰巨大王，還有衝裝、寵物和兩百多件時裝。適合長期養成。\n\n電腦用鍵盤，手機有觸控按鈕。\n\n目前封測為單人遊玩，隊友由電腦操作；正式公測將開放多人連線。\n\n不用註冊，封測期間完全免費，每個角色送 10,000 點，儲值還沒開放。進度存在你自己的瀏覽器裡，換裝置不會同步。'],
   ['loststorm', 'The Lost Storm', 'Margin Systems', 'mmo', 'l', 'y', 1, 'https://theloststorm.com/play/', '四個章節的黑暗奇幻動作 RPG，一打開就能砍。', '等角視角的 3D 動作角色扮演。從刀刃、弩、法杖或重武器中選一條路，在龐大的技能樹裡組出自己的流派，一路打穿四個章節；官方版可以邀最多三位朋友連線合作。電腦和觸控裝置都能玩，不用註冊。目前是公開測試版。'],
   ['serversurvival', 'Server Survival', 'Kostyantyn Pshenychnyy', 'rts', 'm', 'n', 0, 'https://pshenok.github.io/server-survival/', '你是雲端架構師，在 DDoS 攻擊中守住整套系統。', '用防火牆、快取、資料庫和運算節點搭出一座機房，擋住越來越兇的流量與攻擊，同時顧好預算和信譽。有生存模式、25 關戰役和自由沙盒。'],
   ['cayley', 'Cayley', 'Lionel Mora', 'race', 'l', 'n', 0, 'https://lauramionel.github.io/cayley-flight-simulator', '真實地形、即時天氣的瀏覽器飛行模擬。', '九架飛機各自依照公開的幾何與性能資料建模，飛在真實地形與即時天氣之上。座艙儀表可以操作，鍵盤就能飛，也支援搖桿。偏硬派，適合想認真學飛的玩家。'],
