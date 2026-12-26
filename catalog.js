@@ -75,7 +75,7 @@ const LINKS = [
   ['hexgl', 'HexGL', 'Thibaut Despoulain', 'race', 'm', '', 0, 'https://hexgl.bkcore.com/play/', '貼地飛行的未來競速，跟時間賽跑。', '駕駛反重力飛行器衝過未來城市賽道。踩上加速帶、閃過護欄，在三圈內刷新自己的最佳時間。需要支援 WebGL 的瀏覽器。'],
   ['survev', 'survev.io', '', 'fps', 'm', '', 1, 'https://survev.io/', '縮圈、搜刮、活到最後的 2D 大逃殺。', '俯視角的大逃殺射擊，承襲 surviv.io 的玩法並持續更新。空手落地、搜集武器與護具，在安全區縮小之前佔到有利位置。'],
   ['openfront', 'OpenFront', 'OpenFront 團隊', 'rts', 'l', '', 1, 'https://openfront.io/', '上百人搶同一張世界地圖的即時戰略。', '從一個據點擴張成國家，建造城市、港口與飛彈基地，並在結盟與背叛之間找到時機。有自由混戰、團隊戰與排名模式。瀏覽器版免費。'],
-  ['freeciv', 'Freeciv-web', 'Freeciv 開源社群', 'rts', 'l', '', 1, 'https://play.freeciv.org/', '從一座城市開始，帶領文明走過數千年的回合制策略。', '開源的 4X 策略遊戲：探索地圖、擴張城市、研究科技、經營外交或發動戰爭。可以單人對電腦，也能多人對戰。一局通常要好幾個小時。'],
+  ['freeciv', 'Freeciv-web', 'Freeciv 開源社群', 'rts', 'l', '', 1, 'https://freecivweb.org/', '從一座城市開始，帶領文明走過數千年的回合制策略。', '開源的 4X 策略遊戲：探索地圖、擴張城市、研究科技、經營外交或發動戰爭。可以單人對電腦，也能多人對戰。一局通常要好幾個小時。'],
   ['lichess', 'Lichess', '非營利組織 Lichess', 'mind', 'l', '', 1, 'https://lichess.org/', '完全免費、沒有廣告的西洋棋。', '可以對電腦、配對真人，或傳連結給朋友。另有戰術題、對局分析與錦標賽，從初學到高段都適用。不註冊也能下。'],
 ].map((a, i) => ({ gid: 'link-' + a[0], title: a[1], studio: a[2], cat: (SUB[a[0]] || a[3]).split('.')[0], sub: (SUB[a[0]] || '').split('.')[1] || '', login: (FACT[a[0]] || ',').split(',')[0], pay: (FACT[a[0]] || ',').split(',')[1], video: VIDEO[a[0]] || '', size: a[4], phone: a[5], multi: !!a[6], url: a[7], tag: a[8], desc: a[9], ctrl: '', rank: 'none', at: -i, ver: 1, pick: true, ...(SHOTS[a[0]] ? { shots: Array.from({ length: SHOTS[a[0]][0] }, (_, k) => `shots/${a[0]}-${k + 1}.webp`), credit: SHOTS[a[0]][1] } : {}) }));
 const FOCUS = ['link-summongorge', 'link-weekendmarket', 'link-minguo', 'link-xiuxian', 'link-loststorm', 'link-openfront', 'link-cayley', 'link-serversurvival', 'link-freeciv'];

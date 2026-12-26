@@ -152,6 +152,7 @@ const VT = s => `${s ? `<img src="${esc(s)}" alt="">` : ''}<span><svg viewBox="0
 const tkLink = g => { const c = $('tkc').value.trim().slice(0, 40); $('tkgo').href = sendFor('申請：下架', '遊戲：' + g.title, '遊戲網址：' + g.url, '管理碼：' + (c || '沒有，請用其他方式確認作者')); };
 async function drawGame() {
   const g = find(cur);
+  document.querySelector('#v-game .two').hidden = !g;
   if (!g) { $('ghead').innerHTML = `<div class="empty"><h3>找不到這款遊戲</h3><p>可能已經下架，或資料還在載入。</p><a class="btn pri" href="#menu">回到首頁</a></div>`; $('gdesc').textContent = ''; $('facts').innerHTML = $('gnotes').innerHTML = $('revs').innerHTML = $('board').innerHTML = ''; $('rform').hidden = true; return; }
   const r = rating(cur), p = plays(cur), fav = lib.fav?.[cur];
   const sh = g.shots || [];
@@ -188,6 +189,14 @@ function drawReview() {
 <h3>玩家回報（${R.length}）</h3>${R.map(x => { const g = find(x.gid); return `<div class="mine"><b>${esc(g?.title || '遊戲已下架')}：${RKIND[x.k]}</b><span class="soft">${esc(x.t)}</span>${g ? `<a class="btn" href="#game-${esc(x.gid)}">查看</a>` : ''}${g && !g.pick ? `<button data-act="remove" data-v="${esc(x.gid)}">下架</button>` : ''}<button class="txt" data-act="repdone" data-v="${esc(x.u)}|${esc(x.gid)}">已處理</button></div>`; }).join('') || '<p class="soft">目前沒有。</p>'}<p id="rvmsg" role="status"></p>`;
   if (h !== reviewHTML) { reviewHTML = h; $('review').innerHTML = h; }
 }
+// 按「上一頁」回到清單時，回到剛才看的位置；自己點連結進去的才從最上面開始
+const TITLE = document.title, spots = {}; let tapped = -1e9, here = location.hash;
+history.scrollRestoration = 'manual';
+addEventListener('click', e => { if (e.target.closest?.('a,button')) tapped = performance.now(); }, true);
+addEventListener('scroll', () => { if (location.hash === here) spots[here] = scrollY; }, { passive: true });
+// 裝成 App 後常常一直開在背景：離開超過 30 分鐘再回來就重新載入，才看得到新遊戲（正在上傳或改帳號時不動）
+let left = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) left = Date.now(); else if (STATIC && left && Date.now() - left > 18e5 && navigator.onLine && $('v-dev').hidden && $('v-me').hidden && !$('q').value) location.reload(); });
 function route() {
   const h = location.hash.slice(1), v = h.startsWith('game-') ? 'game' : ['library', 'dev', 'me'].includes(h) ? h : 'menu';
   for (const x of ['menu', 'library', 'game', 'dev', 'me']) $('v-' + x).hidden = x !== v;
@@ -195,7 +204,8 @@ function route() {
   if (v === 'game' && cur !== h.slice(5)) { cur = h.slice(5); loadReview(); }
   if (v !== 'game') cur = null;
   if (v === 'me') fillMe();
-  draw(); scrollTo(0, 0);
+  const g = v === 'game' && find(cur); document.title = g ? `${g.title} - Sprocade` : TITLE;
+  draw(); here = location.hash; scrollTo(0, performance.now() - tapped > 600 && spots[here] || 0); tapped = -1e9;
 }
 function draw() { drawTop(); if (!$('v-me').hidden) drawMe(); if (!$('v-menu').hidden) drawMenu(); if (!$('v-library').hidden) drawLib(); if (!$('v-game').hidden) drawGame(); if (!$('v-dev').hidden) { drawReview(); drawMine(); drawAd(); drawSubs(); } }
 // ---- 帳號：綁定 Claude 登入身分，不另設密碼
