@@ -14,6 +14,7 @@
 - [佔領台灣大作戰](https://sprocade.github.io/g/taiwan368/): 全台灣 368 鄉鎮市區同一張地圖開戰，守家鄉、搶首都當縣市長！
 - [霧港行動](https://sprocade.github.io/g/fogharbor/): 守住信標的雙搖桿射擊，打開就能玩。
 - [POKÉVAULT 抽卡模擬器](https://sprocade.github.io/g/pokevault/): 免費抽虛擬寶可夢卡，抽完告訴你真錢會虧多少的戒賭模擬器。
+- [女神不能倒](https://sprocade.github.io/g/goddess/): 四個人守住一尊女神像，24 位英雄，打開網頁就能玩。
 - [臺北狂飆](https://sprocade.github.io/g/taipeirush/): 騎車開車逛遍西門町、臺北 101 的 3D 開放世界，台灣獨立開發。
 - [A Game About Capybaras Delivering Food](https://sprocade.github.io/g/capybara/): 水豚騎車送外賣，貨疊得越高越晃。Vibe Jam 2026 冠軍。
 - [Tiny Skies](https://sprocade.github.io/g/tinyskies/): 開著雙翼機，繞一顆小小的星球慢慢探險。

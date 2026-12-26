@@ -17,7 +17,7 @@ const CATS = {
 };
 // 舊分類代號對照
 const OLD_CATS = { mmo: 'rpg', solo: 'act' };
-const SUB = { summongorge: 'rpg.arpg', weekendmarket: 'sim.biz', minguo: 'rpg.arpg', xiuxian: 'sim.idle', taiwan368: 'rts.ally', taipeirush: 'race.drive', capybara: 'race.drive', tinyskies: 'sim.fly', haldane4: 'horror.mind', nullrange: 'fps.field', fullsend: 'race.time', greattaxi: 'race.time', vibesail: 'sport.solo', loststorm: 'rpg.arpg', serversurvival: 'rts.td', cayley: 'sim.fly', hexgl: 'race.time', krunker: 'fps.fp', venge: 'fps.fp', warbrokers: 'fps.field', narrowone: 'fps.bow', survev: 'fps.br', polytrack: 'race.time', smashkarts: 'race.kart', openfront: 'rts.live', generals: 'rts.live', freeciv: 'rts.turn', travian: 'rts.ally', lichess: 'mind.board', tetrio: 'mind.block', geoguessr: 'mind.guess', showdown: 'rpg.turn', flyff: 'rpg.mmo', hordes: 'rpg.mmo', steinworld: 'rpg.mmo', vampire: 'act.horde', celeste: 'act.plat', dcss: 'rpg.crawl', backpackhero: 'card.deck', dieinthedungeon: 'card.deck', slaytheweb: 'card.deck', dominion: 'card.duel', superautopets: 'card.auto', bloxd: 'box.world', townscaper: 'box.build', basketballgm: 'sport.gm', fallenlondon: 'rpg.text', adarkroom: 'adv.text' };
+const SUB = { summongorge: 'rpg.arpg', weekendmarket: 'sim.biz', minguo: 'rpg.arpg', xiuxian: 'sim.idle', taiwan368: 'rts.ally', goddess: 'rts.td', taipeirush: 'race.drive', capybara: 'race.drive', tinyskies: 'sim.fly', haldane4: 'horror.mind', nullrange: 'fps.field', fullsend: 'race.time', greattaxi: 'race.time', vibesail: 'sport.solo', loststorm: 'rpg.arpg', serversurvival: 'rts.td', cayley: 'sim.fly', hexgl: 'race.time', krunker: 'fps.fp', venge: 'fps.fp', warbrokers: 'fps.field', narrowone: 'fps.bow', survev: 'fps.br', polytrack: 'race.time', smashkarts: 'race.kart', openfront: 'rts.live', generals: 'rts.live', freeciv: 'rts.turn', travian: 'rts.ally', lichess: 'mind.board', tetrio: 'mind.block', geoguessr: 'mind.guess', showdown: 'rpg.turn', flyff: 'rpg.mmo', hordes: 'rpg.mmo', steinworld: 'rpg.mmo', vampire: 'act.horde', celeste: 'act.plat', dcss: 'rpg.crawl', backpackhero: 'card.deck', dieinthedungeon: 'card.deck', slaytheweb: 'card.deck', dominion: 'card.duel', superautopets: 'card.auto', bloxd: 'box.world', townscaper: 'box.build', basketballgm: 'sport.gm', fallenlondon: 'rpg.text', adarkroom: 'adv.text' };
 // 真實遊戲截圖：[張數, 授權說明]
 const SHOTS = {
   summongorge: [5, '作者提供'],
@@ -26,6 +26,7 @@ const SHOTS = {
   xiuxian: [7, '作者提供'],
   taiwan368: [5, '作者提供'],
   pokevault: [5, '作者提供'],
+  goddess: [6, '作者提供'],
   fogharbor: [5, '作者提供的角色與場景圖，不是實際遊玩畫面'],
   loststorm: [3, 'The Lost Storm 專案官方截圖，MIT 授權'],
   openfront: [2, 'OpenFront 官方截圖，CC BY-SA 4.0，經裁切'],
@@ -37,11 +38,11 @@ const SHOTS = {
   lichess: [1, 'Lichess 棋盤畫面，AGPL 授權專案，經裁切'],
 };
 // 註冊與費用 [註冊 y/n, 費用 n=免費 p=免費含付費內容 y=付費]；不確定就留空，不標示
-const FACT = { summongorge: 'n,n', weekendmarket: 'n,n', minguo: 'n,n', xiuxian: 'y,n', taiwan368: 'y,n', fogharbor: 'n,n', pokevault: 'n,n', taipeirush: 'n,n', capybara: 'n,n', tinyskies: 'n,n', haldane4: 'n,n', nullrange: 'n,n', fullsend: ',n', greattaxi: 'n,n', vibesail: ',n', loststorm: 'n,p', steinworld: 'y,', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', venge: ',p', openfront: ',p', freeciv: ',n', travian: 'y,p', lichess: 'n,n', geoguessr: 'y,p', showdown: ',n', flyff: 'y,p', vampire: 'n,n', celeste: 'n,n', dcss: ',n', backpackhero: 'n,n', dieinthedungeon: 'n,n', slaytheweb: ',n', dominion: ',p', superautopets: ',p', bloxd: ',p', townscaper: 'n,n', basketballgm: 'n,n', fallenlondon: 'y,p', adarkroom: ',n' };
+const FACT = { summongorge: 'n,n', weekendmarket: 'n,n', minguo: 'n,n', xiuxian: 'y,n', taiwan368: 'y,n', fogharbor: 'n,n', pokevault: 'n,n', goddess: 'n,n', taipeirush: 'n,n', capybara: 'n,n', tinyskies: 'n,n', haldane4: 'n,n', nullrange: 'n,n', fullsend: ',n', greattaxi: 'n,n', vibesail: ',n', loststorm: 'n,p', steinworld: 'y,', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', venge: ',p', openfront: ',p', freeciv: ',n', travian: 'y,p', lichess: 'n,n', geoguessr: 'y,p', showdown: ',n', flyff: 'y,p', vampire: 'n,n', celeste: 'n,n', dcss: ',n', backpackhero: 'n,n', dieinthedungeon: 'n,n', slaytheweb: ',n', dominion: ',p', superautopets: ',p', bloxd: ',p', townscaper: 'n,n', basketballgm: 'n,n', fallenlondon: 'y,p', adarkroom: ',n' };
 // 宣傳影片網址（YouTube、Vimeo、Bilibili），格式：代號: 'https://…'
-const VIDEO = {};
+const VIDEO = { goddess: 'https://goddess-press.kpopfight.com/files/video.mp4' };
 // 上架日期（台灣時間），越新排越前；7 天內會出現在首頁「本週新上架」
-const ADDED = { pokevault: '2026-12-26', taiwan368: '2026-12-26', fogharbor: '2026-12-26', xiuxian: '2026-12-26', minguo: '2026-12-26', weekendmarket: '2026-12-26' };
+const ADDED = { goddess: '2026-12-26', pokevault: '2026-12-26', taiwan368: '2026-12-26', fogharbor: '2026-12-26', xiuxian: '2026-12-26', minguo: '2026-12-26', weekendmarket: '2026-12-26' };
 const LINKS = [
   // gid, 名稱, 作者, 類型, 篇幅(m/l), 手機(y/n/空), 多人, 網址, 一句話, 介紹
   ['summongorge', '召喚峽谷', '', 'rpg', 'l', 'y', 0, 'https://summon-gorge.github.io/', '帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。', '2D 橫向捲軸即時動作 RPG。從劍士、弓箭手、盜賊、法師選一個職業，帶著會進化的屬性靈魂打怪、練等、轉職、挑戰巨大王，還有衝裝、寵物和兩百多件時裝。適合長期養成。\n\n電腦用鍵盤，手機有觸控按鈕。\n\n目前封測為單人遊玩，隊友由電腦操作；正式公測將開放多人連線。\n\n不用註冊，封測期間完全免費，每個角色送 10,000 點，儲值還沒開放。進度存在你自己的瀏覽器裡，換裝置不會同步。'],
@@ -51,6 +52,7 @@ const LINKS = [
   ['taiwan368', '佔領台灣大作戰', '南投戰神', 'rts', 'l', 'y', 1, 'https://taiwan-368.yceng916.workers.dev/', '全台灣 368 鄉鎮市區同一張地圖開戰，守家鄉、搶首都當縣市長！', '台灣 368 鄉鎮市區的多人連線領土戰。依家鄉選擇縣市，和同縣市的玩家一起派兵攻打鄰區、搶下首都當縣市長，還能任命區長、結盟投票。\n\n週六、週日有大型國戰，另有東沙島、太平島、地標加成、商城道具與外觀。含兩岸戰爭題材。\n\n每天 08:00 到 24:00 開戰，只開放台灣、香港、澳門的網路連線。\n\n免費遊玩，沒有付費儲值，需要註冊帳號。請不要使用和其他網站相同的密碼。'],
   ['fogharbor', '霧港行動', 'DingLab', 'fps', '', 'y', 0, 'https://dinglabtw.com/shooter/', '守住信標的雙搖桿射擊，打開就能玩。', '守住信標的雙搖桿射擊遊戲。主角嵐獨自出戰，敵人分波進攻，隊友會在後面的關卡加入幫忙。\n\n左搖桿移動，右搖桿瞄準射擊，手機和電腦都能玩，手機建議橫放。\n\n免費、不用註冊，網頁上有廣告。'],
   ['pokevault', 'POKÉVAULT 抽卡模擬器', '小市民卡牌日記', 'card', 'l', 'y', 1, 'https://pokevault-oripa.pages.dev/', '免費抽虛擬寶可夢卡，抽完告訴你真錢會虧多少的戒賭模擬器。', '用虛擬點數抽卡池、開卡盒卡包、挑戰 RUSH，看看換成真錢會虧多少。還能收集圖鑑、用熔爐合成、挑戰道館與擂台、玩小遊戲。手機和電腦都能玩。\n\n這是模擬抽卡，不涉及真錢：免費、不用儲值、不用註冊，點數和卡片不能兌換。網站上的贊助為自願，不會換到任何獎勵。\n\n非官方作品，與寶可夢及其權利人沒有關係。內容與版權由作者自行負責。'],
+  ['goddess', '女神不能倒', 'Hoshi', 'rts', 'm', 'y', 1, 'https://goddess.kpopfight.com/?s=sprocade', '四個人守住一尊女神像，24 位英雄，打開網頁就能玩。', '四人合作的防守動作遊戲。怪物從三條路衝向女神像，四個人分頭擋住，撐過 40 波就算守住，每十波會有四隻大王一起來。\n\n目前開放 24 位英雄，局內可以買裝備並合成。一場大約 20 分鐘。\n\n手機和電腦都能玩。開房把房號給朋友就能連線，缺人由 AI 隊友補上，也能單人玩。\n\n測試期間免費，沒有付費項目，不用註冊；想在換裝置後保留進度，可以選擇登入。角色大圖以 AI 生成。'],
   ['taipeirush', '臺北狂飆', 'aicodewithme', 'race', 'l', 'y', 1, 'https://www.taipei-rush.app/', '騎車開車逛遍西門町、臺北 101 的 3D 開放世界，台灣獨立開發。', '把臺北街頭搬進瀏覽器的 3D 開放世界，可以走路、騎機車、開車，搭捷運快速移動。除了臺北，還有高雄、臺中、臺南，以及東京、首爾等城市。\n\n另有校園挑戰、世界地鐵，多人連線為測試版。\n\n不用下載也不用註冊，訪客的進度存在這台裝置。電腦和手機都能玩，作者建議用電腦，畫質較好。網站上的抖內為自願。'],
   ['capybara', 'A Game About Capybaras Delivering Food', 'leocooout', 'race', 'm', 'n', 0, 'https://capybara-vibejam26.leocoout.dev/', '水豚騎車送外賣，貨疊得越高越晃。Vibe Jam 2026 冠軍。', '扮演水豚外送員，騎著機車在城市裡接單送貨。貨物高高疊在車上，轉彎太急就會掉。可以甩尾和加速，有日夜變化。\n\nAI 遊戲大賽 Vibe Jam 2026 第一名。建議用電腦，搭配鍵盤和滑鼠。'],
   ['tinyskies', 'Tiny Skies', 'Danny Limanseta', 'sim', 'm', '', 0, 'https://tinyskies.vercel.app/', '開著雙翼機，繞一顆小小的星球慢慢探險。', '輕鬆的飛行探索遊戲。從雙翼機開始，在迷你星球的島嶼和海面之間飛行，之後還能解鎖其他飛行工具。\n\nVibe Jam 2026「最精緻」獎。建議用電腦並打開聲音。'],
