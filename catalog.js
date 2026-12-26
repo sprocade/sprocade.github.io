@@ -16,9 +16,10 @@ const CATS = {
   party: ['派對多人', { io: '.io 對戰', room: '開房同樂', coop: '合作' }] };
 // 舊分類代號對照
 const OLD_CATS = { mmo: 'rpg', solo: 'act' };
-const SUB = { pigletpop: 'mind.puzzle', onestrokecat: 'mind.puzzle', summongorge: 'rpg.arpg', weekendmarket: 'sim.biz', minguo: 'rpg.arpg', xiuxian: 'sim.idle', taiwan368: 'rts.ally', goddess: 'rts.td', mahjongarcana: 'mind.board', honghuang: 'rts.turn', headless: 'rpg', darkloot: 'act.horde', starcore: 'rts.turn', loststorm: 'rpg.arpg', serversurvival: 'rts.td', cayley: 'sim.fly', hexgl: 'race.time', survev: 'fps.br', openfront: 'rts.live', freeciv: 'rts.turn', lichess: 'mind.board' };
+const SUB = { waterballoon: 'party.room', pigletpop: 'mind.puzzle', onestrokecat: 'mind.puzzle', summongorge: 'rpg.arpg', weekendmarket: 'sim.biz', minguo: 'rpg.arpg', xiuxian: 'sim.idle', taiwan368: 'rts.ally', goddess: 'rts.td', mahjongarcana: 'mind.board', honghuang: 'rts.turn', headless: 'rpg', darkloot: 'act.horde', starcore: 'rts.turn', loststorm: 'rpg.arpg', serversurvival: 'rts.td', cayley: 'sim.fly', hexgl: 'race.time', survev: 'fps.br', openfront: 'rts.live', freeciv: 'rts.turn', lichess: 'mind.board' };
 // 真實遊戲截圖：[張數, 授權說明]
 const SHOTS = {
+  waterballoon: [5, '作者提供'],
   pigletpop: [5, '作者提供'],
   summongorge: [5, '作者提供'],
   weekendmarket: [8, '作者提供'],
@@ -44,11 +45,11 @@ const SHOTS = {
 // 只有示意圖的遊戲：拿到作者提供或授權允許的截圖後，從這裡移除並加到 SHOTS
 for (const k of 'onestrokecat'.split(' ')) SHOTS[k] = [1, '示意圖由 Sprocade 繪製，不是實際遊戲畫面'];
 // 註冊與費用 [註冊 y/n, 費用 n=免費 p=免費含付費內容 y=付費]；不確定就留空，不標示
-const FACT = { pigletpop: 'n,n', onestrokecat: 'n,p', summongorge: 'n,n', weekendmarket: 'n,n', minguo: 'n,n', xiuxian: 'y,n', taiwan368: 'y,n', fogharbor: 'n,n', pokevault: 'n,n', goddess: 'n,n', mahjongarcana: 'n,n', honghuang: 'n,n', headless: 'n,p', darkloot: 'n,p', starcore: 'n,n', loststorm: 'n,p', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', openfront: ',p', freeciv: ',n', lichess: 'n,n' };
+const FACT = { waterballoon: 'n,n', pigletpop: 'n,n', onestrokecat: 'n,p', summongorge: 'n,n', weekendmarket: 'n,n', minguo: 'n,n', xiuxian: 'y,n', taiwan368: 'y,n', fogharbor: 'n,n', pokevault: 'n,n', goddess: 'n,n', mahjongarcana: 'n,n', honghuang: 'n,n', headless: 'n,p', darkloot: 'n,p', starcore: 'n,n', loststorm: 'n,p', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', openfront: ',p', freeciv: ',n', lichess: 'n,n' };
 // 宣傳影片網址（YouTube、Vimeo、Bilibili），格式：代號: 'https://…'
 const VIDEO = { goddess: 'https://goddess-press.kpopfight.com/files/video.mp4', headless: 'https://www.youtube.com/shorts/ViNZAFHonzI', darkloot: 'https://www.youtube.com/shorts/OBqmmWRibfE', starcore: 'https://www.youtube.com/shorts/iyKhqlTZEgw' };
 // 上架日期（台灣時間），越新排越前；7 天內會出現在首頁「本週新上架」
-const ADDED = { pigletpop: '2026-12-26', onestrokecat: '2026-12-26', mahjongarcana: '2026-12-26', honghuang: '2026-12-26', headless: '2026-12-26', darkloot: '2026-12-26', starcore: '2026-12-26', goddess: '2026-12-26', pokevault: '2026-12-26', taiwan368: '2026-12-26', fogharbor: '2026-12-26', xiuxian: '2026-12-26', minguo: '2026-12-26', weekendmarket: '2026-12-26' };
+const ADDED = { waterballoon: '2026-12-26', pigletpop: '2026-12-26', onestrokecat: '2026-12-26', mahjongarcana: '2026-12-26', honghuang: '2026-12-26', headless: '2026-12-26', darkloot: '2026-12-26', starcore: '2026-12-26', goddess: '2026-12-26', pokevault: '2026-12-26', taiwan368: '2026-12-26', fogharbor: '2026-12-26', xiuxian: '2026-12-26', minguo: '2026-12-26', weekendmarket: '2026-12-26' };
 const LINKS = [
   // gid, 名稱, 作者, 類型, 篇幅(m/l), 手機(y/n/空), 多人, 網址, 一句話, 介紹
   ['summongorge', '召喚峽谷', '', 'rpg', 'l', 'y', 0, 'https://summon-gorge.github.io/', '帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。', '2D 橫向捲軸即時動作 RPG。從劍士、弓箭手、盜賊、法師選一個職業，帶著會進化的屬性靈魂打怪、練等、轉職、挑戰巨大王，還有衝裝、寵物和兩百多件時裝。適合長期養成。\n\n電腦用鍵盤，手機有觸控按鈕。\n\n目前封測為單人遊玩，隊友由電腦操作；正式公測將開放多人連線。\n\n不用註冊，封測期間完全免費，每個角色送 10,000 點，儲值還沒開放。進度存在你自己的瀏覽器裡，換裝置不會同步。'],
@@ -66,6 +67,7 @@ const LINKS = [
   ['starcore', '機械人大戰：星核戰線', '小渣遊戲網', 'rts', 'l', 'y', 0, 'https://muse.ai/s/ji-jie-ren-da-zhan-2-xvg7hvxgxoxsxvxp9/FMj9A1LcapT2SJ4KETkrLslM0qhJJ1cWpwuHmkiDA_E', '50 話的回合制機甲戰棋，八位駕駛員迎戰緋紅魔神軍團。', '回合制戰棋 SRPG，粵語介面。50 話、五個篇章的劇情，8 位駕駛員可以選擇出擊，有精神指令、戰鬥分鏡演出、機體 20 段改裝、人物關係圖、Boss 排行榜與每日自由戰，中途可以存檔。沒有自動戰鬥。\n\n作者標示：免費、不用註冊，沒有收費項目。'],
   ['onestrokecat', '曼赤肯的一筆畫大冒險', '王又鋐', 'mind', 'l', 'y', 0, 'https://muse.ai/s/man-chi-ken-de-yi-bi-hua-da-mou-xian-xum6xoxd2x0xksd8/z8nu-4ai7IwokJvI0bMd8gKHp63G_PBaJ18R1oqQf5E', '灰藍短腿貓一筆畫走遍 300 關，還有每日挑戰和排行榜。', '一筆畫解謎遊戲。從貓咪出發，拖曳畫出一條不重複的路，把每一格都走滿就過關。共 300 關、10 個世界，棋盤會越來越大，逐步加入貓窩終點、魚乾順序、方向格與傳送門。有星星評分、每日挑戰、成就與排行榜。\n\n【收費說明】遊戲內有付費項目：VIP 月卡 NT$90、年卡 NT$590、終身 NT$990，以及禮包和提示包等道具。商店寫明目前是測試版，購買是模擬的，不會真的扣款；正式版的月卡和年卡會自動續訂，付款前請先看清楚。\n\n遊戲內有廣告版位，看廣告可以換提示。\n\n不用註冊就能玩，手機和電腦都可以。'],
   ['pigletpop', '豬仔消消樂 Piglet Pop', 'pigpigg', 'mind', 'l', 'y', 0, 'https://pigpigg.itch.io/piglet-pop', '拖動小動物連成一線，破冰拆木箱的療癒消除遊戲。', '在 8×8 棋盤上拖動小動物交換位置，連成三隻以上就能消除，收集到指定目標就過關。共 300 關、30 章，會遇到冰塊、木箱、鎖鏈和藤蔓，也能合成火箭、肉球波和彩虹肉球波連鎖爆發。另有每日挑戰、60 秒限時挑戰和星星裝飾。\n\n打開後按「Run game」開始。一開始是英文介面，可以在設定（Settings）改成繁體中文。\n\n遊戲內有看廣告多走 5 步的按鈕，目前是模擬廣告。\n\n免費、不用註冊，手機和電腦都能玩。'],
+  ['waterballoon', '水球大亂鬥｜泡泡灣', '', 'party', 'm', 'y', 1, 'https://tidepop-island-7pv.fernyboot512.chatgpt.site/', '用水球封路，趁對手受困的 4 秒戳破泡泡！', '每局限時 3 分鐘的水球對戰。放水球炸開木箱、搶道具，用連鎖水柱困住對手，再趁對手受困的 4 秒戳破泡泡。\n\n單機可以反覆挑戰電腦或花園首領。登入後可以開房，支援 2 到 8 人對戰。手機和電腦都能玩，電腦用方向鍵移動、空白鍵放水球。\n\n作者標示：完全免費。單機不用註冊，按「單機免登入」就能開始；連線對戰需要註冊帳號，請不要使用和其他網站相同的密碼。'],
   ['loststorm', 'The Lost Storm', 'Margin Systems', 'mmo', 'l', 'y', 1, 'https://theloststorm.com/play/', '四個章節的黑暗奇幻動作 RPG，一打開就能砍。', '等角視角的 3D 動作角色扮演。從刀刃、弩、法杖或重武器中選一條路，在龐大的技能樹裡組出自己的流派，一路打穿四個章節；官方版可以邀最多三位朋友連線合作。電腦和觸控裝置都能玩，不用註冊。目前是公開測試版。'],
   ['serversurvival', 'Server Survival', 'Kostyantyn Pshenychnyy', 'rts', 'm', 'n', 0, 'https://pshenok.github.io/server-survival/', '你是雲端架構師，在 DDoS 攻擊中守住整套系統。', '用防火牆、快取、資料庫和運算節點搭出一座機房，擋住越來越兇的流量與攻擊，同時顧好預算和信譽。有生存模式、25 關戰役和自由沙盒。'],
   ['cayley', 'Cayley', 'Lionel Mora', 'race', 'l', 'n', 0, 'https://lauramionel.github.io/cayley-flight-simulator', '真實地形、即時天氣的瀏覽器飛行模擬。', '九架飛機各自依照公開的幾何與性能資料建模，飛在真實地形與即時天氣之上。座艙儀表可以操作，鍵盤就能飛，也支援搖桿。偏硬派，適合想認真學飛的玩家。'],

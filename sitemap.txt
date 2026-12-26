@@ -83,6 +83,11 @@ https://sprocade.github.io/en/g/pigletpop/
 https://sprocade.github.io/ja/g/pigletpop/
 https://sprocade.github.io/ko/g/pigletpop/
 https://sprocade.github.io/zh-cn/g/pigletpop/
+https://sprocade.github.io/g/waterballoon/
+https://sprocade.github.io/en/g/waterballoon/
+https://sprocade.github.io/ja/g/waterballoon/
+https://sprocade.github.io/ko/g/waterballoon/
+https://sprocade.github.io/zh-cn/g/waterballoon/
 https://sprocade.github.io/g/loststorm/
 https://sprocade.github.io/en/g/loststorm/
 https://sprocade.github.io/ja/g/loststorm/

@@ -29,6 +29,7 @@
 - [機械人大戰：星核戰線](https://sprocade.github.io/g/starcore/): 50 話的回合制機甲戰棋，八位駕駛員迎戰緋紅魔神軍團。
 - [曼赤肯的一筆畫大冒險](https://sprocade.github.io/g/onestrokecat/): 灰藍短腿貓一筆畫走遍 300 關，還有每日挑戰和排行榜。
 - [豬仔消消樂 Piglet Pop](https://sprocade.github.io/g/pigletpop/): 拖動小動物連成一線，破冰拆木箱的療癒消除遊戲。
+- [水球大亂鬥｜泡泡灣](https://sprocade.github.io/g/waterballoon/): 用水球封路，趁對手受困的 4 秒戳破泡泡！
 - [The Lost Storm](https://sprocade.github.io/g/loststorm/): 四個章節的黑暗奇幻動作 RPG，一打開就能砍。
 - [Server Survival](https://sprocade.github.io/g/serversurvival/): 你是雲端架構師，在 DDoS 攻擊中守住整套系統。
 - [Cayley](https://sprocade.github.io/g/cayley/): 真實地形、即時天氣的瀏覽器飛行模擬。
