@@ -171,7 +171,7 @@ def homep(l,d):
     u=UI[l];by={g['id']:g for g in G}
     ld={'@context':'https://schema.org','@type':'WebSite','name':'Sprocade','url':B+d,'description':u['hd'],'inLanguage':l}
     h=head(l,'',u['ht'],u['hd'],B+'og.png','../',ld)+top(l,'../','./','')
-    h+=f'<main class="w"><div class="t n"><div><h1>Sprocade</h1><p>{u["lead"]}</p></div></div>\n<h2>{u["new"]}</h2><ul class="cards">'+''.join(cardh(by[k],l,1) for k in ADDED[:8])+'</ul>\n'
+    h+=f'<main class="w"><div class="t n"><div><h1>Sprocade</h1><p>{u["lead"]}</p><p class="on" data-on role="status" hidden></p></div></div>\n<h2>{u["new"]}</h2><ul class="cards">'+''.join(cardh(by[k],l,1) for k in ADDED[:8])+'</ul>\n'
     for k in CATS:
         X=[g for g in G if g['cat']==k]
         if X: h+=f'<h2>{e(cap(cat(k,l)))} <small>{u["n"].format(n=len(X))}</small></h2><ul>'+''.join(cardh(g,l,0) for g in X)+'</ul>\n'

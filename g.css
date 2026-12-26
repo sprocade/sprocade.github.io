@@ -2,3 +2,4 @@
 .share{display:inline-block;margin:22px 0 0 14px;padding:13px 20px;font:700 16px/1.5 inherit;font-family:inherit;color:#fff;background:none;border:1px solid var(--l);cursor:pointer;vertical-align:top}.share:hover{border-color:var(--c)}h3{font-size:18px;margin:22px 0 4px}
 
 .pw{margin:0}.pw b{display:inline-block;margin-top:14px;color:var(--c);font-size:17px}.pw b[hidden]{display:none}
+.on{display:flex;align-items:center;gap:9px;margin:8px 0 0;font-weight:700;color:#7dffb2;font-size:16px}.on[hidden]{display:none}.on::before{content:"";width:9px;height:9px;border-radius:50%;background:#2fe07d;box-shadow:0 0 0 4px #2fe07d33}
