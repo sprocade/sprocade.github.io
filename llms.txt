@@ -10,6 +10,8 @@
 - [召喚峽谷](https://sprocade.github.io/g/summongorge/): 帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。
 - [週末市集](https://sprocade.github.io/g/weekendmarket/): 走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。
 - [民國亂世](https://sprocade.github.io/g/minguo/): 民國軍閥混戰的 3D 開放世界：從一匹馬、一把大刀開始，招兵買馬、攻城掠地。
+- [求仙路](https://sprocade.github.io/g/xiuxian/): 拜入宗門、研習百藝，搭配功法挑戰五百層試煉之塔。
+- [MANGA RUMBLE 漫畫大亂鬥](https://sprocade.github.io/g/mangarumble/): 非官方同人割草生存遊戲：自動出招、走位閃避，升級三選一。
 - [臺北狂飆](https://sprocade.github.io/g/taipeirush/): 騎車開車逛遍西門町、臺北 101 的 3D 開放世界，台灣獨立開發。
 - [A Game About Capybaras Delivering Food](https://sprocade.github.io/g/capybara/): 水豚騎車送外賣，貨疊得越高越晃。Vibe Jam 2026 冠軍。
 - [Tiny Skies](https://sprocade.github.io/g/tinyskies/): 開著雙翼機，繞一顆小小的星球慢慢探險。
