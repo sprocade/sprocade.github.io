@@ -48,7 +48,7 @@ for (const k of ''.split(' ').filter(Boolean)) SHOTS[k] = [1, '示意圖由 Spro
 // 註冊與費用 [註冊 y/n, 費用 n=免費 p=免費含付費內容 y=付費]；不確定就留空，不標示
 const FACT = { waterballoon: 'n,n', pigletpop: 'n,n', onestrokecat: 'n,p', summongorge: 'n,n', weekendmarket: 'n,n', minguo: 'n,n', xiuxian: 'y,n', taiwan368: 'y,n', fogharbor: 'n,n', pokevault: 'n,n', goddess: 'n,n', mahjongarcana: 'n,n', honghuang: 'n,n', headless: 'n,p', darkloot: 'n,p', starcore: 'n,n', loststorm: 'n,p', serversurvival: 'n,n', cayley: 'n,n', hexgl: 'n,n', openfront: ',p', freeciv: ',n', lichess: 'n,n' };
 // 宣傳影片網址（YouTube、Vimeo、Bilibili），格式：代號: 'https://…'
-const VIDEO = { goddess: 'https://goddess-press.kpopfight.com/files/video.mp4', headless: 'https://www.youtube.com/shorts/ViNZAFHonzI', darkloot: 'https://www.youtube.com/shorts/OBqmmWRibfE', starcore: 'https://www.youtube.com/shorts/iyKhqlTZEgw' };
+const VIDEO = { waterballoon: 'https://tidepop-island-7pv.fernyboot512.chatgpt.site/sprocade/video.mp4', goddess: 'https://goddess-press.kpopfight.com/files/video.mp4', headless: 'https://www.youtube.com/shorts/ViNZAFHonzI', darkloot: 'https://www.youtube.com/shorts/OBqmmWRibfE', starcore: 'https://www.youtube.com/shorts/iyKhqlTZEgw' };
 // 上架日期（台灣時間），越新排越前；7 天內會出現在首頁「本週新上架」
 const ADDED = { waterballoon: '2026-12-26', pigletpop: '2026-12-26', onestrokecat: '2026-12-26', mahjongarcana: '2026-12-26', honghuang: '2026-12-26', headless: '2026-12-26', darkloot: '2026-12-26', starcore: '2026-12-26', goddess: '2026-12-26', pokevault: '2026-12-26', taiwan368: '2026-12-26', fogharbor: '2026-12-26', xiuxian: '2026-12-26', minguo: '2026-12-26', weekendmarket: '2026-12-26' };
 const LINKS = [
