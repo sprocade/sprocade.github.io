@@ -124,7 +124,7 @@ def head(l,p,title,desc,img,root,ld):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sprocade"><meta property="og:locale" content="{OG[l]}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
-{FONT.replace('{f}',FF[l])}<link rel="stylesheet" href="{root}g.css?v={CSS}"><script defer src="{root}plays.js?v={md("plays.js")}"></script>{'<script defer src="'+root+'reviews.js?v='+md("reviews.js")+'"></script>' if p.startswith('g/') else ''}
+{FONT.replace('{f}',FF[l])}<link rel="stylesheet" href="{root}g.css?v={CSS}"><script defer src="{root}plays.js?v={md("plays.js")}"></script>{'<script defer src="'+root+'reviews.js?v='+md("reviews.js")+'"></script><script defer src="'+root+'dc.js?v='+md("dc.js")+'"></script>' if p.startswith('g/') else ''}
 <script type="application/ld+json">{J(ld)}</script></head><body>
 '''
 def top(l,root,home,p): 
@@ -201,7 +201,7 @@ s=re.sub(r'(<link rel="alternate" hreflang=[^>]*>)+\n','',s);s=s.replace('<link 
 s=re.sub(r'<!--lang-->.*?<!--/lang-->','',s,flags=re.S);a='<section class="hero">';assert s.count(a)==1
 bar='<!--lang--><style>.lang{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 18px;font-size:14px;padding-top:8px}.lang a,.lang span{color:var(--soft);padding:4px 0;text-decoration:none}.lang a:hover{color:#fff}.lang [aria-current]{color:#fff;font-weight:700}</style><div class="w">'+pick('zh-Hant','','')+'</div><!--/lang-->'
 s=s.replace(a,bar+a)
-for f in('catalog.js','app.js','plays.js','reviews.js'): s=re.sub(re.escape(f)+r'\?v=\w+',f'{f}?v={md(f)}',s)
+for f in('catalog.js','app.js','plays.js','reviews.js','dc.js'): s=re.sub(re.escape(f)+r'\?v=\w+',f'{f}?v={md(f)}',s)
 wr('index.html',s)
 # sitemap：保留原有日期
 old=dict(re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>',rd('sitemap.xml')));import datetime
