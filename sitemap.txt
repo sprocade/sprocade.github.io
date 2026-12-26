@@ -119,3 +119,4 @@ https://sprocade.github.io/ja/g/lichess/
 https://sprocade.github.io/ko/g/lichess/
 https://sprocade.github.io/zh-cn/g/lichess/
 https://sprocade.github.io/upload/
+https://sprocade.github.io/app/

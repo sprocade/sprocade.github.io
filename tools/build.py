@@ -118,7 +118,7 @@ def head(l,p,title,desc,img,root,ld):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{u}">
-{alts(p)}<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+{alts(p)}<link rel="icon" href="{root}favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/icon-180.png"><meta name="apple-mobile-web-app-title" content="Sprocade">
 <meta name="theme-color" content="#0a1b3d">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sprocade"><meta property="og:locale" content="{OG[l]}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{img}">
@@ -209,7 +209,7 @@ x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.or
 for p in ['','ai-games/']+[f'g/{g["id"]}/' for g in G]:
     a=''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{B}{d}{p}"/>' for l,d,_ in LANGS)
     for l,d,_ in LANGS: x+=f'<url><loc>{B}{d}{p}</loc><lastmod>{old.get(B+d+p,today)}</lastmod>{a}</url>\n'
-x+=f'<url><loc>{B}upload/</loc><lastmod>{old.get(B+"upload/",today)}</lastmod></url>\n</urlset>\n'
+x+=f'<url><loc>{B}upload/</loc><lastmod>{old.get(B+"upload/",today)}</lastmod></url>\n<url><loc>{B}app/</loc><lastmod>{old.get(B+"app/",today)}</lastmod></url>\n</urlset>\n'
 wr('sitemap.xml',x)
 wr('sitemap.txt','\n'.join(re.findall(r'<loc>(.*?)</loc>',x))+'\n')
 s=rd('index.html');i=s.index('<div class="ab">')+len('<div class="ab">');s=re.sub(r'<!--ai-->.*?<!--/ai-->','',s,flags=re.S);wr('index.html',s[:i]+'<!--ai--><p style="margin:0 0 10px"><a href="ai-games/" style="color:var(--cy)">AI 遊戲推薦：開發者投稿與 AI 遊戲比賽作品</a></p><!--/ai-->'+s[i:])
