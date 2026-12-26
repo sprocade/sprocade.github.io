@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""由 catalog.js 產生遊戲頁、多語頁、首頁清單、sitemap.xml、llms.txt。
+用法：python3 tools/build.py   需要 node 和 opencc-python-reimplemented
+新增遊戲：改 catalog.js、放 shots/，再到 i18n/{en,ja,ko}.txt 各加一行「代號|遊戲名（空白＝原名）|一句話|介紹」。簡體自動轉換。"""
+import json,re,subprocess,hashlib,os,html,shutil
+from urllib.parse import urlparse,parse_qs
+import opencc
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+B='https://sprocade.github.io/'
+rd=lambda f:open(f,encoding='utf-8').read()
+def wr(f,s):
+    os.makedirs(os.path.dirname(f) or '.',exist_ok=True);open(f,'w',encoding='utf-8').write(s)
+e=lambda s:html.escape(s,quote=True).replace('&#x27;',"'")
+J=lambda o:json.dumps(o,ensure_ascii=False).replace('</','<\\/')
+md=lambda f:hashlib.md5(open(f,'rb').read()).hexdigest()[:8]
+D=json.loads(subprocess.run(['node','-e',"const s=require('fs').readFileSync('catalog.js','utf8');console.log(JSON.stringify(new Function(s+';return {CATS,LINKS}')()))"],capture_output=True,text=True,check=True).stdout)
+CATS,G=D['CATS'],D['LINKS']
+for g in G: g['id']=g['gid'][5:]
+cc=opencc.OpenCC('tw2sp').convert
+LOGO=re.search(r'<svg.*?</svg>',rd('upload/index.html'),re.S)[0]
+CSS=md('g.css')
+LANGS=[('zh-Hant','','繁體中文'),('en','en/','English'),('ja','ja/','日本語'),('ko','ko/','한국어'),('zh-Hans','zh-cn/','简体中文')]
+OG={'zh-Hant':'zh_TW','en':'en_US','ja':'ja_JP','ko':'ko_KR','zh-Hans':'zh_CN'}
+zh=dict(home='所有遊戲',up='上傳遊戲',enter='進入遊戲',about='遊戲介紹',facts='遊戲資料',more='你可能也想玩',
+ title='{t}｜{c}網頁遊戲，免下載就能玩 - Sprocade',desc='{t}：{g}免下載，打開瀏覽器就能玩。',alt='{t} 的遊戲畫面',shot='{t} 遊戲截圖 {n}',nth='第 {n} 張畫面',view='遊戲畫面',vid='宣傳影片',watch='▶ 看影片',
+ credit='遊戲畫面：{x}。',disc='本平台只分享連結，不代管遊戲。遊戲內容與版權問題由作者自行負責並承擔風險；權利人可以隨時要求移除連結。',
+ foot='遊戲與名稱屬於各自的開發者，收錄不代表合作關係。',edit='我是作者，要更改或下架',rep='回報問題',sep='、',comma='，',
+ author='作者',type='類型',len='篇幅',login='註冊',pay='費用',ppl='人數',dev='裝置',site='網站',
+ size={'m':'快節奏','l':'長局養成'},lg={'y':'需要註冊','n':'不用註冊'},py={'n':'免費','p':'免費，有付費內容','y':'需要付費'},mp=['單人','可多人'],ph={'y':'電腦與手機','n':'需要電腦','':'電腦（手機未確認）'},
+ chip={'nolog':'免註冊','free':'免費','paid':'免費＋付費項目','phone':'手機可玩'},lang='語言',
+ ht='Sprocade｜AI 遊戲平台，免下載網頁遊戲打開就能玩',hd='',lead='',new='',all='所有遊戲',mk='',mkb='',n='')
+en=dict(zh,home='All games',up='Submit a game',enter='Play now',about='About this game',facts='Details',more='You may also like',
+ title='{t} | Free {c} browser game, no download - Sprocade',desc='{t}: {g} No download, plays in your browser.',alt='{t} gameplay',shot='{t} screenshot {n}',nth='Screenshot {n}',view='Gameplay',vid='Trailer',watch='▶ Trailer',
+ credit='Screenshots: {x}.',disc='Sprocade only shares links and does not host the games. Authors are responsible for their content and copyright. Rights holders can ask us to remove a link at any time.',
+ foot='Games and names belong to their developers. A listing does not imply a partnership.',edit='I made this game: edit or remove it',rep='Report a problem',sep=' · ',comma=', ',
+ author='Author',type='Genre',len='Pace',login='Sign-up',pay='Price',ppl='Players',dev='Devices',site='Website',
+ size={'m':'Quick matches','l':'Long play'},lg={'y':'Required','n':'Not needed'},py={'n':'Free','p':'Free, with paid items','y':'Paid'},mp=['Single-player','Multiplayer'],ph={'y':'Desktop and mobile','n':'Desktop only','':'Desktop (mobile unconfirmed)'},
+ chip={'nolog':'No sign-up','free':'Free','paid':'Free + paid items','phone':'Mobile'},lang='Language',
+ ht='Sprocade | Free browser games and AI-made games, no download',hd='Discover free browser games and games made with AI. No download: see real screenshots, check prices and sign-up needs, then play on the developer\'s own site.',lead='See the game first, then play it on the developer\'s own site. Nothing to download.',new='New this week',mk='Made a game with AI?',mkb='Listing is free and you keep all rights. The submission page is in Chinese, but you can copy the prompt to any AI assistant and it will guide you in your language.',n='{n} games')
+ja=dict(zh,home='すべてのゲーム',up='ゲームを投稿',enter='プレイする',about='ゲーム紹介',facts='ゲーム情報',more='こちらもおすすめ',
+ title='{t}｜無料の{c}ブラウザゲーム、ダウンロード不要 - Sprocade',desc='{t}：{g}ダウンロード不要、ブラウザですぐ遊べます。',alt='{t} のゲーム画面',shot='{t} スクリーンショット {n}',nth='画像 {n}',view='ゲーム画面',vid='紹介動画',watch='▶ 動画を見る',
+ credit='ゲーム画面：{x}。',disc='Sprocadeはリンクの紹介のみを行い、ゲームは提供・保管していません。内容と著作権は作者の責任です。権利者はいつでもリンクの削除を依頼できます。',
+ foot='ゲームと名称は各開発者に帰属します。掲載は提携を意味しません。',edit='作者の方：変更・掲載終了',rep='問題を報告',sep='・',comma='、',
+ author='作者',type='ジャンル',len='プレイ感',login='登録',pay='料金',ppl='人数',dev='対応端末',site='サイト',
+ size={'m':'短時間で遊べる','l':'じっくり長く'},lg={'y':'必要','n':'不要'},py={'n':'無料','p':'無料（有料項目あり）','y':'有料'},mp=['一人用','マルチプレイ対応'],ph={'y':'PC・スマホ','n':'PCのみ','':'PC（スマホ未確認）'},
+ chip={'nolog':'登録不要','free':'無料','paid':'無料＋有料項目','phone':'スマホ対応'},lang='言語',
+ ht='Sprocade｜無料ブラウザゲームとAI製ゲーム、ダウンロード不要',hd='無料のブラウザゲームとAIで作られたゲームを紹介。ダウンロード不要。実際の画面、料金、登録の有無を確認してから、開発者のサイトで遊べます。',lead='まずゲーム画面をチェック。気に入ったら開発者のサイトで遊べます。ダウンロード不要。',new='今週の新着',mk='AIでゲームを作りましたか？',mkb='掲載は無料、権利はすべて作者のものです。投稿ページは中国語ですが、指示文をAIに貼り付ければ日本語で案内してくれます。',n='{n}本')
+ko=dict(zh,home='모든 게임',up='게임 등록',enter='플레이하기',about='게임 소개',facts='게임 정보',more='이런 게임은 어때요',
+ title='{t} | 무료 {c} 웹게임, 다운로드 없이 플레이 - Sprocade',desc='{t}: {g} 다운로드 없이 브라우저에서 바로 플레이하세요.',alt='{t} 게임 화면',shot='{t} 스크린샷 {n}',nth='화면 {n}',view='게임 화면',vid='홍보 영상',watch='▶ 영상 보기',
+ credit='게임 화면: {x}.',disc='Sprocade는 링크만 소개하며 게임을 호스팅하지 않습니다. 내용과 저작권은 제작자 책임입니다. 권리자는 언제든 링크 삭제를 요청할 수 있습니다.',
+ foot='게임과 이름은 각 개발자의 것입니다. 소개가 제휴를 뜻하지는 않습니다.',edit='제작자입니다: 수정 또는 삭제',rep='문제 신고',sep=' · ',comma=', ',
+ author='제작자',type='장르',len='플레이 방식',login='가입',pay='요금',ppl='인원',dev='기기',site='사이트',
+ size={'m':'짧은 판','l':'오래 즐기기'},lg={'y':'필요','n':'불필요'},py={'n':'무료','p':'무료(유료 항목 있음)','y':'유료'},mp=['1인용','멀티플레이 가능'],ph={'y':'PC와 휴대폰','n':'PC 전용','':'PC(휴대폰 미확인)'},
+ chip={'nolog':'가입 불필요','free':'무료','paid':'무료+유료 항목','phone':'휴대폰 가능'},lang='언어',
+ ht='Sprocade | 무료 웹게임과 AI로 만든 게임, 다운로드 없음',hd='무료 웹게임과 AI로 만든 게임을 모았습니다. 다운로드 없이 실제 화면, 요금, 가입 여부를 확인하고 개발자 사이트에서 플레이하세요.',lead='게임 화면을 먼저 보고 개발자 사이트에서 플레이하세요. 다운로드가 필요 없습니다.',new='이번 주 신작',mk='AI로 게임을 만들었나요?',mkb='등록은 무료이고 권리는 모두 제작자에게 있습니다. 등록 페이지는 중국어지만 안내문을 AI에 붙여 넣으면 한국어로 도와줍니다.',n='{n}개')
+def conv(o): return cc(o) if isinstance(o,str) else {k:conv(v) for k,v in o.items()} if isinstance(o,dict) else [conv(v) for v in o]
+zh.update(hd='Sprocade 是免費的 AI 遊戲平台與網頁遊戲入口：打開瀏覽器就能玩，不用下載。',lead='先看遊戲畫面，再前往開發者的網站玩，不用下載。',new='本週新上架',mk='用 AI 做了遊戲嗎？',mkb='上架免費，權利都屬於你。複製一段話給你的 AI，就能完成投稿。',n='{n} 款')
+UI={'zh-Hant':zh,'en':en,'ja':ja,'ko':ko,'zh-Hans':conv(zh)}
+# 分類翻譯：大類與細項（順序同 catalog.js 的代號）
+CT={'en':dict(rpg='RPG',card='card',box='sandbox',fps='shooter',act='action',rts='strategy',sim='simulation',race='racing',sport='sports',mind='puzzle and board',adv='adventure',horror='horror',music='music',party='party'),
+'ja':dict(rpg='RPG',card='カード',box='サンドボックス',fps='シューティング',act='アクション',rts='ストラテジー',sim='シミュレーション',race='レース',sport='スポーツ',mind='パズル・ボード',adv='アドベンチャー',horror='ホラー',music='音楽',party='パーティー'),
+'ko':dict(rpg='RPG',card='카드',box='샌드박스',fps='슈팅',act='액션',rts='전략',sim='시뮬레이션',race='레이싱',sport='스포츠',mind='퍼즐·보드',adv='어드벤처',horror='공포',music='음악',party='파티')}
+ST={'en':{'rpg.arpg':'action RPG','rpg.mmo':'MMORPG','rpg.turn':'turn-based RPG','rpg.crawl':'dungeon crawler','rpg.text':'text RPG','card.deck':'deckbuilder','card.duel':'card battles','card.auto':'auto-battler','box.build':'building','box.surv':'survival crafting','box.world':'multiplayer world','box.toy':'toy','fps.fp':'first-person','fps.br':'battle royale','fps.field':'large battlefield','fps.bow':'bows and special weapons','act.plat':'platformer','act.horde':'horde survival','act.fight':'fighting','act.stealth':'stealth','rts.live':'real-time','rts.turn':'turn-based','rts.td':'tower defense','rts.ally':'alliance war','sim.biz':'business','sim.city':'city building','sim.fly':'flight','sim.idle':'idle','race.time':'time trial','race.kart':'kart','race.drive':'driving','sport.gm':'team manager','sport.ball':'ball games','sport.solo':'solo sports','mind.board':'board games','mind.block':'blocks','mind.guess':'deduction and geography','mind.puzzle':'puzzle','adv.text':'text adventure','horror.mind':'psychological horror'},
+'ja':{'rpg.arpg':'アクションRPG','rpg.mmo':'MMORPG','rpg.turn':'ターン制RPG','rpg.crawl':'ダンジョン探索','rpg.text':'テキストRPG','card.deck':'デッキ構築','card.duel':'カード対戦','card.auto':'オートバトラー','box.build':'自由建築','box.world':'マルチ世界','fps.fp':'一人称視点','fps.br':'バトルロイヤル','fps.field':'大型戦場','fps.bow':'弓・特殊武器','act.plat':'プラットフォーマー','act.horde':'大群サバイバル','rts.live':'リアルタイム','rts.turn':'ターン制','rts.td':'タワーディフェンス','rts.ally':'同盟戦','sim.biz':'経営','sim.fly':'フライト','sim.idle':'放置育成','race.time':'タイムアタック','race.kart':'カート','race.drive':'ドライブ','sport.gm':'チーム経営','sport.solo':'個人競技','mind.board':'ボードゲーム','mind.block':'ブロック','mind.guess':'推理・地理','adv.text':'テキストアドベンチャー','horror.mind':'心理ホラー'},
+'ko':{'rpg.arpg':'액션 RPG','rpg.mmo':'MMORPG','rpg.turn':'턴제 RPG','rpg.crawl':'던전 탐험','rpg.text':'텍스트 RPG','card.deck':'덱 빌딩','card.duel':'카드 대전','card.auto':'오토배틀러','box.build':'자유 건설','box.world':'멀티 세계','fps.fp':'1인칭','fps.br':'배틀로얄','fps.field':'대형 전장','fps.bow':'활·특수 무기','act.plat':'플랫포머','act.horde':'대규모 생존','rts.live':'실시간','rts.turn':'턴제','rts.td':'타워 디펜스','rts.ally':'동맹 전쟁','sim.biz':'경영','sim.fly':'비행','sim.idle':'방치 육성','race.time':'타임 어택','race.kart':'카트','race.drive':'운전','sport.gm':'팀 경영','sport.solo':'개인 종목','mind.board':'보드게임','mind.block':'블록','mind.guess':'추리·지리','adv.text':'텍스트 어드벤처','horror.mind':'심리 공포'}}
+CR={'作者提供':('provided by the author','作者提供','제작자 제공'),'遊戲標題畫面':('title screen','タイトル画面','타이틀 화면'),'作者提供的角色與場景圖，不是實際遊玩畫面':('character and scene art from the author, not actual gameplay','作者提供のキャラクター・背景画で、実際のプレイ画面ではありません','제작자가 제공한 캐릭터·배경 그림이며 실제 플레이 화면이 아닙니다')}
+def credit(c,l):
+    if l=='zh-Hant': return c
+    if l=='zh-Hans': return cc(c)
+    i=['en','ja','ko'].index(l)
+    if c in CR: return CR[c][i]
+    lic=(re.search(r'(CC BY-SA 4\.0|AGPL|GPL|MIT)',c) or [''])[0]
+    return [f'official project images, {lic} license',f'プロジェクト公式画像、{lic}ライセンス',f'프로젝트 공식 이미지, {lic} 라이선스'][i]+(['; cropped','、トリミング済み',', 일부 잘라냄'][i] if '裁切' in c else '')
+AU={'OpenFront 團隊':'OpenFront Team','Freeciv 開源社群':'Freeciv community','非營利組織 Lichess':'Lichess (non-profit)','Smogon 社群':'Smogon community','Maddy Thorson、Noel Berry':'Maddy Thorson, Noel Berry','DCSS 開發團隊':'DCSS team','Alarts 等人':'Alarts and others'}
+TR={}
+for l in('en','ja','ko'):
+    TR[l]={}
+    for r in rd(f'i18n/{l}.txt').strip().split('\n'):
+        k,t,g,d=r.split('|');TR[l][k]=(t,g,d.replace('\\n','\n'))
+def loc(g,l):
+    if l=='zh-Hant': return g['title'],g['tag'],g['desc'],g['studio']
+    if l=='zh-Hans': return cc(g['title']),cc(g['tag']),cc(g['desc']),cc(g['studio'])
+    t=TR[l].get(g['id'])
+    if not t: print('缺翻譯',l,g['id']);return g['title'],g['tag'],g['desc'],g['studio']
+    return t[0] or g['title'],t[1],t[2],AU.get(g['studio'],g['studio'])
+def cat(k,l): return CATS[k][0] if l=='zh-Hant' else cc(CATS[k][0]) if l=='zh-Hans' else CT[l][k]
+def sub(g,l):
+    if not g['sub']: return ''
+    x=CATS[g['cat']][1][g['sub']]
+    return x if l=='zh-Hant' else cc(x) if l=='zh-Hans' else ST[l][g['cat']+'.'+g['sub']]
+cap=lambda s:s[:1].upper()+s[1:]
+def alts(p): return ''.join(f'<link rel="alternate" hreflang="{l}" href="{B}{d}{p}">' for l,d,_ in LANGS)+f'<link rel="alternate" hreflang="x-default" href="{B}{"" if not p else p}">\n'
+def pick(l,root,p): return f'<div class="lang" role="navigation" aria-label="{UI[l]["lang"]}">'+''.join(f'<span aria-current="true">{n}</span>' if k==l else f'<a href="{root}{d}{p}" hreflang="{k}" lang="{k}">{n}</a>' for k,d,n in LANGS)+'</div>'
+FONT='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&family='+'{f}'+':wght@400;700;900&display=swap">'
+FF={'zh-Hant':'Noto+Sans+TC','en':'Noto+Sans','ja':'Noto+Sans+JP','ko':'Noto+Sans+KR','zh-Hans':'Noto+Sans+SC'}
+def head(l,p,title,desc,img,root,ld):
+    d=dict((a,b) for a,b,_ in LANGS)[l];u=B+d+p
+    return f'''<!DOCTYPE html>
+<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{u}">
+{alts(p)}<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a1b3d">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sprocade"><meta property="og:locale" content="{OG[l]}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{img}">
+<meta name="twitter:card" content="summary_large_image">
+{FONT.replace('{f}',FF[l])}<link rel="stylesheet" href="{root}g.css?v={CSS}">
+<script type="application/ld+json">{J(ld)}</script></head><body>
+'''
+def top(l,root,home,p): 
+    u=UI[l]; return f'<header><div class="w"><a class="b" href="{home}">{LOGO}Sprocade</a><a href="{home}">{u["home"]}</a><a href="{root}#dev">{u["up"]}</a></div></header>\n<div class="w">{pick(l,root,p)}</div>\n'
+def vid(v):
+    if not v: return ''
+    q=urlparse(v)
+    if 'youtu' in q.netloc:
+        i=q.path.strip('/').split('/')[-1] if q.path!='/watch' else parse_qs(q.query)['v'][0]
+        return f'data-f="https://www.youtube-nocookie.com/embed/{i}?autoplay=1&amp;rel=0&amp;playsinline=1"'
+    assert re.search(r'\.(mp4|webm)$',q.path),v
+    return f'data-v="{e(v)}"'
+def related(g): return [x for x in G if x['cat']==g['cat'] and x is not g][:6]
+def page(g,l):
+    u=UI[l];d=dict((a,b) for a,b,_ in LANGS)[l];p=f'g/{g["id"]}/';root='../../' if not d else '../../../';home='../../'
+    t,tag,desc,au=loc(g,l);n=len(g.get('shots',[]));S=lambda i:f'{root}shots/{g["id"]}-{i}.webp'
+    img=f'{B}shots/{g["id"]}-1.jpg' if n else B+'og.png'
+    ld={'@context':'https://schema.org','@type':'VideoGame','name':t,'url':g['url'],'description':tag,'genre':cap(cat(g['cat'],l)),'gamePlatform':'Web browser','applicationCategory':'Game'}
+    if n: ld['image']=img
+    if au: ld['author']={'@type':'Organization','name':au}
+    h=head(l,p,u['title'].format(t=t,c=cat(g['cat'],l)),u['desc'].format(t=t,g=tag),img,root,ld)+top(l,root,home,p)
+    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><a class="go" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a>'
+    v=vid(g['video']);th=n>1 or v
+    if n:
+        b=(f'<button class="vt" {v}><img src="{S(1)}" alt="" width="1280" height="800"><span>{u["watch"]}</span></button>' if v else '')+''.join(f'<button data-i="{S(i)}" aria-label="{u["nth"].format(n=i)}"><img src="{S(i)}" alt="{e(u["shot"].format(t=t,n=i))}" width="1280" height="800" loading="lazy"></button>' for i in range(1,n+1))
+        m=f'<div class="t"><div><div class="st" id="st"><img src="{S(1)}" width="1280" height="800" alt="{e(u["alt"].format(t=t))}"></div>'+(f'<div class="th">{b}</div>' if th else '')+f'</div><div>{go}</div></div>'
+    else: m=f'<div class="t n"><div>{go}</div></div>'
+    s=sub(g,l)
+    F=[(u['author'],au),(u['type'],cap(cat(g['cat'],l))+(u['comma']+s if s else '')),(u['len'],u['size'].get(g['size'])),(u['login'],u['lg'].get(g['login'])),(u['pay'],u['py'].get(g['pay'])),(u['ppl'],u['mp'][1 if g['multi'] else 0]),(u['dev'],u['ph'].get(g['phone'],u['ph'][''])),(u['site'],urlparse(g['url']).hostname)]
+    R=''.join(f'<li><a href="../{x["id"]}/">{e(loc(x,l)[0])}</a><span>{e(loc(x,l)[1])}</span></li>' for x in related(g))
+    k=f'{root}#game-link-{g["id"]}'
+    h+=f'<main class="w">{m}\n<h2>{u["about"]}</h2><p class="d">{e(desc)}</p>'+(f'<p class="s">{e(u["credit"].format(x=credit(g["credit"],l)))}</p>' if n else '')
+    h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+'</main>\n'
+    h+=f'<footer><div class="w s">{u["foot"]} <a href="{k}">{u["edit"]}</a>{u["sep"]}<a href="{k}">{u["rep"]}</a></div></footer>'
+    if n and th: h+="<script>document.querySelector('.th').onclick=function(e){var b=e.target.closest('button'),s=document.getElementById('st'),d,x;if(!b)return;d=b.dataset;if(d.i){x=new Image(1280,800);x.src=d.i;x.alt='"+u['view']+"'}else if(d.f){x=document.createElement('iframe');x.src=d.f;x.title='"+u['vid']+"';x.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}else{x=document.createElement('video');x.src=d.v;x.controls=x.autoplay=x.playsInline=true}s.replaceChildren(x)}</script>"
+    wr(d+p+'index.html',h+'</body></html>\n')
+def chips(g,l):
+    c=UI[l]['chip'];return ''.join(f'<i>{x}</i>' for x in [g['login']=='n' and c['nolog'],g['pay']=='n' and c['free'],g['pay']=='p' and c['paid'],g['phone']=='y' and c['phone']] if x)
+def cardh(g,l,big):
+    t,tag,_,_=loc(g,l);im=f'<img src="../shots/{g["id"]}-1.webp" alt="" width="1280" height="800" loading="lazy">' if big and g.get('shots') else ''
+    return f'<li><a href="g/{g["id"]}/">{im}{e(t)}</a><span>{e(tag)}</span><div class="ch">{chips(g,l)}</div></li>'
+ADDED=re.findall(r'(\w+): \'',re.search(r'const ADDED = \{(.*?)\}',rd('catalog.js'))[1])
+def homep(l,d):
+    u=UI[l];by={g['id']:g for g in G}
+    ld={'@context':'https://schema.org','@type':'WebSite','name':'Sprocade','url':B+d,'description':u['hd'],'inLanguage':l}
+    h=head(l,'',u['ht'],u['hd'],B+'og.png','../',ld)+top(l,'../','./','')
+    h+=f'<main class="w"><div class="t n"><div><h1>Sprocade</h1><p>{u["lead"]}</p></div></div>\n<h2>{u["new"]}</h2><ul class="cards">'+''.join(cardh(by[k],l,1) for k in ADDED[:8])+'</ul>\n'
+    for k in CATS:
+        X=[g for g in G if g['cat']==k]
+        if X: h+=f'<h2>{e(cap(cat(k,l)))} <small>{u["n"].format(n=len(X))}</small></h2><ul>'+''.join(cardh(g,l,0) for g in X)+'</ul>\n'
+    h+=f'<h2>{u["mk"]}</h2><p>{u["mkb"]}</p><a class="go" href="../#dev">{u["up"]}</a></main>\n<footer><div class="w s">{u["disc"]} {u["foot"]}</div></footer></body></html>\n'
+    wr(d+'index.html',h)
+for l,d,_ in LANGS:
+    for r in (d+'g',):
+        if d and os.path.isdir(r): shutil.rmtree(r)
+    for g in G: page(g,l)
+    if d: homep(l,d)
+# 首頁
+s=rd('index.html')
+L=[{"@type":"ListItem","position":i,"name":g['title'],"url":f"{B}g/{g['id']}/"} for i,g in enumerate(G,1)]
+s=re.sub(r'(<script type="application/ld\+json">)\{"@context": "https://schema.org", "@type": "ItemList".*?(</script>)',lambda m:m[1]+J({"@context":"https://schema.org","@type":"ItemList","itemListElement":L})+m[2],s,count=1,flags=re.S)
+s=re.sub(r'(<h2>所有遊戲</h2><ul>).*?(</ul></nav>)',lambda m:m[1]+''.join(f'<li><a href="g/{g["id"]}/">{e(g["title"])}</a></li>' for g in G)+m[2],s,count=1,flags=re.S)
+s=re.sub(r'(<link rel="alternate" hreflang=[^>]*>)+\n','',s);s=s.replace('<link rel="icon"',alts('')+'<link rel="icon"',1)
+s=re.sub(r'<!--lang-->.*?<!--/lang-->','',s,flags=re.S);a='<section class="hero">';assert s.count(a)==1
+bar='<!--lang--><style>.lang{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 18px;font-size:14px;padding-top:8px}.lang a,.lang span{color:var(--soft);padding:4px 0;text-decoration:none}.lang a:hover{color:#fff}.lang [aria-current]{color:#fff;font-weight:700}</style><div class="w">'+pick('zh-Hant','','')+'</div><!--/lang-->'
+s=s.replace(a,bar+a)
+for f in('catalog.js','app.js'): s=re.sub(re.escape(f)+r'\?v=\w+',f'{f}?v={md(f)}',s)
+wr('index.html',s)
+# sitemap：保留原有日期
+old=dict(re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>',rd('sitemap.xml')));import datetime
+today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
+x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+for p in ['']+[f'g/{g["id"]}/' for g in G]:
+    a=''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{B}{d}{p}"/>' for l,d,_ in LANGS)
+    for l,d,_ in LANGS: x+=f'<url><loc>{B}{d}{p}</loc><lastmod>{old.get(B+d+p,today)}</lastmod>{a}</url>\n'
+x+=f'<url><loc>{B}upload/</loc><lastmod>{old.get(B+"upload/",today)}</lastmod></url>\n</urlset>\n'
+wr('sitemap.xml',x)
+s=rd('llms.txt');i=s.index('## 遊戲\n')
+s=re.sub(r'## 語言\n.*?\n\n','',s[:i],flags=re.S)+'## 語言\n'+'\n'.join(f'- [{n}]({B}{d})' for _,d,n in LANGS)+'\n\n## 遊戲\n'+''.join(f'- [{g["title"]}]({B}g/{g["id"]}/): {g["tag"]}\n' for g in G)
+wr('llms.txt',s)
+print(len(G),'款 ×',len(LANGS),'語言')

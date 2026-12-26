@@ -34,7 +34,7 @@ let carry = true;
 const hexName = n => [...new TextEncoder().encode(n)].map(b => b.toString(16).padStart(2, '0')).join('');
 const playURL = g => { const m = me(); return g.acct === 'y' && carry && m && !g.url.includes('#') ? `${g.url}#player-${hexName(m.n)}` : g.url; };
 const carryNote = g => g.acct !== 'y' ? '' : me() ? `<label class="ck cry"><input type="checkbox" id="carry" ${carry ? 'checked' : ''}><span>進入時帶入我的暱稱「${esc(me().n)}」</span></label>` : '<p class="soft" style="margin-top:14px">這款遊戲可以自動帶入你的暱稱。<a href="#me">先建立帳號</a>就能使用。</p>';
-const chips = g => [g.login === 'n' && '免註冊', (g.pay === 'n' || g.pay === 'p') && '免費', g.phone === 'y' && '手機可玩', g.acct === 'y' && '可帶入暱稱', g.size === 'm' && '快節奏'].filter(Boolean).map(t => `<i>${t}</i>`).join('');
+const chips = g => [g.login === 'n' && '免註冊', g.pay === 'n' && '免費', g.pay === 'p' && '免費＋付費項目', g.pay === 'y' && '需付費', g.phone === 'y' && '手機可玩', g.acct === 'y' && '可帶入暱稱', g.size === 'm' && '快節奏'].filter(Boolean).map(t => `<i>${t}</i>`).join('');
 // players 只有本人和站長讀得到；公開的只有評論（revs）和不含身分的統計（pub/stats）
 const entries = (key, gid) => Object.entries(key === 'r' ? revs : players).map(([id, p]) => [id, p?.[key]?.[gid]]).filter(e => e[1] != null);
 const stat = (k, gid) => Number(pubs.stats?.[k]?.[gid]) || 0;

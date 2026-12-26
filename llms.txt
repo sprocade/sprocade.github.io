@@ -6,6 +6,13 @@
 - [怎麼上架 AI 做的遊戲](https://sprocade.github.io/upload/): 公開網址、投稿步驟、常見問題
 - [上傳遊戲](https://sprocade.github.io/#dev): 作者本人複製指令給自己的 AI，再由作者點連結送出。免費，審核約 1 到 2 小時
 
+## 語言
+- [繁體中文](https://sprocade.github.io/)
+- [English](https://sprocade.github.io/en/)
+- [日本語](https://sprocade.github.io/ja/)
+- [한국어](https://sprocade.github.io/ko/)
+- [简体中文](https://sprocade.github.io/zh-cn/)
+
 ## 遊戲
 - [召喚峽谷](https://sprocade.github.io/g/summongorge/): 帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。
 - [週末市集](https://sprocade.github.io/g/weekendmarket/): 走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。
@@ -15,6 +22,11 @@
 - [霧港行動](https://sprocade.github.io/g/fogharbor/): 守住信標的雙搖桿射擊，打開就能玩。
 - [POKÉVAULT 抽卡模擬器](https://sprocade.github.io/g/pokevault/): 免費抽虛擬寶可夢卡，抽完告訴你真錢會虧多少的戒賭模擬器。
 - [女神不能倒](https://sprocade.github.io/g/goddess/): 四個人守住一尊女神像，24 位英雄，打開網頁就能玩。
+- [Mahjong Arcana](https://sprocade.github.io/g/mahjongarcana/): 打台灣 16 張麻將，召喚傳說生物，搶下整片大陸。
+- [洪荒志：三皇五帝](https://sprocade.github.io/g/honghuang/): 上古神話策略：率黃帝、炎帝或蚩尤的部族，治城、出征、單挑、舌戰。
+- [無頭勇者尋頭記](https://sprocade.github.io/g/headless/): 離線掛機的尋頭冒險，精靈露露陪無頭勇者闖四個難度、200 章，找回自己的頭。
+- [暗黑打寶爽](https://sprocade.github.io/g/darkloot/): 虛擬搖桿即時地城打寶，一路刷裝備挑戰第 100 層的暗黑君王。
+- [機械人大戰：星核戰線](https://sprocade.github.io/g/starcore/): 50 話的回合制機甲戰棋，八位駕駛員迎戰緋紅魔神軍團。
 - [臺北狂飆](https://sprocade.github.io/g/taipeirush/): 騎車開車逛遍西門町、臺北 101 的 3D 開放世界，台灣獨立開發。
 - [A Game About Capybaras Delivering Food](https://sprocade.github.io/g/capybara/): 水豚騎車送外賣，貨疊得越高越晃。Vibe Jam 2026 冠軍。
 - [Tiny Skies](https://sprocade.github.io/g/tinyskies/): 開著雙翼機，繞一顆小小的星球慢慢探險。
