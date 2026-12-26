@@ -158,7 +158,7 @@ async function drawGame() {
   $('facts').innerHTML = [['作者', g.studio], ['類型', CATS[g.cat][0] + (g.sub ? `，${CATS[g.cat][1][g.sub]}` : '')], ['篇幅', SIZES[g.size]], ['註冊', { y: '需要註冊', n: '不用註冊' }[g.login]], ['費用', { n: '免費', p: '免費，有付費內容', y: '需要付費' }[g.pay]], ['人數', g.multi ? '可多人' : '單人'], ['裝置', g.phone === 'y' ? '電腦與手機' : g.phone === 'n' ? '需要電腦' : '電腦（手機未確認）'], ['操作', g.ctrl], ['網站', g.url && new URL(g.url).hostname], ['遊玩', p ? `${people(cur)} 人，共 ${p} 次` : '']].filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('gdesc').textContent = g.desc || g.tag;
   $('gnotes').innerHTML = g.pick ? `<p class="soft" style="margin-top:12px">${g.credit ? `${g.credit.startsWith('示意圖') ? '' : '遊戲畫面：'}${esc(g.credit)}。` : '這款遊戲目前沒有公開畫面。'}</p>` : `<p class="soft" style="margin-top:12px">${g.url ? '' : `第 ${g.ver} 版，`}${esc(new Date(g.at).toLocaleDateString('zh-TW'))}${g.note ? `：${esc(g.note)}` : ''}</p>`;
-  if (g.url) $('gnotes').innerHTML += `<p class="soft" style="margin-top:8px">本平台只分享連結，不代管遊戲。遊戲內容與版權問題由作者自行負責並承擔風險；權利人可以隨時要求移除連結。</p>`;
+  if (g.url) $('gnotes').innerHTML += `<p class="soft" style="margin-top:8px">本平台只附加連結，不代管遊戲。產權與相關法律責任由創作者自行承擔；權利人可以隨時要求移除連結。</p>`;
   const st = g.uid && !g.pick && own(g.gid) && state(own(g.gid)); $('gstate').textContent = st && st !== 'ok' ? `${STATE[st](own(g.gid))}。${pubOf(g) ? '' : '這一頁目前只有你和站長看得到。'}` : '';
   $('tk').hidden = !g.url || !!(g.uid && uid && g.uid === uid); $('tkb').hidden = true; $('tkc').value = devc?.c || ''; tkLink(g);
   $('own').hidden = $('tk').hidden; $('edm').textContent = '';
@@ -505,14 +505,14 @@ ${c ? `平台只收作者本人的遊戲。如果你能修改這款遊戲的檔�
   "contact": "審核結果要通知我的地方，例如 Threads 帳號或 Email，只給站長看、不會公開。遊戲頁上有我公開的帳號就填，沒有就空字串，不用為了這題問我"
 }
 ${LINK('同意並上架《遊戲名稱》', c)}
-   再一句：點下去就表示我同意入口公約，遊戲的版權問題由我自行負責。${c ? `
+   再一句：點下去就表示我同意入口公約，產權與相關法律責任由我自行承擔。${c ? `
    再一句：管理碼 ${c.c} 請自己存好，不要公開，之後更新或下架會用到。
    再一句：證明你是作者：把驗證碼 ${c.v} 放到遊戲頁上，說明文字或原始碼都可以。站長看到才會公開，公開後可以拿掉。
    最後問一句：要不要我順便做一支 15 到 30 秒的宣傳影片？（我說要，再做；只能用真實的遊戲畫面。做好存成遊戲網站裡的 sprocade/video.mp4，不用上傳 YouTube，再給我一個新的投稿連結。）` : ''}
 ${SHARE}
 遊戲不在 claude.ai、截圖又不到 5 張時，不要產生連結，先告訴我還缺幾張；遊戲在 claude.ai 就照樣產生連結。我點連結之前，不要說已經送出。連結真的做不出來時，才把 JSON 放進程式碼區塊給我，請我貼到這份表單的「上架資料」：${FORM.split('?')[0]}
 
-入口公約：平台只放連結和介紹，不複製、改作或搬走遊戲；我是作者或已取得授權；遊戲內容與版權問題由我自行負責並承擔風險，平台收到權利人通知會移除連結；平台可以在遊戲頁展示我提供的遊戲截圖和宣傳影片；我隨時可以要求下架。`;
+入口公約：平台只放連結和介紹，不複製、改作或搬走遊戲；我是作者或已取得授權；產權與相關法律責任由我自行承擔，平台收到權利人通知會移除連結；平台可以在遊戲頁展示我提供的遊戲截圖和宣傳影片；我隨時可以要求下架。`;
 const asCode = g => ({ id: g.gid, title: g.title, studio: g.studio, url: g.url, tag: g.tag, desc: g.desc, cat: g.cat, sub: g.sub, size: g.size, phone: g.phone, multi: g.multi ? 'y' : '', login: g.login, pay: g.pay, acct: g.acct, video: g.video, note: '' });
 const UPDATE = g => { const p = PROMPT(), f = p.slice(p.indexOf('{\n  "title"'), p.indexOf('}\n4. ') + 1); return `你是我的遊戲上架代理人。我的遊戲「${g.title}」已經在「Sprocade」上架，現在要更新介紹。
 

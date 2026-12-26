@@ -23,7 +23,7 @@ LANGS=[('zh-Hant','','繁體中文'),('en','en/','English'),('ja','ja/','日本�
 OG={'zh-Hant':'zh_TW','en':'en_US','ja':'ja_JP','ko':'ko_KR','zh-Hans':'zh_CN'}
 zh=dict(home='所有遊戲',up='上傳遊戲',enter='進入遊戲',about='遊戲介紹',facts='遊戲資料',more='你可能也想玩',
  title='{t}｜{c}網頁遊戲，免下載就能玩 - Sprocade',desc='{t}：{g}免下載，打開瀏覽器就能玩。',alt='{t} 的遊戲畫面',shot='{t} 遊戲截圖 {n}',nth='第 {n} 張畫面',view='遊戲畫面',vid='宣傳影片',watch='▶ 看影片',
- credit='遊戲畫面：{x}。',disc='本平台只分享連結，不代管遊戲。遊戲內容與版權問題由作者自行負責並承擔風險；權利人可以隨時要求移除連結。',
+ credit='遊戲畫面：{x}。',disc='本平台只附加連結，不代管遊戲。產權與相關法律責任由創作者自行承擔；權利人可以隨時要求移除連結。',
  foot='遊戲與名稱屬於各自的開發者，收錄不代表合作關係。',edit='我是作者，要更改或下架',rep='回報問題',sep='、',comma='，',
  author='作者',type='類型',len='篇幅',login='註冊',pay='費用',ppl='人數',dev='裝置',site='網站',
  size={'m':'快節奏','l':'長局養成'},lg={'y':'需要註冊','n':'不用註冊'},py={'n':'免費','p':'免費，有付費內容','y':'需要付費'},mp=['單人','可多人'],ph={'y':'電腦與手機','n':'需要電腦','':'電腦（手機未確認）'},
@@ -31,7 +31,7 @@ zh=dict(home='所有遊戲',up='上傳遊戲',enter='進入遊戲',about='遊戲
  ht='Sprocade｜AI 遊戲平台，免下載網頁遊戲打開就能玩',hd='',lead='',new='',all='所有遊戲',mk='',mkb='',n='')
 en=dict(zh,home='All games',up='Submit a game',enter='Play now',about='About this game',facts='Details',more='You may also like',
  title='{t} | Free {c} browser game, no download - Sprocade',desc='{t}: {g} No download, plays in your browser.',alt='{t} gameplay',shot='{t} screenshot {n}',nth='Screenshot {n}',view='Gameplay',vid='Trailer',watch='▶ Trailer',
- credit='Screenshots: {x}.',disc='Sprocade only shares links and does not host the games. Authors are responsible for their content and copyright. Rights holders can ask us to remove a link at any time.',
+ credit='Screenshots: {x}.',disc='Sprocade only shares links and does not host the games. Creators bear sole responsibility for ownership rights and any related legal liability. Rights holders can ask us to remove a link at any time.',
  foot='Games and names belong to their developers. A listing does not imply a partnership.',edit='I made this game: edit or remove it',rep='Report a problem',sep=' · ',comma=', ',
  author='Author',type='Genre',len='Pace',login='Sign-up',pay='Price',ppl='Players',dev='Devices',site='Website',
  size={'m':'Quick matches','l':'Long play'},lg={'y':'Required','n':'Not needed'},py={'n':'Free','p':'Free, with paid items','y':'Paid'},mp=['Single-player','Multiplayer'],ph={'y':'Desktop and mobile','n':'Desktop only','':'Desktop (mobile unconfirmed)'},
@@ -39,7 +39,7 @@ en=dict(zh,home='All games',up='Submit a game',enter='Play now',about='About thi
  ht='Sprocade | Free browser games and AI-made games, no download',hd='Discover free browser games and games made with AI. No download: see real screenshots, check prices and sign-up needs, then play on the developer\'s own site.',lead='See the game first, then play it on the developer\'s own site. Nothing to download.',new='New this week',mk='Made a game with AI?',mkb='Listing is free and you keep all rights. The submission page is in Chinese, but you can copy the prompt to any AI assistant and it will guide you in your language.',n='{n} games')
 ja=dict(zh,home='すべてのゲーム',up='ゲームを投稿',enter='プレイする',about='ゲーム紹介',facts='ゲーム情報',more='こちらもおすすめ',
  title='{t}｜無料の{c}ブラウザゲーム、ダウンロード不要 - Sprocade',desc='{t}：{g}ダウンロード不要、ブラウザですぐ遊べます。',alt='{t} のゲーム画面',shot='{t} スクリーンショット {n}',nth='画像 {n}',view='ゲーム画面',vid='紹介動画',watch='▶ 動画を見る',
- credit='ゲーム画面：{x}。',disc='Sprocadeはリンクの紹介のみを行い、ゲームは提供・保管していません。内容と著作権は作者の責任です。権利者はいつでもリンクの削除を依頼できます。',
+ credit='ゲーム画面：{x}。',disc='Sprocadeはリンクの紹介のみを行い、ゲームは提供・保管していません。権利および関連する法的責任は制作者本人が負います。権利者はいつでもリンクの削除を依頼できます。',
  foot='ゲームと名称は各開発者に帰属します。掲載は提携を意味しません。',edit='作者の方：変更・掲載終了',rep='問題を報告',sep='・',comma='、',
  author='作者',type='ジャンル',len='プレイ感',login='登録',pay='料金',ppl='人数',dev='対応端末',site='サイト',
  size={'m':'短時間で遊べる','l':'じっくり長く'},lg={'y':'必要','n':'不要'},py={'n':'無料','p':'無料（有料項目あり）','y':'有料'},mp=['一人用','マルチプレイ対応'],ph={'y':'PC・スマホ','n':'PCのみ','':'PC（スマホ未確認）'},
@@ -47,7 +47,7 @@ ja=dict(zh,home='すべてのゲーム',up='ゲームを投稿',enter='プレイ
  ht='Sprocade｜無料ブラウザゲームとAI製ゲーム、ダウンロード不要',hd='無料のブラウザゲームとAIで作られたゲームを紹介。ダウンロード不要。実際の画面、料金、登録の有無を確認してから、開発者のサイトで遊べます。',lead='まずゲーム画面をチェック。気に入ったら開発者のサイトで遊べます。ダウンロード不要。',new='今週の新着',mk='AIでゲームを作りましたか？',mkb='掲載は無料、権利はすべて作者のものです。投稿ページは中国語ですが、指示文をAIに貼り付ければ日本語で案内してくれます。',n='{n}本')
 ko=dict(zh,home='모든 게임',up='게임 등록',enter='플레이하기',about='게임 소개',facts='게임 정보',more='이런 게임은 어때요',
  title='{t} | 무료 {c} 웹게임, 다운로드 없이 플레이 - Sprocade',desc='{t}: {g} 다운로드 없이 브라우저에서 바로 플레이하세요.',alt='{t} 게임 화면',shot='{t} 스크린샷 {n}',nth='화면 {n}',view='게임 화면',vid='홍보 영상',watch='▶ 영상 보기',
- credit='게임 화면: {x}.',disc='Sprocade는 링크만 소개하며 게임을 호스팅하지 않습니다. 내용과 저작권은 제작자 책임입니다. 권리자는 언제든 링크 삭제를 요청할 수 있습니다.',
+ credit='게임 화면: {x}.',disc='Sprocade는 링크만 소개하며 게임을 호스팅하지 않습니다. 권리와 관련 법적 책임은 제작자 본인에게 있습니다. 권리자는 언제든 링크 삭제를 요청할 수 있습니다.',
  foot='게임과 이름은 각 개발자의 것입니다. 소개가 제휴를 뜻하지는 않습니다.',edit='제작자입니다: 수정 또는 삭제',rep='문제 신고',sep=' · ',comma=', ',
  author='제작자',type='장르',len='플레이 방식',login='가입',pay='요금',ppl='인원',dev='기기',site='사이트',
  size={'m':'짧은 판','l':'오래 즐기기'},lg={'y':'필요','n':'불필요'},py={'n':'무료','p':'무료(유료 항목 있음)','y':'유료'},mp=['1인용','멀티플레이 가능'],ph={'y':'PC와 휴대폰','n':'PC 전용','':'PC(휴대폰 미확인)'},
