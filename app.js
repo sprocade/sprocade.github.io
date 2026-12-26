@@ -115,11 +115,15 @@ function drawNew() {
   const L = Object.entries(ADDED).map(([k, d]) => ({ g: find('link-' + k), n: day(d) })).filter(x => x.g && x.n >= 0 && x.n < 7).sort((a, b) => a.n - b.n).slice(0, 4);
   $('nw').hidden = !L.length; $('nwg').innerHTML = L.map(x => card(x.g, 0, x.n ? `${x.n} 天前上架` : '今天上架')).join('');
 }
+// 主打遊戲依 FOCUS 名單每小時換一款，所有人同一時間看到同一款
+let focusHour = 0;
+function focusNow() { focusHour = Math.floor(Date.now() / 36e5); const F = FOCUS.filter(id => find(id)), k = focusHour % F.length; return [...F.slice(k), ...F.slice(0, k)]; }
+setInterval(() => { if (Math.floor(Date.now() / 36e5) !== focusHour) drawBoard(); }, 2e4);
 function drawBoard() {
   drawNew();
-  const g0 = find(FOCUS[0]), ld = `<span class="f3"><img src="${coverSrc(g0)}" alt="${esc(g0.title)} 的遊戲畫面"><span class="cap"><span class="lab">主打遊戲</span><strong>${esc(g0.title)}</strong><span>${esc(g0.tag)}</span><span class="ch">${chips(g0)}</span></span></span>`; if ($('lead').dataset.g !== g0.gid) { $('lead').dataset.g = g0.gid; $('lead').href = '#game-' + g0.gid; $('lead').innerHTML = ld; }
+  const F = focusNow(), g0 = find(F[0]), ld = `<span class="f3"><img src="${coverSrc(g0)}" alt="${esc(g0.title)} 的遊戲畫面"><span class="cap"><span class="lab">主打遊戲</span><strong>${esc(g0.title)}</strong><span>${esc(g0.tag)}</span><span class="ch">${chips(g0)}</span></span></span>`; if ($('lead').dataset.g !== g0.gid) { $('lead').dataset.g = g0.gid; $('lead').href = '#game-' + g0.gid; $('lead').innerHTML = ld; }
   let A = ads.map(ad => ({ ad, g: adGame(ad) })).filter(x => x.g).sort((a, b) => b.ad.at - a.ad.at); const k = Math.floor(seat * A.length); A = [...A.slice(k), ...A.slice(0, k)];
-  const L = [...A, ...FOCUS.slice(1).map(id => ({ g: find(id) })).filter(x => x.g).slice(0, Math.max(0, 5 - A.length))].map(tile);
+  const L = [...A, ...F.slice(1).map(id => ({ g: find(id) })).filter(x => x.g).slice(0, Math.max(0, 5 - A.length))].map(tile);
   L.splice(Math.min(2, L.length), 0, canWrite ? '<a class="k3 vac" href="#dev" data-act="adslot"><span class="f3"><strong>你的廣告板位</strong><span>上傳過遊戲的創作者，每人一格，免費刊登</span><b>刊登我的遊戲</b></span></a>' : '<a class="k3 vac" href="#dev"><span class="f3"><strong>這格留給你的遊戲</strong><span>投稿免費，作者本人就能上架</span><b>上傳遊戲</b></span></a>');
   const h = L.join(''); if (h === boardHTML) return; boardHTML = h; const b = $('board0'), x = b.scrollLeft;
   b.innerHTML = `<div class="set">${h}</div><div class="set" aria-hidden="true" inert>${h}</div>`; b.scrollLeft = x;
