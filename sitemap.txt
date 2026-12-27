@@ -103,6 +103,16 @@ https://sprocade.github.io/en/g/permission/
 https://sprocade.github.io/ja/g/permission/
 https://sprocade.github.io/ko/g/permission/
 https://sprocade.github.io/zh-cn/g/permission/
+https://sprocade.github.io/g/roadunfolds/
+https://sprocade.github.io/en/g/roadunfolds/
+https://sprocade.github.io/ja/g/roadunfolds/
+https://sprocade.github.io/ko/g/roadunfolds/
+https://sprocade.github.io/zh-cn/g/roadunfolds/
+https://sprocade.github.io/g/darwintd/
+https://sprocade.github.io/en/g/darwintd/
+https://sprocade.github.io/ja/g/darwintd/
+https://sprocade.github.io/ko/g/darwintd/
+https://sprocade.github.io/zh-cn/g/darwintd/
 https://sprocade.github.io/g/fifthelement/
 https://sprocade.github.io/en/g/fifthelement/
 https://sprocade.github.io/ja/g/fifthelement/
