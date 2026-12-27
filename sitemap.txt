@@ -118,6 +118,11 @@ https://sprocade.github.io/en/g/moneylift/
 https://sprocade.github.io/ja/g/moneylift/
 https://sprocade.github.io/ko/g/moneylift/
 https://sprocade.github.io/zh-cn/g/moneylift/
+https://sprocade.github.io/g/mangarumble/
+https://sprocade.github.io/en/g/mangarumble/
+https://sprocade.github.io/ja/g/mangarumble/
+https://sprocade.github.io/ko/g/mangarumble/
+https://sprocade.github.io/zh-cn/g/mangarumble/
 https://sprocade.github.io/g/manjusaka/
 https://sprocade.github.io/en/g/manjusaka/
 https://sprocade.github.io/ja/g/manjusaka/
