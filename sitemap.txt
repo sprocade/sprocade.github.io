@@ -103,6 +103,16 @@ https://sprocade.github.io/en/g/permission/
 https://sprocade.github.io/ja/g/permission/
 https://sprocade.github.io/ko/g/permission/
 https://sprocade.github.io/zh-cn/g/permission/
+https://sprocade.github.io/g/snowronin/
+https://sprocade.github.io/en/g/snowronin/
+https://sprocade.github.io/ja/g/snowronin/
+https://sprocade.github.io/ko/g/snowronin/
+https://sprocade.github.io/zh-cn/g/snowronin/
+https://sprocade.github.io/g/taoyuanflight/
+https://sprocade.github.io/en/g/taoyuanflight/
+https://sprocade.github.io/ja/g/taoyuanflight/
+https://sprocade.github.io/ko/g/taoyuanflight/
+https://sprocade.github.io/zh-cn/g/taoyuanflight/
 https://sprocade.github.io/g/roadunfolds/
 https://sprocade.github.io/en/g/roadunfolds/
 https://sprocade.github.io/ja/g/roadunfolds/
