@@ -36,6 +36,8 @@
 - [馬尼貓深夜便利商店](https://sprocade.github.io/g/moneymart/): 深夜值班，認出偽裝成馬尼貓的鬼怪，平安撐到凌晨五點。
 - [馬尼貓恐怖列車](https://sprocade.github.io/g/moneytrain/): 鬼怪偽裝成馬尼貓靠近車門，在牠衝進來之前關門，守住車廂。
 - [最後的電梯 馬尼版](https://sprocade.github.io/g/moneylift/): 從 50 樓往下，只讓正常的馬尼貓上車，在鬼怪闖進來之前關門。
+- [RIDGE RUSH 峠線疾走](https://sprocade.github.io/g/ridgerush/): 深夜山道 3D 競速：甩尾過彎、尾流超車，讓停播三年的電台重新開播。
+- [PawPaw 萌獸倖存者](https://sprocade.github.io/g/pawpaw/): 收集萌獸夥伴一起戰鬥的倖存者遊戲，捕捉必定成功。
 - [The Lost Storm](https://sprocade.github.io/g/loststorm/): 四個章節的黑暗奇幻動作 RPG，一打開就能砍。
 - [Server Survival](https://sprocade.github.io/g/serversurvival/): 你是雲端架構師，在 DDoS 攻擊中守住整套系統。
 - [Cayley](https://sprocade.github.io/g/cayley/): 真實地形、即時天氣的瀏覽器飛行模擬。

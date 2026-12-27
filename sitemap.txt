@@ -118,6 +118,16 @@ https://sprocade.github.io/en/g/moneylift/
 https://sprocade.github.io/ja/g/moneylift/
 https://sprocade.github.io/ko/g/moneylift/
 https://sprocade.github.io/zh-cn/g/moneylift/
+https://sprocade.github.io/g/ridgerush/
+https://sprocade.github.io/en/g/ridgerush/
+https://sprocade.github.io/ja/g/ridgerush/
+https://sprocade.github.io/ko/g/ridgerush/
+https://sprocade.github.io/zh-cn/g/ridgerush/
+https://sprocade.github.io/g/pawpaw/
+https://sprocade.github.io/en/g/pawpaw/
+https://sprocade.github.io/ja/g/pawpaw/
+https://sprocade.github.io/ko/g/pawpaw/
+https://sprocade.github.io/zh-cn/g/pawpaw/
 https://sprocade.github.io/g/loststorm/
 https://sprocade.github.io/en/g/loststorm/
 https://sprocade.github.io/ja/g/loststorm/

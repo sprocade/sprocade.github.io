@@ -58,7 +58,7 @@ def conv(o): return cc(o) if isinstance(o,str) else {k:conv(v) for k,v in o.item
 zh.update(hd='Sprocade 是免費的 AI 遊戲平台與網頁遊戲入口：打開瀏覽器就能玩，不用下載。',lead='先看遊戲畫面，再前往開發者的網站玩，不用下載。',new='本週新上架',mk='用 AI 做了遊戲嗎？',mkb='上架免費，權利都屬於你。複製一段話給你的 AI，就能完成投稿。',n='{n} 款')
 UI={'zh-Hant':zh,'en':en,'ja':ja,'ko':ko,'zh-Hans':conv(zh)}
 # 「AI 遊戲」主題頁：開發者投稿的作品，加上公開介紹為 AI 製作的作品
-AI_NEW='tofu meowcity permission moneymart moneytrain moneylift waterballoon pigletpop onestrokecat mahjongarcana honghuang headless darkloot starcore goddess pokevault taiwan368 fogharbor xiuxian minguo weekendmarket summongorge'.split()
+AI_NEW='ridgerush pawpaw tofu meowcity permission moneymart moneytrain moneylift waterballoon pigletpop onestrokecat mahjongarcana honghuang headless darkloot starcore goddess pokevault taiwan368 fogharbor xiuxian minguo weekendmarket summongorge'.split()
 AI_JAM=[]
 AI={'zh-Hant':dict(nav='AI 遊戲',t='AI 遊戲推薦：{n} 款免費網頁遊戲，打開就能玩 - Sprocade',h='AI 遊戲：{n} 款打開就能玩',d='AI 遊戲平台 Sprocade 整理 {n} 款 AI 時代的網頁遊戲：免下載，並標明要不要註冊、有沒有收費。開發者可以免費上架。',
  i='這裡收的是個人開發者投稿的作品，也歡迎用 AI 做遊戲的人來上架。每款都標明要不要註冊、有沒有付費項目。各作者使用 AI 的程度不同，平台沒有逐款查證。',a='開發者投稿',b='AI 遊戲比賽與國際作品',q='常見問題',
