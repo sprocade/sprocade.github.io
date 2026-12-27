@@ -33,9 +33,6 @@
 - [別碰百頁豆腐](https://sprocade.github.io/g/tofu/): 夾起滷豆干、千萬別碰百頁豆腐的節奏遊戲，越彈越快停不下來。
 - [貓咪娛樂城](https://sprocade.github.io/g/meowcity/): 多人即時連線的 3D 貓咪娛樂城，拉霸、百家樂、麻將、打魚機一次玩到。
 - [許可審批局](https://sprocade.github.io/g/permission/): 假裝是公務員，為陌生人的生活小事投下一票。
-- [馬尼貓深夜便利商店](https://sprocade.github.io/g/moneymart/): 深夜值班，認出偽裝成馬尼貓的鬼怪，平安撐到凌晨五點。
-- [馬尼貓恐怖列車](https://sprocade.github.io/g/moneytrain/): 鬼怪偽裝成馬尼貓靠近車門，在牠衝進來之前關門，守住車廂。
-- [最後的電梯 馬尼版](https://sprocade.github.io/g/moneylift/): 從 50 樓往下，只讓正常的馬尼貓上車，在鬼怪闖進來之前關門。
 - [第五元素：晶核守衛](https://sprocade.github.io/g/fifthelement/): 3D 元素塔防：蓋塔、融合元素，在 40 波怪物手中守住晶核。
 - [Hunter Story](https://sprocade.github.io/g/hunterstory/): 按住蓄力、放開射箭，一路打怪升級的橫向射擊養成遊戲。
 - [倖存者遊戲3D試玩版](https://sprocade.github.io/g/survivor3d/): 武器自動攻擊，你專心走位。十個職業的 3D 割草生存遊戲，沒有廣告也沒有課金。
