@@ -36,6 +36,7 @@
 - [馬尼貓深夜便利商店](https://sprocade.github.io/g/moneymart/): 深夜值班，認出偽裝成馬尼貓的鬼怪，平安撐到凌晨五點。
 - [馬尼貓恐怖列車](https://sprocade.github.io/g/moneytrain/): 鬼怪偽裝成馬尼貓靠近車門，在牠衝進來之前關門，守住車廂。
 - [最後的電梯 馬尼版](https://sprocade.github.io/g/moneylift/): 從 50 樓往下，只讓正常的馬尼貓上車，在鬼怪闖進來之前關門。
+- [最後的曼珠水月](https://sprocade.github.io/g/manjusaka/): 切換重劍與鞭劍，迎戰一波波敵人和巨大首領的 2D 像素動作 Roguelite。
 - [萬界系統：天命重啟](https://sprocade.github.io/g/realmdestiny/): 穿越修仙、末日、魔法與未來世界，覺醒系統，在限時戰鬥中改寫命運。
 - [暮光冒險紀](https://sprocade.github.io/g/twilightquest/): 武器自由換、技能石自由配，組隊挑戰世界首領的像素 RPG。
 - [斷氧撲克 Last Breath Poker](https://sprocade.github.io/g/lastbreath/): 籌碼就是你的氧氣：在注水的水籠裡，用數字組牌、用謊言活命。
