@@ -118,6 +118,11 @@ https://sprocade.github.io/en/g/moneylift/
 https://sprocade.github.io/ja/g/moneylift/
 https://sprocade.github.io/ko/g/moneylift/
 https://sprocade.github.io/zh-cn/g/moneylift/
+https://sprocade.github.io/g/fairygarden/
+https://sprocade.github.io/en/g/fairygarden/
+https://sprocade.github.io/ja/g/fairygarden/
+https://sprocade.github.io/ko/g/fairygarden/
+https://sprocade.github.io/zh-cn/g/fairygarden/
 https://sprocade.github.io/g/tunnelbaby/
 https://sprocade.github.io/en/g/tunnelbaby/
 https://sprocade.github.io/ja/g/tunnelbaby/
