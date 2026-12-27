@@ -2,6 +2,7 @@
 """由 catalog.js 產生遊戲頁、多語頁、首頁清單、sitemap.xml、llms.txt。
 用法：python3 tools/build.py   需要 node 和 opencc-python-reimplemented
 新增遊戲：改 catalog.js、放 shots/，再到 i18n/{en,ja,ko}.txt 各加一行「代號|遊戲名（空白＝原名）|一句話|介紹」。簡體自動轉換。"""
+import urllib.parse
 import json,re,subprocess,hashlib,os,html,shutil
 from urllib.parse import urlparse,parse_qs
 import opencc
@@ -72,6 +73,7 @@ AI={'zh-Hant':dict(nav='AI 遊戲',t='AI 遊戲推薦：{n} 款免費網頁遊�
 'ko':dict(nav='AI 게임',t='무료 AI 게임 {n}선: 브라우저에서 바로 플레이 - Sprocade',h='AI 게임: 브라우저에서 즐기는 {n}개',d='개인 개발자가 등록한, 무료로 시작하는 웹게임 {n}개. 가입, 유료 항목 여부를 표시합니다. 다운로드 없음.',
  i='개인 개발자가 등록한 게임을 모았습니다. 게임마다 가입 여부, 유료 항목 여부를 확인할 수 있습니다. AI를 쓴 정도는 제작자마다 다르며 하나씩 검증하지는 않았습니다.',a='개발자 등록작',b='AI 게임 대회와 해외 작품',q='자주 묻는 질문',
  f=[('무료 AI 게임이 있나요?','이 페이지의 게임은 모두 무료로 시작할 수 있습니다. 전략은 여신을 지켜라, 편안한 게임은 주말 시장을(를) 추천합니다. "무료+유료 항목" 표시가 있는 게임에는 유료 콘텐츠가 있습니다.'),('AI 게임 플랫폼이란 무엇인가요?','글로 게임을 만들어 주는 제작형과, 완성된 게임을 소개하는 전시형이 있습니다. Sprocade는 전시형으로, 게임을 만들어 주지는 않지만 무료로 등록해 드립니다.'),('AI로 웹게임을 만들 수 있나요?','네. Claude, ChatGPT, Gemini 같은 AI에 아이디어를 말하면 브라우저에서 돌아가는 게임을 만들어 줍니다. 작은 놀이 하나부터 시작해 조금씩 늘려 보세요.'),('AI로 만든 게임은 어디에 공개하나요?','GitHub Pages나 Claude 공유 페이지로 공개 주소를 만든 뒤 Sprocade에 무료로 등록하세요.'),('다운로드나 가입이 필요한가요?','다운로드는 필요 없습니다. 대부분 가입도 필요 없으며, 필요한 게임은 게임 페이지에 표시합니다.')])}
+LN={'zh-Hant':'傳到 LINE','ja':'LINEで送る'}
 SHARE={'zh-Hant':('分享給朋友','已複製連結'),'en':('Share','Link copied'),'ja':('共有する','リンクをコピーしました'),'ko':('공유하기','링크를 복사했습니다'),'zh-Hans':('分享给朋友','已复制链接')}
 # 分類翻譯：大類與細項（順序同 catalog.js 的代號）
 CT={'en':dict(rpg='RPG',card='card',box='sandbox',fps='shooter',act='action',rts='strategy',sim='simulation',race='racing',sport='sports',mind='puzzle and board',adv='adventure',horror='horror',music='music',party='party'),
@@ -146,7 +148,9 @@ def page(g,l):
     if n: ld['image']=img
     if au: ld['author']={'@type':'Organization','name':au}
     h=head(l,p,u['title'].format(t=t,c=cat(g['cat'],l)),u['desc'].format(t=t,g=tag),img,root,ld)+top(l,root,home,p)
-    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><p class="pw"><b data-pl="{g["id"]}" hidden></b></p><a class="go" data-p="{g["id"]}" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a><button class="share" data-ok="{SHARE[l][1]}">{SHARE[l][0]}</button>'
+    pu=f'{B}{d}{p}';tx=f'{t}：{tag}';q=urllib.parse.quote
+    lnb=f'<a class="share ln" href="https://line.me/R/share?text={q(tx+chr(10)+pu,safe="")}" data-pc="https://social-plugins.line.me/lineit/share?url={q(pu,safe="")}&amp;text={q(tx,safe="")}" target="_blank" rel="noopener noreferrer">{LN[l]}</a>' if l in LN else ''
+    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><p class="pw"><b data-pl="{g["id"]}" hidden></b></p><a class="go" data-p="{g["id"]}" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a>{lnb}<button class="share" data-ok="{SHARE[l][1]}">{SHARE[l][0]}</button>'
     v=vid(g['video']);th=n>1 or v
     if n:
         b=(f'<button class="vt" {v}><img src="{S(1)}" alt="" width="1280" height="800"><span>{u["watch"]}</span></button>' if v else '')+''.join(f'<button data-i="{S(i)}" aria-label="{u["nth"].format(n=i)}"><img src="{S(i)}" alt="{e(u["shot"].format(t=t,n=i))}" width="1280" height="800" loading="lazy"></button>' for i in range(1,n+1))
@@ -160,7 +164,7 @@ def page(g,l):
     h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n<section data-rv="'+g['id']+'"></section>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+'</main>\n'
     h+=f'<footer><div class="w s">{u["foot"]} <a href="{k}">{u["edit"]}</a>{u["sep"]}<a href="{k}">{u["rep"]}</a></div></footer>'
     if n and th: h+="<script>document.querySelector('.th').onclick=function(e){var b=e.target.closest('button'),s=document.getElementById('st'),d,x;if(!b)return;d=b.dataset;if(d.i){x=new Image(1280,800);x.src=d.i;x.alt='"+u['view']+"'}else if(d.f){x=document.createElement('iframe');x.src=d.f;x.title='"+u['vid']+"';x.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}else{x=document.createElement('video');x.src=d.v;x.controls=x.autoplay=x.playsInline=true}s.replaceChildren(x)}</script>"
-    h+="<script>document.querySelector('.share').onclick=async function(){var b=this,u=document.querySelector('link[rel=canonical]').href,t=document.querySelector('h1').textContent;try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);b.textContent=b.dataset.ok}}catch(e){if(e.name!=='AbortError')prompt('',u)}}</script>"
+    h+="<script>var L=document.querySelector('.ln');if(L&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))L.href=L.dataset.pc;document.querySelector('button.share').onclick=async function(){var b=this,u=document.querySelector('link[rel=canonical]').href,t=document.querySelector('h1').textContent;try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);b.textContent=b.dataset.ok}}catch(e){if(e.name!=='AbortError')prompt('',u)}}</script>"
     wr(d+p+'index.html',h+'</body></html>\n')
 def chips(g,l):
     c=UI[l]['chip'];return ''.join(f'<i>{x}</i>' for x in [g['login']=='n' and c['nolog'],g['pay']=='n' and c['free'],g['pay']=='p' and c['paid'],g['phone']=='y' and c['phone']] if x)

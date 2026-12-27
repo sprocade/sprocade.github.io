@@ -26,7 +26,7 @@ button,.btn,select,input,textarea{font:inherit;color:inherit;border-radius:0}
 .flat{border:0;background:none;padding:0;cursor:pointer}.k3:is(button){border:0;background:none;padding:0;cursor:pointer;text-align:left}.txt{min-height:46px;border:0;cursor:pointer;font-weight:700;background:none;color:var(--cy);padding-inline:6px}
 button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--cy);outline-offset:-3px}
 input,textarea,select{width:100%;min-height:46px;padding:10px 13px;border:1px solid var(--line);border-left:3px solid var(--cy);background:#071530}textarea{min-height:104px;resize:vertical}::placeholder{color:#93a6cb}
-.soft{color:var(--soft);font-size:14px}a{color:inherit}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.soft{color:var(--soft);font-size:14px}.btn.ln:not(.k3){--f:#06c755;--s:#03702f;color:#061a10}.btn.ln:not(.k3):hover{--f:#2bdc74}.gd .gs{margin-top:14px}a{color:inherit}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 /* 立體方塊：.k3 傾斜本體，.f3 正面，側板做出厚度 */
 .k3{position:relative;display:block;transform-style:preserve-3d;--rx:3deg;--ry:-4deg;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .28s cubic-bezier(.2,.9,.3,1.3);--cp:var(--cut)}.k3.hot{transition-duration:.07s}
 .k3::before,.k3::after{content:"";position:absolute;inset:0;clip-path:var(--cp);background:#3a5e9c;transform:translate3d(7px,8px,-14px)}.k3::after{display:none}
@@ -147,6 +147,6 @@ dialog{border:1px solid var(--mg);padding:26px;background:var(--panel);color:var
 </style>
 <div id="play" role="dialog" aria-label="遊玩" hidden><header><button data-act="exit">離開</button><b id="pt"></b><span id="ps"></span><button data-act="again">重新開始</button><button data-act="full" id="fs">全螢幕</button></header><div id="stage"></div><div id="errs" hidden></div></div>
 <dialog id="ask"><p id="askt"></p><div class="row"><button id="askn">取消</button><button class="pri" id="asky">確定</button></div></dialog>
-<script src="catalog.js?v=40ddf0e8"></script><script src="app.js?v=8d63e1af"></script><script defer src="plays.js?v=26b702db"></script><script defer src="reviews.js?v=11a67fa8"></script><script defer src="dc.js?v=9fb5e502"></script><script defer src="app/install.js"></script><script src="fx.js?v=a8b558bb"></script>
+<script src="catalog.js?v=40ddf0e8"></script><script src="app.js?v=0f8861a8"></script><script defer src="plays.js?v=26b702db"></script><script defer src="reviews.js?v=11a67fa8"></script><script defer src="dc.js?v=9fb5e502"></script><script defer src="app/install.js"></script><script src="fx.js?v=a8b558bb"></script>
 
 </body></html>
