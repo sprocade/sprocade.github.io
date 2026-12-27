@@ -118,6 +118,11 @@ https://sprocade.github.io/en/g/moneylift/
 https://sprocade.github.io/ja/g/moneylift/
 https://sprocade.github.io/ko/g/moneylift/
 https://sprocade.github.io/zh-cn/g/moneylift/
+https://sprocade.github.io/g/lastbreath/
+https://sprocade.github.io/en/g/lastbreath/
+https://sprocade.github.io/ja/g/lastbreath/
+https://sprocade.github.io/ko/g/lastbreath/
+https://sprocade.github.io/zh-cn/g/lastbreath/
 https://sprocade.github.io/g/thunderfront/
 https://sprocade.github.io/en/g/thunderfront/
 https://sprocade.github.io/ja/g/thunderfront/
