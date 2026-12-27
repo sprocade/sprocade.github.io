@@ -118,6 +118,11 @@ https://sprocade.github.io/en/g/moneylift/
 https://sprocade.github.io/ja/g/moneylift/
 https://sprocade.github.io/ko/g/moneylift/
 https://sprocade.github.io/zh-cn/g/moneylift/
+https://sprocade.github.io/g/fifthelement/
+https://sprocade.github.io/en/g/fifthelement/
+https://sprocade.github.io/ja/g/fifthelement/
+https://sprocade.github.io/ko/g/fifthelement/
+https://sprocade.github.io/zh-cn/g/fifthelement/
 https://sprocade.github.io/g/hunterstory/
 https://sprocade.github.io/en/g/hunterstory/
 https://sprocade.github.io/ja/g/hunterstory/
