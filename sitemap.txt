@@ -118,6 +118,11 @@ https://sprocade.github.io/en/g/moneylift/
 https://sprocade.github.io/ja/g/moneylift/
 https://sprocade.github.io/ko/g/moneylift/
 https://sprocade.github.io/zh-cn/g/moneylift/
+https://sprocade.github.io/g/fatcat/
+https://sprocade.github.io/en/g/fatcat/
+https://sprocade.github.io/ja/g/fatcat/
+https://sprocade.github.io/ko/g/fatcat/
+https://sprocade.github.io/zh-cn/g/fatcat/
 https://sprocade.github.io/g/morningalley/
 https://sprocade.github.io/en/g/morningalley/
 https://sprocade.github.io/ja/g/morningalley/
