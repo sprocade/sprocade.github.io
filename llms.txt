@@ -30,6 +30,12 @@
 - [曼赤肯的一筆畫大冒險](https://sprocade.github.io/g/onestrokecat/): 灰藍短腿貓一筆畫走遍 300 關，還有每日挑戰和排行榜。
 - [豬仔消消樂 Piglet Pop](https://sprocade.github.io/g/pigletpop/): 拖動小動物連成一線，破冰拆木箱的療癒消除遊戲。
 - [水球大亂鬥｜泡泡灣](https://sprocade.github.io/g/waterballoon/): 用水球封路，趁對手受困的 4 秒戳破泡泡！
+- [別碰百頁豆腐](https://sprocade.github.io/g/tofu/): 夾起滷豆干、千萬別碰百頁豆腐的節奏遊戲，越彈越快停不下來。
+- [貓咪娛樂城](https://sprocade.github.io/g/meowcity/): 多人即時連線的 3D 貓咪娛樂城，拉霸、百家樂、麻將、打魚機一次玩到。
+- [許可審批局](https://sprocade.github.io/g/permission/): 假裝是公務員，為陌生人的生活小事投下一票。
+- [馬尼貓深夜便利商店](https://sprocade.github.io/g/moneymart/): 深夜值班，認出偽裝成馬尼貓的鬼怪，平安撐到凌晨五點。
+- [馬尼貓恐怖列車](https://sprocade.github.io/g/moneytrain/): 鬼怪偽裝成馬尼貓靠近車門，在牠衝進來之前關門，守住車廂。
+- [最後的電梯 馬尼版](https://sprocade.github.io/g/moneylift/): 從 50 樓往下，只讓正常的馬尼貓上車，在鬼怪闖進來之前關門。
 - [The Lost Storm](https://sprocade.github.io/g/loststorm/): 四個章節的黑暗奇幻動作 RPG，一打開就能砍。
 - [Server Survival](https://sprocade.github.io/g/serversurvival/): 你是雲端架構師，在 DDoS 攻擊中守住整套系統。
 - [Cayley](https://sprocade.github.io/g/cayley/): 真實地形、即時天氣的瀏覽器飛行模擬。
