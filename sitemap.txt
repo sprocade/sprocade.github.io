@@ -118,6 +118,11 @@ https://sprocade.github.io/en/g/moneylift/
 https://sprocade.github.io/ja/g/moneylift/
 https://sprocade.github.io/ko/g/moneylift/
 https://sprocade.github.io/zh-cn/g/moneylift/
+https://sprocade.github.io/g/hunterstory/
+https://sprocade.github.io/en/g/hunterstory/
+https://sprocade.github.io/ja/g/hunterstory/
+https://sprocade.github.io/ko/g/hunterstory/
+https://sprocade.github.io/zh-cn/g/hunterstory/
 https://sprocade.github.io/g/survivor3d/
 https://sprocade.github.io/en/g/survivor3d/
 https://sprocade.github.io/ja/g/survivor3d/

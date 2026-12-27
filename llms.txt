@@ -36,6 +36,7 @@
 - [馬尼貓深夜便利商店](https://sprocade.github.io/g/moneymart/): 深夜值班，認出偽裝成馬尼貓的鬼怪，平安撐到凌晨五點。
 - [馬尼貓恐怖列車](https://sprocade.github.io/g/moneytrain/): 鬼怪偽裝成馬尼貓靠近車門，在牠衝進來之前關門，守住車廂。
 - [最後的電梯 馬尼版](https://sprocade.github.io/g/moneylift/): 從 50 樓往下，只讓正常的馬尼貓上車，在鬼怪闖進來之前關門。
+- [Hunter Story](https://sprocade.github.io/g/hunterstory/): 按住蓄力、放開射箭，一路打怪升級的橫向射擊養成遊戲。
 - [倖存者遊戲3D試玩版](https://sprocade.github.io/g/survivor3d/): 武器自動攻擊，你專心走位。十個職業的 3D 割草生存遊戲，沒有廣告也沒有課金。
 - [精靈花園物語](https://sprocade.github.io/g/fairygarden/): 把相同的精靈合成進化，養出 15 階神獸，佈置自己的花園和家園。
 - [雪隧乖寶寶](https://sprocade.github.io/g/tunnelbaby/): 雪隧裡都是三寶，你忍得住 3 分鐘不違規嗎？
