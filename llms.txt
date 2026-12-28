@@ -33,6 +33,7 @@
 - [別碰百頁豆腐](https://sprocade.github.io/g/tofu/): 夾起滷豆干、千萬別碰百頁豆腐的節奏遊戲，越彈越快停不下來。
 - [貓咪娛樂城](https://sprocade.github.io/g/meowcity/): 多人即時連線的 3D 貓咪娛樂城，拉霸、百家樂、麻將、打魚機一次玩到。
 - [許可審批局](https://sprocade.github.io/g/permission/): 假裝是公務員，為陌生人的生活小事投下一票。
+- [百世問仙](https://sprocade.github.io/g/baishi/): 一世走完還有下一世的文字修仙 RPG，選人、妖或精怪問道飛升。
 - [燈原旅人 Lamplands Wanderer](https://sprocade.github.io/g/lamplands/): 點亮一盞盞路燈，邊冒險邊轉職的 2D 線上 RPG。
 - [哈磯米](https://sprocade.github.io/g/hachimi/): 看浮標、抓時機、畫圓收線的磯釣遊戲，30 秒就能釣一竿。
 - [籃球時光 Basketball Time](https://sprocade.github.io/g/basketballtime/): 從 15 歲高一新秀打進職業殿堂的漫畫風籃球生涯 RPG。

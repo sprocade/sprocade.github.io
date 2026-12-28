@@ -103,6 +103,11 @@ https://sprocade.github.io/en/g/permission/
 https://sprocade.github.io/ja/g/permission/
 https://sprocade.github.io/ko/g/permission/
 https://sprocade.github.io/zh-cn/g/permission/
+https://sprocade.github.io/g/baishi/
+https://sprocade.github.io/en/g/baishi/
+https://sprocade.github.io/ja/g/baishi/
+https://sprocade.github.io/ko/g/baishi/
+https://sprocade.github.io/zh-cn/g/baishi/
 https://sprocade.github.io/g/lamplands/
 https://sprocade.github.io/en/g/lamplands/
 https://sprocade.github.io/ja/g/lamplands/
