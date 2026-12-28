@@ -14,16 +14,6 @@
 - [简体中文](https://sprocade.github.io/zh-cn/)
 
 ## 遊戲
-- [Last Light 海上獨木舟](https://sprocade.github.io/g/lastlight/): 划著海上獨木舟穿過花崗岩海峽的 3D 計時賽。
-- [Slow Roads](https://sprocade.github.io/g/slowroads/): 沒有終點的放鬆開車，想開多遠就開多遠。
-- [Messenger 小星球信差](https://sprocade.github.io/g/messenger/): 在一顆小小的星球上幫大家送信送貨。
-- [水豚送餐記](https://sprocade.github.io/g/capybara/): 水豚騎機車在溫馨的城市裡送餐，別讓餐點倒下來。
-- [Tiny Skies](https://sprocade.github.io/g/tinyskies/): 駕著雙翼機、飛毯或小船，環遊一顆迷你世界。
-- [Kansō 盆栽](https://sprocade.github.io/g/kanso/): 挑一棵樹，在安靜的場景裡慢慢養成自己的盆栽。
-- [HALDANE-4](https://sprocade.github.io/g/haldane4/): 在南極冰層下越潛越深的文字字元風恐怖故事。
-- [Null Range](https://sprocade.github.io/g/nullrange/): 第一人稱太空纏鬥，和其他玩家在線上對打。
-- [FULL SEND](https://sprocade.github.io/g/fullsend/): 俯衝進賽道的競速遊戲，拚單圈最快時間。
-- [fly.pieter.com](https://sprocade.github.io/g/flypieter/): 打開就能起飛的多人連線飛行遊戲。
 - [幻風靈谷](https://sprocade.github.io/g/summongorge/): 帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。
 - [週末市集](https://sprocade.github.io/g/weekendmarket/): 走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。
 - [民國亂世](https://sprocade.github.io/g/minguo/): 民國軍閥混戰的 3D 開放世界：從一匹馬、一把大刀開始，招兵買馬、攻城掠地。
