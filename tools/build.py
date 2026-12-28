@@ -193,11 +193,13 @@ def aipage(l,d):
     u=UI[l];h+=f'<h2>{u["mk"]}</h2><p>{u["mkb"]}</p><a class="go" href="{root}#dev">{u["up"]}</a></main>\n<footer><div class="w s">{u["disc"]} {u["foot"]}</div></footer></body></html>\n'
     wr(d+p+'index.html',h)
 # 每款遊戲的「放到桌面」頁 p/代號/：自己的名字、圖示（封面中間裁成正方形）和 manifest，桌面圖示打開就直接進遊戲
+# 封面中間會切到標題的，自己指定裁切範圍（左、上、右、下）
+BOX={'summongorge':(0,0,800,800),'baishi':(0,0,800,800),'lamplands':(660,40,1280,660),'twilightquest':(0,0,800,800),'honghuang':(0,0,800,800),'mahjongarcana':(0,0,800,800)}
 def putpage(g):
-    k=g['id'];o=f'p/{k}/';src=f'shots/{k}-1.jpg' if g.get('shots') else 'app/icon-512.png';v=md(src);mf=o+'app.webmanifest'
+    k=g['id'];o=f'p/{k}/';src=f'shots/{k}-1.jpg' if g.get('shots') else 'app/icon-512.png';bx=BOX.get(k);v=hashlib.md5((md(src)+str(bx)).encode()).hexdigest()[:8] if bx else md(src);mf=o+'app.webmanifest'
     if not (os.path.exists(mf) and f'?v={v}"' in rd(mf)):
         from PIL import Image
-        os.makedirs(o,exist_ok=True);im=Image.open(src).convert('RGB');w,h=im.size;s=min(w,h);im=im.crop(((w-s)//2,(h-s)//2,(w+s)//2,(h+s)//2))
+        os.makedirs(o,exist_ok=True);im=Image.open(src).convert('RGB');w,h=im.size;s=min(w,h);im=im.crop(bx or ((w-s)//2,(h-s)//2,(w+s)//2,(h+s)//2))
         R=lambda n:im.resize((n,n),Image.LANCZOS)
         R(512).save(o+'512.webp',quality=82,method=6);R(192).save(o+'192.webp',quality=82,method=6);R(180).quantize(128).save(o+'180.png',optimize=True)
     ic=[{'src':f'{n}.webp?v={v}','sizes':f'{n}x{n}','type':'image/webp','purpose':p} for n in(192,512) for p in('any','maskable')]
@@ -206,7 +208,7 @@ def putpage(g):
     wr(o+'index.html',f'''<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>{e(g['title'])}</title><link rel="canonical" href="{B}g/{k}/"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="192.webp?v={v}" type="image/webp"><link rel="apple-touch-icon" href="180.png?v={v}"><meta name="apple-mobile-web-app-title" content="{e(g['title'])}"><meta name="theme-color" content="#0a1b3d">
-<link rel="stylesheet" href="../../g.css?v={CSS}"><link rel="stylesheet" href="../p.css?v={md('p/p.css')}"><script defer src="../../plays.js?v={md('plays.js')}"></script><script defer src="../p.js?v={md('p/p.js')}"></script></head>
+<link rel="stylesheet" href="../../g.css?v={CSS}"><link rel="stylesheet" href="../p.css?v={md('p/p.css')}"><script defer src="../../plays.js?v={md('plays.js')}"></script><script defer src="../steps.js?v={md('p/steps.js')}"></script><script defer src="../p.js?v={md('p/p.js')}"></script></head>
 <body data-id="{k}" data-names="{e(J(n))}"><header><div class="w"><a class="b" href="../../">{LOGO}Sprocade</a></div></header>
 <main class="w put"><img src="192.webp?v={v}" width="128" height="128" alt=""><h1 id="name">{e(g['title'])}</h1><div class="setup"><h2 id="h"></h2><p id="sub"></p><button id="add" class="go" type="button" hidden></button><ol id="steps" hidden></ol><a id="drag" href="{B}p/{k}/?go=1" hidden><img src="192.webp?v={v}" width="96" height="96" alt="{e(g['title'])}"><span></span></a><p id="note" class="s"></p><p id="save" class="s" hidden></p></div>
 <p><a id="play" class="go" data-p="{k}" href="{e(g['url'])}" rel="noreferrer">進入遊戲</a></p><p><a id="back" href="../../g/{k}/">看遊戲介紹</a></p></main></body></html>
