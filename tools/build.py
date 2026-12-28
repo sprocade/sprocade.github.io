@@ -75,6 +75,8 @@ AI={'zh-Hant':dict(nav='AI 遊戲',t='AI 遊戲推薦：{n} 款免費網頁遊�
  f=[('무료 AI 게임이 있나요?','이 페이지의 게임은 모두 무료로 시작할 수 있습니다. 전략은 여신을 지켜라, 편안한 게임은 주말 시장을(를) 추천합니다. "무료+유료 항목" 표시가 있는 게임에는 유료 콘텐츠가 있습니다.'),('AI 게임 플랫폼이란 무엇인가요?','글로 게임을 만들어 주는 제작형과, 완성된 게임을 소개하는 전시형이 있습니다. Sprocade는 전시형으로, 게임을 만들어 주지는 않지만 무료로 등록해 드립니다.'),('AI로 웹게임을 만들 수 있나요?','네. Claude, ChatGPT, Gemini 같은 AI에 아이디어를 말하면 브라우저에서 돌아가는 게임을 만들어 줍니다. 작은 놀이 하나부터 시작해 조금씩 늘려 보세요.'),('AI로 만든 게임은 어디에 공개하나요?','GitHub Pages나 Claude 공유 페이지로 공개 주소를 만든 뒤 Sprocade에 무료로 등록하세요.'),('다운로드나 가입이 필요한가요?','다운로드는 필요 없습니다. 대부분 가입도 필요 없으며, 필요한 게임은 게임 페이지에 표시합니다.')])}
 LN={'zh-Hant':'傳到 LINE','ja':'LINEで送る'}
 SHARE={'zh-Hant':('分享給朋友','已複製連結'),'en':('Share','Link copied'),'ja':('共有する','リンクをコピーしました'),'ko':('공유하기','링크를 복사했습니다'),'zh-Hans':('分享给朋友','已复制链接')}
+# 「變成手機 App／桌面程式」按鈕：（手機，電腦）
+PUT={'zh-Hant':('變成手機 App','變成桌面程式'),'en':('Make it a phone app','Make it a desktop app'),'ja':('スマホアプリにする','デスクトップアプリにする'),'ko':('휴대폰 앱으로 만들기','데스크톱 앱으로 만들기'),'zh-Hans':('变成手机 App','变成桌面程序')}
 # 分類翻譯：大類與細項（順序同 catalog.js 的代號）
 CT={'en':dict(rpg='RPG',card='card',box='sandbox',fps='shooter',act='action',rts='strategy',sim='simulation',race='racing',sport='sports',mind='puzzle and board',adv='adventure',horror='horror',music='music',party='party'),
 'ja':dict(rpg='RPG',card='カード',box='サンドボックス',fps='シューティング',act='アクション',rts='ストラテジー',sim='シミュレーション',race='レース',sport='スポーツ',mind='パズル・ボード',adv='アドベンチャー',horror='ホラー',music='音楽',party='パーティー'),
@@ -150,7 +152,7 @@ def page(g,l):
     h=head(l,p,u['title'].format(t=t,c=cat(g['cat'],l)),u['desc'].format(t=t,g=tag),img,root,ld)+top(l,root,home,p)
     pu=f'{B}{d}{p}';tx=f'{t}：{tag}';q=urllib.parse.quote
     lnb=f'<a class="share ln" href="https://line.me/R/share?text={q(tx+chr(10)+pu,safe="")}" data-pc="https://social-plugins.line.me/lineit/share?url={q(pu,safe="")}&amp;text={q(tx,safe="")}" target="_blank" rel="noopener noreferrer">{LN[l]}</a>' if l in LN else ''
-    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><p class="pw"><b data-pl="{g["id"]}" hidden></b></p><a class="go" data-p="{g["id"]}" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a>{lnb}<button class="share" data-ok="{SHARE[l][1]}">{SHARE[l][0]}</button>'
+    go=f'<h1>{e(t)}</h1><p>{e(tag)}</p><p class="pw"><b data-pl="{g["id"]}" hidden></b></p><a class="go" data-p="{g["id"]}" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer">{u["enter"]}</a>{lnb}<button class="share" data-ok="{SHARE[l][1]}">{SHARE[l][0]}</button><a class="share put" href="{root}p/{g["id"]}/?l={l}" data-pc="{PUT[l][1]}">{PUT[l][0]}</a>'
     v=vid(g['video']);th=n>1 or v
     if n:
         b=(f'<button class="vt" {v}><img src="{S(1)}" alt="" width="1280" height="800"><span>{u["watch"]}</span></button>' if v else '')+''.join(f'<button data-i="{S(i)}" aria-label="{u["nth"].format(n=i)}"><img src="{S(i)}" alt="{e(u["shot"].format(t=t,n=i))}" width="1280" height="800" loading="lazy"></button>' for i in range(1,n+1))
@@ -164,7 +166,7 @@ def page(g,l):
     h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n<section data-rv="'+g['id']+'"></section>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+'</main>\n'
     h+=f'<footer><div class="w s">{u["foot"]} <a href="{k}">{u["edit"]}</a>{u["sep"]}<a href="{k}">{u["rep"]}</a></div></footer>'
     if n and th: h+="<script>document.querySelector('.th').onclick=function(e){var b=e.target.closest('button'),s=document.getElementById('st'),d,x;if(!b)return;d=b.dataset;if(d.i){x=new Image(1280,800);x.src=d.i;x.alt='"+u['view']+"'}else if(d.f){x=document.createElement('iframe');x.src=d.f;x.title='"+u['vid']+"';x.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}else{x=document.createElement('video');x.src=d.v;x.controls=x.autoplay=x.playsInline=true}s.replaceChildren(x)}</script>"
-    h+="<script>var L=document.querySelector('.ln');if(L&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))L.href=L.dataset.pc;document.querySelector('button.share').onclick=async function(){var b=this,u=document.querySelector('link[rel=canonical]').href,t=document.querySelector('h1').textContent;try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);b.textContent=b.dataset.ok}}catch(e){if(e.name!=='AbortError')prompt('',u)}}</script>"
+    h+="<script>var L=document.querySelector('.ln');if(L&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))L.href=L.dataset.pc;var P=document.querySelector('.put');if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))P.textContent=P.dataset.pc;document.querySelector('button.share').onclick=async function(){var b=this,u=document.querySelector('link[rel=canonical]').href,t=document.querySelector('h1').textContent;try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);b.textContent=b.dataset.ok}}catch(e){if(e.name!=='AbortError')prompt('',u)}}</script>"
     wr(d+p+'index.html',h+'</body></html>\n')
 def chips(g,l):
     c=UI[l]['chip'];return ''.join(f'<i>{x}</i>' for x in [g['login']=='n' and c['nolog'],g['pay']=='n' and c['free'],g['pay']=='p' and c['paid'],g['phone']=='y' and c['phone']] if x)
@@ -190,6 +192,28 @@ def aipage(l,d):
     h+=f'<main class="w"><div class="t n"><div><h1>{a["h"].format(n=n)}</h1><p class="d">{a["i"]}</p></div></div>\n<h2>{a["a"]}</h2><ul class="cards">'+''.join(cardh(g,l,1,root,'../') for g in A)+'</ul>'+(f'\n<h2>{a["b"]}</h2><ul>'+''.join(cardh(g,l,0,root,'../') for g in J2)+'</ul>' if J2 else '')+f'\n<h2>{a["q"]}</h2>'+''.join(f'<h3>{e(q)}</h3><p class="d">{e(t)}</p>' for q,t in a['f'])
     u=UI[l];h+=f'<h2>{u["mk"]}</h2><p>{u["mkb"]}</p><a class="go" href="{root}#dev">{u["up"]}</a></main>\n<footer><div class="w s">{u["disc"]} {u["foot"]}</div></footer></body></html>\n'
     wr(d+p+'index.html',h)
+# 每款遊戲的「放到桌面」頁 p/代號/：自己的名字、圖示（封面中間裁成正方形）和 manifest，桌面圖示打開就直接進遊戲
+def putpage(g):
+    k=g['id'];o=f'p/{k}/';src=f'shots/{k}-1.jpg' if g.get('shots') else 'app/icon-512.png';v=md(src);mf=o+'app.webmanifest'
+    if not (os.path.exists(mf) and f'?v={v}"' in rd(mf)):
+        from PIL import Image
+        os.makedirs(o,exist_ok=True);im=Image.open(src).convert('RGB');w,h=im.size;s=min(w,h);im=im.crop(((w-s)//2,(h-s)//2,(w+s)//2,(h+s)//2))
+        R=lambda n:im.resize((n,n),Image.LANCZOS)
+        R(512).save(o+'512.webp',quality=82,method=6);R(192).save(o+'192.webp',quality=82,method=6);R(180).quantize(128).save(o+'180.png',optimize=True)
+    ic=[{'src':f'{n}.webp?v={v}','sizes':f'{n}x{n}','type':'image/webp','purpose':p} for n in(192,512) for p in('any','maskable')]
+    wr(mf,J({'id':f'/p/{k}/','name':g['title'],'short_name':g['title'].split('｜')[0].split('：')[0],'start_url':f'/p/{k}/?go=1','scope':f'/p/{k}/','display':'standalone','background_color':'#0a1b3d','theme_color':'#0a1b3d','categories':['games'],'icons':ic})+'\n')
+    n={l:loc(g,l)[0] for l,_,_ in LANGS}
+    wr(o+'index.html',f'''<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{e(g['title'])}</title><link rel="canonical" href="{B}g/{k}/"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="192.webp?v={v}" type="image/webp"><link rel="apple-touch-icon" href="180.png?v={v}"><meta name="apple-mobile-web-app-title" content="{e(g['title'])}"><meta name="theme-color" content="#0a1b3d">
+<link rel="stylesheet" href="../../g.css?v={CSS}"><link rel="stylesheet" href="../p.css?v={md('p/p.css')}"><script defer src="../../plays.js?v={md('plays.js')}"></script><script defer src="../p.js?v={md('p/p.js')}"></script></head>
+<body data-id="{k}" data-names="{e(J(n))}"><header><div class="w"><a class="b" href="../../">{LOGO}Sprocade</a></div></header>
+<main class="w put"><img src="192.webp?v={v}" width="128" height="128" alt=""><h1 id="name">{e(g['title'])}</h1><div class="setup"><h2 id="h"></h2><p id="sub"></p><button id="add" class="go" type="button" hidden></button><ol id="steps" hidden></ol><a id="drag" href="{B}p/{k}/?go=1" hidden><img src="192.webp?v={v}" width="96" height="96" alt="{e(g['title'])}"><span></span></a><p id="note" class="s"></p><p id="save" class="s" hidden></p></div>
+<p><a id="play" class="go" data-p="{k}" href="{e(g['url'])}" rel="noreferrer">進入遊戲</a></p><p><a id="back" href="../../g/{k}/">看遊戲介紹</a></p></main></body></html>
+''')
+for k in os.listdir('p'):
+    if os.path.isdir('p/'+k) and k not in {g['id'] for g in G}: shutil.rmtree('p/'+k)
+for g in G: putpage(g)
 for l,d,_ in LANGS:
     aipage(l,d)
     for r in (d+'g',):
