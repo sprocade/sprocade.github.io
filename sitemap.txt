@@ -103,6 +103,16 @@ https://sprocade.github.io/en/g/permission/
 https://sprocade.github.io/ja/g/permission/
 https://sprocade.github.io/ko/g/permission/
 https://sprocade.github.io/zh-cn/g/permission/
+https://sprocade.github.io/g/bobashift/
+https://sprocade.github.io/en/g/bobashift/
+https://sprocade.github.io/ja/g/bobashift/
+https://sprocade.github.io/ko/g/bobashift/
+https://sprocade.github.io/zh-cn/g/bobashift/
+https://sprocade.github.io/g/jademaster/
+https://sprocade.github.io/en/g/jademaster/
+https://sprocade.github.io/ja/g/jademaster/
+https://sprocade.github.io/ko/g/jademaster/
+https://sprocade.github.io/zh-cn/g/jademaster/
 https://sprocade.github.io/g/snowronin/
 https://sprocade.github.io/en/g/snowronin/
 https://sprocade.github.io/ja/g/snowronin/
