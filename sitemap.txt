@@ -103,6 +103,11 @@ https://sprocade.github.io/en/g/permission/
 https://sprocade.github.io/ja/g/permission/
 https://sprocade.github.io/ko/g/permission/
 https://sprocade.github.io/zh-cn/g/permission/
+https://sprocade.github.io/g/zhudenglu/
+https://sprocade.github.io/en/g/zhudenglu/
+https://sprocade.github.io/ja/g/zhudenglu/
+https://sprocade.github.io/ko/g/zhudenglu/
+https://sprocade.github.io/zh-cn/g/zhudenglu/
 https://sprocade.github.io/g/bobashift/
 https://sprocade.github.io/en/g/bobashift/
 https://sprocade.github.io/ja/g/bobashift/
