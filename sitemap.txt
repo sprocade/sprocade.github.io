@@ -108,6 +108,11 @@ https://sprocade.github.io/en/g/soulvalley/
 https://sprocade.github.io/ja/g/soulvalley/
 https://sprocade.github.io/ko/g/soulvalley/
 https://sprocade.github.io/zh-cn/g/soulvalley/
+https://sprocade.github.io/g/duskbell/
+https://sprocade.github.io/en/g/duskbell/
+https://sprocade.github.io/ja/g/duskbell/
+https://sprocade.github.io/ko/g/duskbell/
+https://sprocade.github.io/zh-cn/g/duskbell/
 https://sprocade.github.io/g/flatexpedition/
 https://sprocade.github.io/en/g/flatexpedition/
 https://sprocade.github.io/ja/g/flatexpedition/
