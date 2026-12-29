@@ -34,7 +34,6 @@
 - [貓咪娛樂城](https://sprocade.github.io/g/meowcity/): 多人即時連線的 3D 貓咪娛樂城，拉霸、百家樂、麻將、打魚機一次玩到。
 - [許可審批局](https://sprocade.github.io/g/permission/): 假裝是公務員，為陌生人的生活小事投下一票。
 - [靈谷對決](https://sprocade.github.io/g/soulvalley/): 4 對 4、三層地圖的推塔對戰，可以跟電腦打，也能和朋友連線。
-- [靈谷對決](https://sprocade.github.io/g/soulduel/): 4 對 4、三層地圖的推塔對戰，自己打或跟朋友連線。
 - [躺平遠征隊 Online](https://sprocade.github.io/g/flatexpedition/): 站著掛機也能刷寶的像素風多人 RPG，定時一起打世界王。
 - [HORDEN](https://sprocade.github.io/g/horden/): 中世紀暗黑奇幻風的動作 RPG，打怪、撿裝、練等，打開瀏覽器就能玩。
 - [百世問仙](https://sprocade.github.io/g/baishi/): 一世走完還有下一世的文字修仙 RPG，選人、妖或精怪問道飛升。
