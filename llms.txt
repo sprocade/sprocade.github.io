@@ -17,7 +17,7 @@
 - [幻風靈谷](https://sprocade.github.io/g/summongorge/): 帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。
 - [週末市集](https://sprocade.github.io/g/weekendmarket/): 走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。
 - [民國亂世](https://sprocade.github.io/g/minguo/): 民國軍閥混戰的 3D 開放世界：從一匹馬、一把大刀開始，招兵買馬、攻城掠地。
-- [求仙路](https://sprocade.github.io/g/xiuxian/): 拜入宗門、研習百藝，搭配功法挑戰五百層試煉之塔。
+- [求仙路](https://sprocade.github.io/g/xiuxian/): 拜入宗門、研習百藝，從凡人開始修行。
 - [佔領台灣大作戰](https://sprocade.github.io/g/taiwan368/): 全台灣 368 鄉鎮市區同一張地圖開戰，守家鄉、搶首都當縣市長！
 - [霧港行動](https://sprocade.github.io/g/fogharbor/): 守住信標的雙搖桿射擊，打開就能玩。
 - [POKÉVAULT 抽卡模擬器](https://sprocade.github.io/g/pokevault/): 免費抽虛擬寶可夢卡，抽完告訴你真錢會虧多少的戒賭模擬器。
@@ -33,6 +33,7 @@
 - [別碰百頁豆腐](https://sprocade.github.io/g/tofu/): 夾起滷豆干、千萬別碰百頁豆腐的節奏遊戲，越彈越快停不下來。
 - [貓咪娛樂城](https://sprocade.github.io/g/meowcity/): 多人即時連線的 3D 貓咪娛樂城，拉霸、百家樂、麻將、打魚機一次玩到。
 - [許可審批局](https://sprocade.github.io/g/permission/): 假裝是公務員，為陌生人的生活小事投下一票。
+- [HORDEN](https://sprocade.github.io/g/horden/): 中世紀暗黑奇幻風的動作 RPG，打怪、撿裝、練等，打開瀏覽器就能玩。
 - [百世問仙](https://sprocade.github.io/g/baishi/): 一世走完還有下一世的文字修仙 RPG，選人、妖或精怪問道飛升。
 - [燈原旅人 Lamplands Wanderer](https://sprocade.github.io/g/lamplands/): 點亮一盞盞路燈，邊冒險邊轉職的 2D 線上 RPG。
 - [哈磯米](https://sprocade.github.io/g/hachimi/): 看浮標、抓時機、畫圓收線的磯釣遊戲，30 秒就能釣一竿。
