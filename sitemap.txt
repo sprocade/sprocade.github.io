@@ -113,6 +113,11 @@ https://sprocade.github.io/en/g/soulduel/
 https://sprocade.github.io/ja/g/soulduel/
 https://sprocade.github.io/ko/g/soulduel/
 https://sprocade.github.io/zh-cn/g/soulduel/
+https://sprocade.github.io/g/flatexpedition/
+https://sprocade.github.io/en/g/flatexpedition/
+https://sprocade.github.io/ja/g/flatexpedition/
+https://sprocade.github.io/ko/g/flatexpedition/
+https://sprocade.github.io/zh-cn/g/flatexpedition/
 https://sprocade.github.io/g/horden/
 https://sprocade.github.io/en/g/horden/
 https://sprocade.github.io/ja/g/horden/
