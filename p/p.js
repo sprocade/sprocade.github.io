@@ -20,6 +20,9 @@
     'zh-Hans': { h: p => p ? '把游戏变成手机 App' : '把游戏变成桌面程序', sub: p => p ? '放到手机桌面，点图标就能玩。' : '放到电脑桌面，双击就能玩。', add: '放到桌面', play: '进入游戏', done: '完成！到桌面或应用列表找它的图标。', copy: '复制网址', ok: '已复制', out: '用浏览器打开', back: '看游戏介绍',
       ios: ['点屏幕下方的“分享”。没看到就先点“⋯”。', '往下滑，点“添加到主屏幕”。', '点右上角的“添加”。'], and: ['点浏览器右上角的“⋮”。', '点“添加到主屏幕”或“安装应用”。', '点“安装”或“添加”。'], pc: ['把下面的游戏图标用鼠标拖到电脑桌面。', '松开后，桌面会出现快捷方式。', '双击快捷方式就能玩。'], drag: '拖我到桌面',
       app: '你在别的 App 里面，这里不能放到桌面。请复制网址，粘贴到 Safari 或 Chrome 打开。', note: '免费，几乎不占空间。游戏在开发者自己的网站上，要联网才能玩。', save: 'iPhone 桌面版和 Safari 的存档可能分开。已经玩过的话，先在游戏里备份或记下账号。' }
+  }, READY = { // 瀏覽器允許一鍵安裝時的文字，和 /app/ 頁同樣的卡片
+    'zh-Hant': ['可以直接安裝', '按一下就好，不用照步驟。', '安裝 App'], 'zh-Hans': ['可以直接安装', '点一下就好，不用照步骤。', '安装 App'],
+    en: ['Ready to install', 'One click and you are done.', 'Install app'], ja: ['そのままインストールできます', 'ボタンを押すだけです。', 'アプリをインストール'], ko: ['바로 설치할 수 있어요', '버튼만 누르면 됩니다.', '앱 설치']
   }, t = S[l], f = x => typeof x === 'function' ? x(phone) : x;
   document.documentElement.lang = l;
   try { const n = JSON.parse(D.names)[l]; if (n) $('name').textContent = n; } catch {}
@@ -47,7 +50,11 @@
   }
   steps(); let ev = null;
   // Chrome、Edge 可以一鍵放到桌面；這時不用看步驟
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; $('add').hidden = false; $('steps').hidden = $('drag').hidden = true; });
-  $('add').onclick = async () => { if (!ev) return; const x = ev; ev = null; x.prompt(); const c = await x.userChoice; $('add').hidden = true; if (c.outcome !== 'accepted') steps(); };
+  addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); ev = e; const [h, sub, btn] = READY[l];
+    $('h').textContent = h; $('sub').textContent = sub; $('add').textContent = btn;
+    document.body.classList.add('ready'); $('add').hidden = false; $('steps').hidden = $('drag').hidden = true;
+  });
+  $('add').onclick = async () => { if (!ev) return; const x = ev; ev = null; x.prompt(); const c = await x.userChoice; $('add').hidden = true; if (c.outcome !== 'accepted') { document.body.classList.remove('ready'); $('h').textContent = f(t.h); $('sub').textContent = f(t.sub); steps(); } };
   addEventListener('appinstalled', () => { $('add').hidden = $('steps').hidden = $('drag').hidden = true; $('sub').textContent = t.done; });
 })();
