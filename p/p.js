@@ -28,7 +28,8 @@
   navigator.serviceWorker?.register('/sw.js').catch(() => {});
   // 從桌面圖示打開：直接進遊戲。從遊戲按上一頁回來時不再跳，留在這頁
   let went = false; try { went = sessionStorage.getItem('sp-go') === D.id; } catch {}
-  if (on || q.get('go')) {
+  // 在 Sprocade App 視窗裡點按鈕進來的（有上一頁）要留在這頁，只有從桌面圖示開啟才直接進遊戲
+  if (q.get('go') || (on && history.length < 2)) {
     if (!went) { try { sessionStorage.setItem('sp-go', D.id); } catch {} $('play').click(); }
     return;
   }
@@ -37,7 +38,7 @@
   const kind = ios ? 'ios' : and ? 'and' : 'pc', url = location.origin + location.pathname + '?l=' + l;
   const steps = () => { const pic = window.STEPS(kind, l, document.querySelector('main > img').src, $('name').textContent); $('steps').className = kind; $('steps').replaceChildren(...t[kind].map((s, i) => { const li = document.createElement('li'), p = document.createElement('p'); li.innerHTML = pic[i]; p.textContent = s; li.append(p); return li; })); $('steps').hidden = false; $('drag').hidden = kind !== 'pc'; };
   if (ios) { $('save').textContent = t.save; $('save').hidden = false; }
-  if (inapp) {
+  if (inapp || (on && phone)) {
     $('sub').textContent = t.app; $('add').hidden = false; $('add').textContent = line ? t.out : t.copy;
     $('add').onclick = async () => { if (line) { location.href = url + '&openExternalBrowser=1'; return; } try { await navigator.clipboard.writeText(url); $('add').textContent = t.ok; } catch { prompt(t.copy, url); } };
     return;
