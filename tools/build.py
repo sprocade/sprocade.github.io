@@ -163,7 +163,7 @@ def page(g,l):
     R=''.join(f'<li><a href="../{x["id"]}/">{e(loc(x,l)[0])}</a><span>{e(loc(x,l)[1])}</span></li>' for x in related(g))
     k=f'{root}#game-link-{g["id"]}'
     h+=f'<main class="w">{m}\n<h2>{u["about"]}</h2><p class="d">{e(desc)}</p>'+(f'<p class="s">{e((u["credit"].replace(u["credit"].split("{x}")[0],"") if ill else u["credit"]).format(x=credit(g["credit"],l)))}</p>' if n else '')
-    h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n<section data-rv="'+g['id']+'"></section>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+'</main>\n'
+    h+=f'\n<p class="s">{u["disc"]}</p><h2>{u["facts"]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{e(b)}</dd></div>' for a,b in F if b)+'</dl>\n<section data-rv="'+g['id']+'"></section>\n'+(f'<h2>{u["more"]}</h2><ul>{R}</ul>' if R else '')+('<p class="s">看整理：'+'、'.join(f'<a href="../../list/{x[0]}/">{x[1]}</a>' for x in inlist(g))+'</p>' if l=='zh-Hant' and inlist(g) else '')+'</main>\n'
     h+=f'<footer><div class="w s">{u["foot"]} <a href="{k}">{u["edit"]}</a>{u["sep"]}<a href="{k}">{u["rep"]}</a></div></footer>'
     if n and th: h+="<script>document.querySelector('.th').onclick=function(e){var b=e.target.closest('button'),s=document.getElementById('st'),d,x;if(!b)return;d=b.dataset;if(d.i){x=new Image(1280,800);x.src=d.i;x.alt='"+u['view']+"'}else if(d.f){x=document.createElement('iframe');x.src=d.f;x.title='"+u['vid']+"';x.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';x.allowFullscreen=true;x.referrerPolicy='strict-origin-when-cross-origin'}else{x=document.createElement('video');x.src=d.v;x.controls=x.autoplay=x.playsInline=true}s.replaceChildren(x)}</script>"
     h+="<script>var L=document.querySelector('.ln');if(L&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))L.href=L.dataset.pc;var P=document.querySelector('.put');if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))P.textContent=P.dataset.pc;document.querySelector('button.share').onclick=async function(){var b=this,u=document.querySelector('link[rel=canonical]').href,t=document.querySelector('h1').textContent;try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);b.textContent=b.dataset.ok}}catch(e){if(e.name!=='AbortError')prompt('',u)}}</script>"
@@ -192,6 +192,34 @@ def aipage(l,d):
     h+=f'<main class="w"><div class="t n"><div><h1>{a["h"].format(n=n)}</h1><p class="d">{a["i"]}</p></div></div>\n<h2>{a["a"]}</h2><ul class="cards">'+''.join(cardh(g,l,1,root,'../') for g in A)+'</ul>'+(f'\n<h2>{a["b"]}</h2><ul>'+''.join(cardh(g,l,0,root,'../') for g in J2)+'</ul>' if J2 else '')+f'\n<h2>{a["q"]}</h2>'+''.join(f'<h3>{e(q)}</h3><p class="d">{e(t)}</p>' for q,t in a['f'])
     u=UI[l];h+=f'<h2>{u["mk"]}</h2><p>{u["mkb"]}</p><a class="go" href="{root}#dev">{u["up"]}</a></main>\n<footer><div class="w s">{u["disc"]} {u["foot"]}</div></footer></body></html>\n'
     wr(d+p+'index.html',h)
+# 分類整理頁 list/代號/（只有繁體中文）。每筆：代號、短名、標題、介紹、挑選條件、怎麼挑（遊戲代號、一句話；{t} 會換成遊戲名，遊戲下架就自動略過）
+LISTS=[
+('rpg','RPG 網頁遊戲','免費 RPG 網頁遊戲推薦','開瀏覽器就能練等的角色扮演遊戲：有自己打怪撿裝的動作 RPG、能掛機的多人線上 RPG，也有回合制和文字修仙。多人線上的通常要註冊，單人的多半打開就能玩。',lambda g:g['cat']=='rpg',
+ [('summongorge','想邊打邊收集時裝和寵物：《{t}》不註冊也能玩，進度先存在瀏覽器。'),('duskbell','想和朋友組隊打王：《{t}》最多 6 人一隊，有 25 位首領。'),('lamplands','沒空一直盯著：《{t}》可以自動掛機，離開後也有收穫。'),('baishi','喜歡文字和選擇：《{t}》是文字修仙，這一世結束，傳承會留給下一世。'),('zhudenglu','喜歡轉珠：《{t}》過關主要看你怎麼排珠子，不是看技能。')]),
+('strategy','策略網頁遊戲','免費策略網頁遊戲與塔防推薦','從一場 9 分鐘的推塔，到要玩好幾個小時的文明型策略都有。先看你有多少時間，再決定要即時、回合制還是塔防。',lambda g:g['cat']=='rts',
+ [('fifthelement','想蓋塔：《{t}》有四種元素塔，可以融合成進階塔，共 40 波。'),('goddess','想找朋友合作：《{t}》四個人守一尊女神像，一場約 20 分鐘，缺人由 AI 補上。'),('honghuang','喜歡回合制攻城：《{t}》可以招人、研究、出征，也有一分鐘單挑。'),('taiwan368','想替家鄉出征：《{t}》把 368 個鄉鎮市區放在同一張地圖上。'),('freeciv','有一整個下午：《{t}》是開源的 4X 策略，一局通常要好幾個小時。')]),
+('simulation','模擬經營網頁遊戲','免費模擬經營與放置網頁遊戲推薦','開店、跑商、養成和放置遊戲。有的兩三分鐘就能玩一輪，有的可以每天回來收成。',lambda g:g['cat']=='sim',
+ [('morningalley','想開早餐店：《{t}》要煎蛋餅、煮飲料，還要找對零錢。'),('bobashift','想考驗手感：《{t}》要自己抓茶、糖和冰的分量，交杯後會打分數。'),('oneguo','喜歡低買高賣：《{t}》的市場由所有玩家共用，價格會漲跌。'),('xiuxian','想掛著慢慢變強：《{t}》離線也會累積修為。'),('fairygarden','想要輕鬆合成：《{t}》把相同的精靈合在一起，一路養到第 15 階。')]),
+('racing','賽車與競速網頁遊戲','免費賽車與競速網頁遊戲推薦','不只有賽車。這裡有甩尾山道、公路兜風、滑雪，也有考你守不守交通規則的雪隧。',lambda g:g['cat']=='race',
+ [('ridgerush','想甩尾：《{t}》有 24 場故事賽事，另有計時和每日挑戰。'),('roadunfolds','不想比賽：《{t}》可以慢慢開，也能切自動駕駛看風景。'),('snowronin','想和真人比：《{t}》開房間最多 10 人一起滑。'),('tunnelbaby','只有三分鐘：《{t}》跑一趟就會結算罰單總額。'),('taoyuanflight','帶小孩一起玩：《{t}》有注音的親子模式，邊開車邊答題。')]),
+('multiplayer','多人連線網頁遊戲','可以和朋友連線的免費網頁遊戲','不用每個人都安裝遊戲，傳網址就能一起玩。有開房間的派對遊戲，也有長期經營的多人線上世界；需要註冊的，每款下面都有寫。',lambda g:g['multi'],
+ [('waterballoon','想快速來一局：《{t}》每局 3 分鐘，連線對戰支援 2 到 8 人，需要註冊。'),('goddess','想合作不想對打：《{t}》把房號給朋友就能四人一起守。'),('soulvalley','想打推塔：《{t}》是 4 對 4，真人不夠時由電腦補上。'),('fatcat','想笑著打球：《{t}》可以兩個人共用一個鍵盤，也能連線。'),('lichess','想下棋：《{t}》傳連結給朋友就能開局。')]),
+('no-signup','免註冊手機網頁遊戲','免註冊、手機可玩的免費網頁遊戲','這一頁只收作者標示免費、不用註冊、手機也能玩的遊戲，打開網址就能開始。沒註冊時，進度多半只存在你的瀏覽器，清除瀏覽資料就會消失。',lambda g:g['login']=='n' and g['pay']=='n' and g['phone']=='y',
+ [('tofu','等車的空檔：《{t}》是越來越快的節奏遊戲。'),('hachimi','想放鬆：《{t}》一竿大約 30 秒，釣到的魚可以收進圖鑑。'),('pigletpop','喜歡消除：《{t}》拖動小動物連成一線。'),('jademaster','喜歡鑑定：《{t}》用打燈和放大鏡判斷原石該不該買。'),('horden','想打怪練等：《{t}》有三章冒險，也可以之後再登入存檔。')])]
+def inlist(g): return [x for x in LISTS if x[4](g)]
+def listpage(x):
+    k,nm,tt,intro,f,pk=x;l='zh-Hant';u=UI[l];A=[g for g in G if f(g)];by={g['id']:g for g in A};p=f'list/{k}/';root='../../'
+    ld=[{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Sprocade','item':B},{'@type':'ListItem','position':2,'name':nm,'item':B+p}]},
+        {'@context':'https://schema.org','@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':g['title'],'url':f"{B}g/{g['id']}/"} for i,g in enumerate(A,1)]}]
+    h=head(l,p,f'{tt}：{len(A)} 款免下載 - Sprocade',f'{len(A)} 款{nm}，免下載，打開瀏覽器就能玩。每款都有介紹，並標明要不要註冊、有沒有付費項目。',B+(f'shots/{A[0]["id"]}-1.jpg' if A[0].get('shots') else 'og.png'),root,ld)
+    h=h.replace(alts(p),'')+re.sub(r'<div class="w"><div class="lang".*?</div></div>\n','',top(l,root,root,p),flags=re.S)
+    P=''.join(f'<li><a href="{root}g/{i}/">{e(by[i]["title"])}</a><span>{e(t.format(t=by[i]["title"]))}</span></li>' for i,t in pk if i in by)
+    def info(g):
+        F=[sub(g,l),u['lg'].get(g['login']),u['py'].get(g['pay']),u['mp'][1 if g['multi'] else 0],u['ph'].get(g['phone'],u['ph'][''])]
+        im=f'<img src="{root}shots/{g["id"]}-1.webp{SV(g)}" alt="{e(g["title"])} 的遊戲畫面" width="1280" height="800" loading="lazy">' if g.get('shots') else ''
+        return f'<li><a href="{root}g/{g["id"]}/">{im}{e(g["title"])}</a><span>{e(g["tag"])}</span><div class="ch">'+''.join(f'<i>{y}</i>' for y in F if y)+'</div></li>'
+    h+=f'<main class="w"><div class="t n"><div><h1>{tt}</h1><p class="d">{e(intro)}</p></div></div>\n'+(f'<h2>不知道從哪款開始？</h2><ul>{P}</ul>\n' if P else '')+f'<h2>全部 {len(A)} 款</h2><ul class="cards">'+''.join(info(g) for g in A)+'</ul>\n<h2>其他分類</h2><ul>'+''.join(f'<li><a href="../{y[0]}/">{y[2]}</a></li>' for y in LISTS if y is not x)+f'</ul>\n<h2>{u["mk"]}</h2><p>{u["mkb"]}</p><a class="go" href="{root}#dev">{u["up"]}</a></main>\n<footer><div class="w s">{u["disc"]} {u["foot"]}</div></footer></body></html>\n'
+    wr(p+'index.html',h)
 # 每款遊戲的「放到桌面」頁 p/代號/：自己的名字、圖示（封面中間裁成正方形）和 manifest，桌面圖示打開就直接進遊戲
 # 封面中間會切到標題的，自己指定裁切範圍（左、上、右、下）
 BOX={'summongorge':(0,0,800,800),'baishi':(0,0,800,800),'lamplands':(660,40,1280,660),'twilightquest':(0,0,800,800),'honghuang':(0,0,800,800),'mahjongarcana':(0,0,800,800)}
@@ -216,6 +244,7 @@ def putpage(g):
 for k in os.listdir('p'):
     if os.path.isdir('p/'+k) and k not in {g['id'] for g in G}: shutil.rmtree('p/'+k)
 for g in G: putpage(g)
+for x in LISTS: listpage(x)
 for l,d,_ in LANGS:
     aipage(l,d)
     for r in (d+'g',):
@@ -235,15 +264,17 @@ for f in('catalog.js','app.js','plays.js','reviews.js','dc.js'): s=re.sub(re.esc
 wr('index.html',s)
 # sitemap：保留原有日期
 old=dict(re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>',rd('sitemap.xml')));import datetime
+NEWEST=max(re.findall(r"'(\d{4}-\d\d-\d\d)'",re.search(r'const ADDED = \{(.*?)\}',rd('catalog.js'))[1]))
 today=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
 x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in ['','ai-games/']+[f'g/{g["id"]}/' for g in G]:
     a=''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{B}{d}{p}"/>' for l,d,_ in LANGS)
-    for l,d,_ in LANGS: x+=f'<url><loc>{B}{d}{p}</loc><lastmod>{old.get(B+d+p,today)}</lastmod>{a}</url>\n'
+    for l,d,_ in LANGS: x+=f'<url><loc>{B}{d}{p}</loc><lastmod>{old.get(B+d+p,today) if p.startswith('g/') else NEWEST}</lastmod>{a}</url>\n'
+for y in LISTS: x+=f'<url><loc>{B}list/{y[0]}/</loc><lastmod>{NEWEST}</lastmod></url>\n'
 x+=f'<url><loc>{B}upload/</loc><lastmod>{old.get(B+"upload/",today)}</lastmod></url>\n<url><loc>{B}app/</loc><lastmod>{old.get(B+"app/",today)}</lastmod></url>\n</urlset>\n'
 wr('sitemap.xml',x)
 wr('sitemap.txt','\n'.join(re.findall(r'<loc>(.*?)</loc>',x))+'\n')
-s=rd('index.html');i=s.index('<div class="ab">')+len('<div class="ab">');s=re.sub(r'<!--ai-->.*?<!--/ai-->','',s,flags=re.S);wr('index.html',s[:i]+'<!--ai--><p style="margin:0 0 10px"><a href="ai-games/" style="color:var(--cy)">AI 遊戲推薦：開發者投稿與 AI 遊戲比賽作品</a></p><!--/ai-->'+s[i:])
+s=rd('index.html');i=s.index('<div class="ab">')+len('<div class="ab">');s=re.sub(r'<!--ai-->.*?<!--/ai-->','',s,flags=re.S);wr('index.html',s[:i]+'<!--ai--><p style="margin:0 0 10px"><a href="ai-games/" style="color:var(--cy)">AI 遊戲推薦：開發者投稿與 AI 遊戲比賽作品</a></p><p style="margin:0 0 10px">'+'、'.join(f'<a href="list/{y[0]}/" style="color:var(--cy)">{y[1]}</a>' for y in LISTS)+'</p><!--/ai-->'+s[i:])
 s=rd('llms.txt');i=s.index('## 遊戲\n')
 s=re.sub(r'## 語言\n.*?\n\n','',s[:i],flags=re.S)+'## 語言\n'+'\n'.join(f'- [{n}]({B}{d})' for _,d,n in LANGS)+'\n\n## 遊戲\n'+''.join(f'- [{g["title"]}]({B}g/{g["id"]}/): {g["tag"]}\n' for g in G)
 wr('llms.txt',s)

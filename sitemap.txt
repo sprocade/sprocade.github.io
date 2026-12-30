@@ -298,5 +298,11 @@ https://sprocade.github.io/en/g/lichess/
 https://sprocade.github.io/ja/g/lichess/
 https://sprocade.github.io/ko/g/lichess/
 https://sprocade.github.io/zh-cn/g/lichess/
+https://sprocade.github.io/list/rpg/
+https://sprocade.github.io/list/strategy/
+https://sprocade.github.io/list/simulation/
+https://sprocade.github.io/list/racing/
+https://sprocade.github.io/list/multiplayer/
+https://sprocade.github.io/list/no-signup/
 https://sprocade.github.io/upload/
 https://sprocade.github.io/app/
