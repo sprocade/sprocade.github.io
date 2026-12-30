@@ -33,7 +33,9 @@
     if (!went) { try { sessionStorage.setItem('sp-go', D.id); } catch {} $('play').click(); }
     return;
   }
-  $('h').textContent = f(t.h); $('sub').textContent = f(t.sub); $('note').textContent = t.note; $('add').textContent = f(t.add); $('drag').lastElementChild.textContent = t.drag;
+  $('h').textContent = f(t.h); $('sub').textContent = f(t.sub); $('note').textContent = t.note; $('add').textContent = f(t.add); // 拖出去的要是「連結」才會變捷徑：圖片本身不能拖（否則桌面會多一個圖片檔）。連結裡的文字就是捷徑檔名，所以只放遊戲名稱
+  const dn = document.createElement('b'); dn.textContent = $('name').textContent; dn.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
+  $('drag').querySelector('img').draggable = false; $('drag').lastElementChild.dataset.t = t.drag; $('drag').insertBefore(dn, $('drag').lastElementChild);
   document.body.classList.add('set');
   const kind = ios ? 'ios' : and ? 'and' : 'pc', url = location.origin + location.pathname + '?l=' + l;
   const steps = () => { const pic = window.STEPS(kind, l, document.querySelector('main > img').src, $('name').textContent); $('steps').className = kind; $('steps').replaceChildren(...t[kind].map((s, i) => { const li = document.createElement('li'), p = document.createElement('p'); li.innerHTML = pic[i]; p.textContent = s; li.append(p); return li; })); $('steps').hidden = false; $('drag').hidden = kind !== 'pc'; };
