@@ -8,6 +8,11 @@ https://sprocade.github.io/en/ai-games/
 https://sprocade.github.io/ja/ai-games/
 https://sprocade.github.io/ko/ai-games/
 https://sprocade.github.io/zh-cn/ai-games/
+https://sprocade.github.io/g/mochimj/
+https://sprocade.github.io/en/g/mochimj/
+https://sprocade.github.io/ja/g/mochimj/
+https://sprocade.github.io/ko/g/mochimj/
+https://sprocade.github.io/zh-cn/g/mochimj/
 https://sprocade.github.io/g/workplacewar/
 https://sprocade.github.io/en/g/workplacewar/
 https://sprocade.github.io/ja/g/workplacewar/
