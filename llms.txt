@@ -14,6 +14,10 @@
 - [简体中文](https://sprocade.github.io/zh-cn/)
 
 ## 遊戲
+- [職場戰爭 Workplace Warfare](https://sprocade.github.io/g/workplacewar/): 8 種職業互鬥的卡牌對戰，打電腦、線上配對或開房約朋友。
+- [聖域之外 Extra Sanctuarium](https://sprocade.github.io/g/extrasanctuarium/): 踏過風雪中的霜鐘橋，挑戰首領、收集樂譜的黑暗奇幻 3D 動作 RPG。
+- [他媽哥池正式版](https://sprocade.github.io/g/tamapet/): 孵一顆蛋養成寵物，帶牠散步、進化，再用對戰碼和朋友的寵物對打。
+- [晨曦深淵](https://sprocade.github.io/g/dawnabyss/): 刷怪刷寶、召喚寵物，挑戰無盡深淵的 2D 像素動作 RPG。
 - [群島航海](https://sprocade.github.io/g/islesail/): 派船出海做生意，關掉網頁也會自己航行的手繪海圖放置遊戲。
 - [幻風靈谷](https://sprocade.github.io/g/summongorge/): 帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。
 - [週末市集](https://sprocade.github.io/g/weekendmarket/): 走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。
