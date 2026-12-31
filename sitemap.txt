@@ -8,6 +8,11 @@ https://sprocade.github.io/en/ai-games/
 https://sprocade.github.io/ja/ai-games/
 https://sprocade.github.io/ko/ai-games/
 https://sprocade.github.io/zh-cn/ai-games/
+https://sprocade.github.io/g/islesail/
+https://sprocade.github.io/en/g/islesail/
+https://sprocade.github.io/ja/g/islesail/
+https://sprocade.github.io/ko/g/islesail/
+https://sprocade.github.io/zh-cn/g/islesail/
 https://sprocade.github.io/g/summongorge/
 https://sprocade.github.io/en/g/summongorge/
 https://sprocade.github.io/ja/g/summongorge/

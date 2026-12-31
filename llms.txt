@@ -14,6 +14,7 @@
 - [简体中文](https://sprocade.github.io/zh-cn/)
 
 ## 遊戲
+- [群島航海](https://sprocade.github.io/g/islesail/): 派船出海做生意，關掉網頁也會自己航行的手繪海圖放置遊戲。
 - [幻風靈谷](https://sprocade.github.io/g/summongorge/): 帶著七種屬性的靈魂一起戰鬥的 2D 像素動作 RPG。
 - [週末市集](https://sprocade.github.io/g/weekendmarket/): 走進可愛的 3D 市集，換造型、逛五個主題街區、進店挑商品，還能自己開店。
 - [民國亂世](https://sprocade.github.io/g/minguo/): 民國軍閥混戰的 3D 開放世界：從一匹馬、一把大刀開始，招兵買馬、攻城掠地。
