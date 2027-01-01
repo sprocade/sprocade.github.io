@@ -14,6 +14,7 @@
 - [简体中文](https://sprocade.github.io/zh-cn/)
 
 ## 遊戲
+- [掘寶博物館](https://sprocade.github.io/g/fossilmuseum/): 探測、開挖、清理化石，把 12 種化石收進自己的博物館。
 - [一個人的大夜班](https://sprocade.github.io/g/nightshift/): 一個人顧超商大夜班，別讓隊伍排到門外。
 - [廣告遊戲大廳](https://sprocade.github.io/g/adarcade/): 手機廣告裡常見的玩法做成 10 款小遊戲，每款都真的能玩。
 - [全糖麻將館](https://sprocade.github.io/g/sugarmahjong/): 兩個人也能打台灣 16 張麻將，空位交給 AI。
