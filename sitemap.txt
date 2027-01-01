@@ -8,6 +8,11 @@ https://sprocade.github.io/en/ai-games/
 https://sprocade.github.io/ja/ai-games/
 https://sprocade.github.io/ko/ai-games/
 https://sprocade.github.io/zh-cn/ai-games/
+https://sprocade.github.io/g/adarcade/
+https://sprocade.github.io/en/g/adarcade/
+https://sprocade.github.io/ja/g/adarcade/
+https://sprocade.github.io/ko/g/adarcade/
+https://sprocade.github.io/zh-cn/g/adarcade/
 https://sprocade.github.io/g/sugarmahjong/
 https://sprocade.github.io/en/g/sugarmahjong/
 https://sprocade.github.io/ja/g/sugarmahjong/

@@ -14,6 +14,7 @@
 - [简体中文](https://sprocade.github.io/zh-cn/)
 
 ## 遊戲
+- [廣告遊戲大廳](https://sprocade.github.io/g/adarcade/): 手機廣告裡常見的玩法做成 10 款小遊戲，每款都真的能玩。
 - [全糖麻將館](https://sprocade.github.io/g/sugarmahjong/): 兩個人也能打台灣 16 張麻將，空位交給 AI。
 - [MOCHI三缺一](https://sprocade.github.io/g/mochimj/): 四隻麻糬打台灣 16 張麻將，找朋友連線，湊不到人就由電腦補位。
 - [職場戰爭 Workplace Warfare](https://sprocade.github.io/g/workplacewar/): 8 種職業互鬥的卡牌對戰，打電腦、線上配對或開房約朋友。
