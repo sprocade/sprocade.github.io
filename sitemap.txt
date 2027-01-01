@@ -8,6 +8,11 @@ https://sprocade.github.io/en/ai-games/
 https://sprocade.github.io/ja/ai-games/
 https://sprocade.github.io/ko/ai-games/
 https://sprocade.github.io/zh-cn/ai-games/
+https://sprocade.github.io/g/nightshift/
+https://sprocade.github.io/en/g/nightshift/
+https://sprocade.github.io/ja/g/nightshift/
+https://sprocade.github.io/ko/g/nightshift/
+https://sprocade.github.io/zh-cn/g/nightshift/
 https://sprocade.github.io/g/adarcade/
 https://sprocade.github.io/en/g/adarcade/
 https://sprocade.github.io/ja/g/adarcade/
