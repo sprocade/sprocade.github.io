@@ -14,6 +14,7 @@
 - [简体中文](https://sprocade.github.io/zh-cn/)
 
 ## 遊戲
+- [MONSTER LEGACY 怪獸世代](https://sprocade.github.io/g/monsterlegacy/): 從一顆蛋開始養怪獸，走出不同的進化路線，再帶去競技場一對一對戰。
 - [掘寶博物館](https://sprocade.github.io/g/fossilmuseum/): 探測、開挖、清理化石，把 12 種化石收進自己的博物館。
 - [一個人的大夜班](https://sprocade.github.io/g/nightshift/): 一個人顧超商大夜班，別讓隊伍排到門外。
 - [廣告遊戲大廳](https://sprocade.github.io/g/adarcade/): 手機廣告裡常見的玩法做成 10 款小遊戲，每款都真的能玩。

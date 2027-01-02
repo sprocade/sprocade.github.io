@@ -8,6 +8,11 @@ https://sprocade.github.io/en/ai-games/
 https://sprocade.github.io/ja/ai-games/
 https://sprocade.github.io/ko/ai-games/
 https://sprocade.github.io/zh-cn/ai-games/
+https://sprocade.github.io/g/monsterlegacy/
+https://sprocade.github.io/en/g/monsterlegacy/
+https://sprocade.github.io/ja/g/monsterlegacy/
+https://sprocade.github.io/ko/g/monsterlegacy/
+https://sprocade.github.io/zh-cn/g/monsterlegacy/
 https://sprocade.github.io/g/fossilmuseum/
 https://sprocade.github.io/en/g/fossilmuseum/
 https://sprocade.github.io/ja/g/fossilmuseum/
