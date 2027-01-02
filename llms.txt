@@ -14,6 +14,7 @@
 - [简体中文](https://sprocade.github.io/zh-cn/)
 
 ## 遊戲
+- [行兵布陣](https://sprocade.github.io/g/hbbattles/): 從 18 種古代陣法選一陣，分配三軍兵力，看準天氣開戰。
 - [MONSTER LEGACY 怪獸世代](https://sprocade.github.io/g/monsterlegacy/): 從一顆蛋開始養怪獸，走出不同的進化路線，再帶去競技場一對一對戰。
 - [掘寶博物館](https://sprocade.github.io/g/fossilmuseum/): 探測、開挖、清理化石，把 12 種化石收進自己的博物館。
 - [一個人的大夜班](https://sprocade.github.io/g/nightshift/): 一個人顧超商大夜班，別讓隊伍排到門外。
